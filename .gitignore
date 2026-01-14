@@ -1,0 +1,10 @@
+# Python 编译缓存
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 环境变量（包含敏感信息，如数据库密码等）
+.env
+
+# 临时文件/目录（根据你的项目补充，如 .dataagent 可能是工具生成的临时文件）
+.dataagent/
