@@ -44,11 +44,15 @@ class DatabaseManager:
         """初始化数据库表结构"""
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
+        # 创建报价记录表
         cursor.execute("""
-            CREATE TABLE IF NOT EXISTS text_records (
+            CREATE TABLE IF NOT EXISTS quotation_records (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-                content TEXT NOT NULL,
-                category TEXT DEFAULT 'general',
+                smiles TEXT NOT NULL,
+                applicant TEXT NOT NULL,
+                application_time TIMESTAMP NOT NULL,
+                quotation_amount REAL,
+                is_deal INTEGER DEFAULT 0,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
@@ -96,7 +100,7 @@ def _parse_condition_field(field: str) -> tuple[str, str]:
     return field, "eq"
 
 
-def _build_where_clause(conditions: Dict[str, Any], table_name: str) -> tuple[str, List[Any]]:
+def _build_where_clause(conditions: Dict[str, Any], table_name: str) -> tuple[str, List[Any], Optional[Dict[str, Any]]]:
     """构建WHERE子句
     
     Args:
@@ -104,10 +108,11 @@ def _build_where_clause(conditions: Dict[str, Any], table_name: str) -> tuple[st
         table_name: 表名
         
     Returns:
-        tuple[str, List[Any]]: (WHERE子句, 参数列表)
+        tuple[str, List[Any], Optional[Dict[str, Any]]]: (WHERE子句, 参数列表, SMILES特殊条件)
+        SMILES特殊条件格式: {"smiles": "SMILES值", "mode": "exact"或"similarity", "threshold": 相似度阈值}
     """
     if not conditions:
-        return "", []
+        return "", [], None
     
     # 解析字段别名
     alias_map = build_alias_map(table_name)
@@ -118,10 +123,45 @@ def _build_where_clause(conditions: Dict[str, Any], table_name: str) -> tuple[st
     
     where_parts = []
     params = []
+    smiles_condition = None
     
     for field, value in resolved_conditions.items():
         actual_field, operator = _parse_condition_field(field)
         
+        # SMILES字段特殊处理
+        if actual_field == "smiles":
+            if operator == "similarity" or operator == "similar":
+                # 模糊检索：相似度检索
+                threshold = 0.7  # 默认相似度阈值
+                if isinstance(value, dict):
+                    threshold = value.get("threshold", 0.7)
+                    smiles_value = value.get("smiles", value)
+                else:
+                    smiles_value = value
+                smiles_condition = {
+                    "smiles": smiles_value,
+                    "mode": "similarity",
+                    "threshold": threshold
+                }
+                # 不在SQL WHERE子句中处理，后续在Python中处理
+                continue
+            elif operator == "exact" or operator == "eq" or operator == field:
+                # 精确检索：字符串严格匹配（基于标准化SMILES）
+                smiles_condition = {
+                    "smiles": value,
+                    "mode": "exact"
+                }
+                # 不在SQL WHERE子句中处理，后续在Python中处理
+                continue
+            else:
+                # 默认精确匹配
+                smiles_condition = {
+                    "smiles": value,
+                    "mode": "exact"
+                }
+                continue
+        
+        # 其他字段的正常处理
         if operator == "like":
             where_parts.append(f"{actual_field} LIKE ?")
             params.append(f"%{value}%")
@@ -146,7 +186,7 @@ def _build_where_clause(conditions: Dict[str, Any], table_name: str) -> tuple[st
             params.append(value)
     
     where_clause = " WHERE " + " AND ".join(where_parts) if where_parts else ""
-    return where_clause, params
+    return where_clause, params, smiles_condition
 
 
 # ==================== 数据库操作工具函数 ====================
@@ -157,20 +197,24 @@ def insert_record(table: str, data: Dict[str, Any]) -> ToolResponse:
     ⚠️⚠️⚠️ 此函数需要两个必填参数：table 和 data，缺一不可！⚠️⚠️⚠️
     
     Args:
-        table (str): 表名（必填），如 "text_records"
-        data (dict): 字段-值字典（必填），如 {"content": "文本内容", "category": "分类"}
-                    支持字段别名，如 {"内容": "文本", "分类": "购物"}
+        table (str): 表名（必填），如 "quotation_records"
+        data (dict): 字段-值字典（必填），如 {"smiles": "CCO", "applicant": "张三", "application_time": "2024-01-01"}
+                    支持字段别名，如 {"SMILES": "CCO", "申请报价人": "张三"}
         
     Returns:
         ToolResponse: 操作结果，包含插入的记录ID和内容
         
     正确示例：
-        insert_record(table="text_records", data={"content": "今天天气真好"})
-        insert_record(table="text_records", data={"内容": "今天天气真好", "分类": "日记"})
+        insert_record(table="quotation_records", data={"smiles": "CCO", "applicant": "张三", "application_time": "2024-01-01 10:00:00"})
+        insert_record(table="quotation_records", data={"分子结构": "CCO", "申请报价人": "李四", "报价金额": 1000})
     
     错误示例（会导致错误）：
-        insert_record(table="text_records")  # ❌ 缺少data参数
-        insert_record(data={"content": "文本"})  # ❌ 缺少table参数
+        insert_record(table="quotation_records")  # ❌ 缺少data参数
+        insert_record(data={"smiles": "CCO"})  # ❌ 缺少table参数
+        
+    特殊说明：
+        - SMILES字段会自动校验合法性，无效的SMILES会被拒绝
+        - 数据库存储原始SMILES字符串，检索时会进行标准化比较
     """
     try:
         # 0. 参数验证
@@ -178,8 +222,8 @@ def insert_record(table: str, data: Dict[str, Any]) -> ToolResponse:
             return _error_response(
                 "❌ 错误：缺少 table 参数！\n"
                 "insert_record 函数需要两个必填参数：table 和 data\n"
-                "正确调用方式: insert_record(table=\"text_records\", data={\"content\": \"文本内容\"})\n"
-                "示例: insert_record(table=\"text_records\", data={\"content\": \"今天天气真好\"})"
+                "正确调用方式: insert_record(table=\"quotation_records\", data={\"smiles\": \"CCO\", \"applicant\": \"张三\"})\n"
+                "示例: insert_record(table=\"quotation_records\", data={\"smiles\": \"CCO\", \"applicant\": \"张三\", \"application_time\": \"2024-01-01 10:00:00\"})"
             )
         
         if not data or not isinstance(data, dict):
@@ -187,8 +231,8 @@ def insert_record(table: str, data: Dict[str, Any]) -> ToolResponse:
                 f"❌ 错误：缺少或格式错误的 data 参数！\n"
                 f"insert_record 函数需要两个必填参数：table 和 data\n"
                 f"data 必须是字典类型，包含要插入的字段和值\n"
-                f"正确调用方式: insert_record(table=\"{table}\", data={{\"content\": \"文本内容\"}})\n"
-                f"示例: insert_record(table=\"{table}\", data={{\"content\": \"用户输入的内容\"}})"
+                f"正确调用方式: insert_record(table=\"{table}\", data={{\"smiles\": \"CCO\", \"applicant\": \"张三\"}})\n"
+                f"示例: insert_record(table=\"{table}\", data={{\"smiles\": \"CCO\", \"applicant\": \"张三\", \"application_time\": \"2024-01-01 10:00:00\"}})"
             )
         
         # 1. 验证表是否存在
@@ -199,19 +243,41 @@ def insert_record(table: str, data: Dict[str, Any]) -> ToolResponse:
         # 2. 解析字段别名
         resolved_data = resolve_field_aliases(table, data)
         
-        # 3. 验证字段
+        # 3. 验证字段（包括SMILES校验）
+        # validate_fields已经包含了SMILES的合法性校验，只有在基本验证通过后才会进行SMILES验证
+        # 这样可以避免在数据不合法时还导入可能有问题的模块
         is_valid, error_msg = validate_fields(table, resolved_data)
         if not is_valid:
             return _error_response(error_msg)
         
+        # 注意：SMILES的合法性已经在validate_fields中验证过了，这里不再重复验证
+        # 数据库存储原始SMILES字符串，检索时会进行标准化比较
+        
         # 4. 填充默认值
         complete_data = fill_defaults(table, resolved_data)
         
-        # 5. 过滤掉自增和自动字段
+        # 5. 检查流水号（id）是否已存在
+        if "id" in complete_data:
+            record_id = complete_data["id"]
+            conn = _db_manager.get_connection()
+            cursor = conn.cursor()
+            cursor.execute(f"SELECT id FROM {table} WHERE id = ?", (record_id,))
+            existing = cursor.fetchone()
+            conn.close()
+            
+            if existing:
+                return _error_response(
+                    f"❌ 错误：流水号 {record_id} 已存在！\n"
+                    f"表 {table} 中已有ID为 {record_id} 的记录\n"
+                    f"流水号必须唯一，请使用其他流水号或不指定ID让系统自动生成"
+                )
+        
+        # 6. 过滤掉自动字段（但保留id字段，因为现在允许手动指定）
         fields_to_insert = []
         values_to_insert = []
         for field_name, field_info in schema["fields"].items():
-            if field_info.get("auto_increment") or field_info.get("auto"):
+            # 只过滤自动字段，不过滤id（id现在可以手动指定）
+            if field_info.get("auto"):
                 continue
             if field_name in complete_data:
                 fields_to_insert.append(field_name)
@@ -220,27 +286,47 @@ def insert_record(table: str, data: Dict[str, Any]) -> ToolResponse:
         if not fields_to_insert:
             return _error_response("没有可插入的字段")
         
-        # 6. 执行插入
+        # 7. 执行插入
         conn = _db_manager.get_connection()
         cursor = conn.cursor()
         
         placeholders = ", ".join(["?"] * len(fields_to_insert))
         fields_str = ", ".join(fields_to_insert)
         
-        cursor.execute(
-            f"INSERT INTO {table} ({fields_str}) VALUES ({placeholders})",
-            values_to_insert
-        )
-        record_id = cursor.lastrowid
-        conn.commit()
+        try:
+            cursor.execute(
+                f"INSERT INTO {table} ({fields_str}) VALUES ({placeholders})",
+                values_to_insert
+            )
+            # 如果用户提供了id，使用用户提供的；否则使用lastrowid
+            if "id" in complete_data:
+                record_id = complete_data["id"]
+            else:
+                record_id = cursor.lastrowid
+            conn.commit()
+        except Exception as e:
+            conn.rollback()
+            # 捕获UNIQUE constraint错误
+            if "UNIQUE constraint failed" in str(e) or "unique" in str(e).lower():
+                conn.close()
+                return _error_response(
+                    f"❌ 错误：流水号重复！\n"
+                    f"表 {table} 中已存在相同的流水号\n"
+                    f"流水号必须唯一，请使用其他流水号\n"
+                    f"详细错误: {str(e)}"
+                )
+            conn.close()
+            raise
+        
         conn.close()
         
-        # 7. 返回结果
+        # 8. 返回结果
         result_text = f"✅ 成功插入1条记录\n"
         result_text += f"表: {table}\n"
-        result_text += f"ID: {record_id}\n"
+        result_text += f"流水号(ID): {record_id}\n"
         for field, value in complete_data.items():
-            result_text += f"{field}: {value}\n"
+            if field != "id":  # id已经单独显示过了
+                result_text += f"{field}: {value}\n"
         
         return _success_response(result_text)
         
@@ -257,9 +343,13 @@ def query_records(
     """查询数据库中的记录（通用版本）
     
     Args:
-        table: 表名（必填）
-        conditions: 查询条件字典（可选），如 {"category": "购物"} 或 {"content__like": "鸡蛋", "price__lt": 10}
+        table: 表名（必填），如 "quotation_records"
+        conditions: 查询条件字典（可选），如 {"applicant": "张三"} 或 {"smiles": "CCO"}
                    支持操作符: __like(模糊), __lt(小于), __gt(大于), __eq(等于，默认)
+                   SMILES字段特殊检索（自动采用精确优先策略）：
+                   - 精确检索: {"smiles": "CCO"} 或 {"smiles__exact": "CCO"} - 仅进行精确匹配
+                   - 智能检索: {"smiles__similarity": "CCO"} - 先精确匹配，无结果时自动尝试相似度匹配（默认阈值0.7）
+                   ✅ 优化：所有SMILES检索都优先尝试精确匹配，提高检索精确度
         limit: 返回结果数量限制，默认 10
         offset: 偏移量，用于分页，默认 0
         
@@ -267,15 +357,16 @@ def query_records(
         ToolResponse: 查询结果
         
     示例：
-        query_records(table="text_records")  # 查询所有记录
-        query_records(table="text_records", conditions={"id": 5})  # 按ID查询
-        query_records(table="text_records", conditions={"content__like": "鸡蛋"})  # 模糊查询
-        query_records(table="products", conditions={"price__lt": 10})  # 价格小于10
+        query_records(table="quotation_records")  # 查询所有记录
+        query_records(table="quotation_records", conditions={"id": 5})  # 按ID查询
+        query_records(table="quotation_records", conditions={"smiles": "CCO"})  # SMILES精确检索
+        query_records(table="quotation_records", conditions={"smiles__similarity": "CCO"})  # SMILES智能检索（先精确后相似）
+        query_records(table="quotation_records", conditions={"applicant": "张三"})  # 按申请人查询
     """
     try:
         # 参数验证
         if not table:
-            return _error_response("table 参数不能为空。正确调用方式: query_records(table=\"text_records\")")
+            return _error_response("table 参数不能为空。正确调用方式: query_records(table=\"quotation_records\")")
         
         # 验证表是否存在
         schema = get_schema(table)
@@ -290,19 +381,166 @@ def query_records(
         fields_str = ", ".join(fields)
         base_query = f"SELECT {fields_str} FROM {table}"
         
-        # 构建WHERE子句
-        where_clause, params = _build_where_clause(conditions or {}, table)
+        # 构建WHERE子句（包含SMILES特殊条件处理）
+        where_clause, params, smiles_condition = _build_where_clause(conditions or {}, table)
         
-        # 获取总数
-        count_query = f"SELECT COUNT(*) FROM {table}{where_clause}"
-        cursor.execute(count_query, params)
-        total_count = cursor.fetchone()[0]
-        
-        # 执行查询
-        query = f"{base_query}{where_clause} ORDER BY id DESC LIMIT ? OFFSET ?"
-        params.extend([limit, offset])
-        cursor.execute(query, params)
-        results = cursor.fetchall()
+        # 执行基础查询（如果涉及SMILES，先获取所有记录，后续在Python中过滤）
+        if smiles_condition:
+            # SMILES检索需要特殊处理，先获取所有记录
+            query = f"{base_query}{where_clause}"
+            if where_clause:
+                cursor.execute(query, params)
+            else:
+                cursor.execute(query)
+            all_results = cursor.fetchall()
+            
+            # 处理SMILES检索
+            filtered_results = []
+            try:
+                from smiles_utils import exact_match_smiles, calculate_tanimoto_similarity, is_rdkit_available
+                # 提前检查RDKit是否可用
+                rdkit_available, rdkit_error = is_rdkit_available()
+                if not rdkit_available:
+                    # RDKit不可用，提前返回错误
+                    conn.close()
+                    if rdkit_error and ("NumPy" in rdkit_error or "_ARRAY_API" in rdkit_error):
+                        return _error_response(
+                            "SMILES检索功能不可用：RDKit模块与当前NumPy版本不兼容。\n"
+                            "建议解决方案：降级NumPy版本（numpy<2）或升级RDKit模块。\n"
+                            f"错误详情: {rdkit_error}"
+                        )
+                    return _error_response(f"SMILES检索功能不可用: {rdkit_error or 'RDKit模块加载失败'}")
+            except (ImportError, AttributeError, Exception) as e:
+                # 如果导入失败（可能是NumPy版本问题），返回友好的错误信息
+                conn.close()
+                error_msg = str(e)
+                if "_ARRAY_API" in error_msg or "NumPy" in error_msg:
+                    return _error_response(
+                        "SMILES检索功能不可用：RDKit模块与当前NumPy版本不兼容。\n"
+                        "建议解决方案：降级NumPy版本（numpy<2）或升级RDKit模块。\n"
+                        "错误详情: " + error_msg
+                    )
+                return _error_response(f"SMILES验证模块加载失败: {error_msg}")
+            
+            # 在开始处理记录之前，先验证查询SMILES是否能标准化
+            # 如果查询SMILES本身无法标准化，立即返回错误，不继续执行
+            query_smiles = smiles_condition["smiles"]
+            from smiles_utils import canonicalize_smiles
+            
+            canonical_query, query_error = canonicalize_smiles(query_smiles)
+            if canonical_query is None:
+                # 查询SMILES无法标准化，立即返回错误，不继续执行
+                conn.close()
+                error_msg = f"SMILES标准化失败，无法进行检索\n\n"
+                error_msg += f"查询的SMILES: {query_smiles}\n"
+                error_msg += f"错误详情: {query_error}\n\n"
+                error_msg += "可能的原因：\n"
+                error_msg += "1. SMILES格式错误，无法被RDKit解析\n"
+                error_msg += "2. SMILES字符串包含无效字符或结构\n"
+                error_msg += "3. RDKit模块不可用（NumPy版本不兼容）\n\n"
+                error_msg += "解决方案：\n"
+                error_msg += "- 检查SMILES格式是否正确（如立体化学标记需要用方括号括起来：`[C@@H]` 而不是 `C@@H`）\n"
+                error_msg += "- 如果RDKit不可用，请降级NumPy版本（numpy<2）"
+                return _error_response(error_msg)
+            
+            # 记录SMILES匹配过程中的错误（但不中断整个查询）
+            smiles_errors = []
+            
+            # 优化策略：无论什么模式，都先尝试精确匹配
+            # 如果精确匹配有结果，直接返回；无结果时再尝试相似度匹配
+            
+            # 步骤1：先尝试精确匹配
+            for record in all_results:
+                # 找到smiles字段的索引
+                smiles_idx = fields.index("smiles") if "smiles" in fields else None
+                if smiles_idx is None:
+                    continue
+                
+                db_smiles = record[smiles_idx]
+                if not db_smiles:
+                    continue
+                
+                # 精确匹配：必须经过标准化后才能匹配
+                is_match, error = exact_match_smiles(smiles_condition["smiles"], db_smiles)
+                if error:
+                    # 标准化失败，记录详细错误信息
+                    error_detail = {
+                        "query_smiles": smiles_condition["smiles"],
+                        "db_smiles": db_smiles,
+                        "error": error
+                    }
+                    if error not in smiles_errors:
+                        smiles_errors.append(error_detail)
+                    continue
+                if is_match:
+                    filtered_results.append(record)
+            
+            # 步骤2：如果精确匹配没有结果，且原始模式是相似度匹配，则尝试相似度匹配
+            if len(filtered_results) == 0 and smiles_condition["mode"] == "similarity":
+                # 清空错误记录，准备相似度匹配
+                smiles_errors = []
+                
+                for record in all_results:
+                    smiles_idx = fields.index("smiles") if "smiles" in fields else None
+                    if smiles_idx is None:
+                        continue
+                    
+                    db_smiles = record[smiles_idx]
+                    if not db_smiles:
+                        continue
+                    
+                    # 相似度匹配
+                    similarity, error = calculate_tanimoto_similarity(
+                        smiles_condition["smiles"], 
+                        db_smiles
+                    )
+                    if error:
+                        # 记录错误但不中断，继续处理其他记录
+                        if error not in smiles_errors:
+                            smiles_errors.append(error)
+                        continue
+                    threshold = smiles_condition.get("threshold", 0.7)
+                    if similarity >= threshold:
+                        filtered_results.append(record)
+            
+            # 如果有SMILES处理错误，在结果中提示（但不影响返回结果）
+            if smiles_errors and len(filtered_results) == 0:
+                # 如果没有找到匹配记录且有错误，返回详细的错误信息
+                conn.close()
+                error_detail = smiles_errors[0]
+                if isinstance(error_detail, dict):
+                    error_msg = f"SMILES标准化失败，无法进行检索\n\n"
+                    error_msg += f"查询的SMILES: {error_detail.get('query_smiles', 'N/A')}\n"
+                    error_msg += f"数据库中的SMILES: {error_detail.get('db_smiles', 'N/A')}\n"
+                    error_msg += f"错误详情: {error_detail.get('error', 'N/A')}\n\n"
+                    error_msg += "可能的原因：\n"
+                    error_msg += "1. RDKit模块不可用（NumPy版本不兼容）\n"
+                    error_msg += "2. SMILES格式错误，无法被RDKit解析\n"
+                    error_msg += "3. SMILES字符串包含无效字符或结构\n\n"
+                    error_msg += "解决方案：\n"
+                    error_msg += "- 检查SMILES格式是否正确\n"
+                    error_msg += "- 如果RDKit不可用，请降级NumPy版本（numpy<2）"
+                else:
+                    error_msg = f"SMILES检索失败: {error_detail}\n"
+                    error_msg += "可能原因：RDKit模块不可用或SMILES格式错误"
+                
+                return _error_response(error_msg)
+            
+            # 应用分页
+            total_count = len(filtered_results)
+            results = filtered_results[offset:offset + limit]
+        else:
+            # 普通查询
+            # 获取总数
+            count_query = f"SELECT COUNT(*) FROM {table}{where_clause}"
+            cursor.execute(count_query, params)
+            total_count = cursor.fetchone()[0]
+            
+            # 执行查询
+            query = f"{base_query}{where_clause} ORDER BY id DESC LIMIT ? OFFSET ?"
+            params.extend([limit, offset])
+            cursor.execute(query, params)
+            results = cursor.fetchall()
         
         conn.close()
         
@@ -338,33 +576,53 @@ def query_records(
 def update_record(
     table: str,
     record_id: int,
-    updates: Dict[str, Any]
+    updates: Dict[str, Any],
+    confirm: bool
 ) -> ToolResponse:
-    """更新指定ID的记录（通用版本）
+    """更新指定ID的记录（通用版本，强制两阶段确认）
     
     Args:
-        table: 表名（必填）
+        table: 表名（必填），如 "quotation_records"
         record_id: 要更新的记录ID（必填，整数）
-        updates: 要更新的字段-值字典（必填），如 {"content": "新内容", "category": "新分类"}
+        updates: 要更新的字段-值字典（必填），如 {"quotation_amount": 2000} 或 {"smiles": "CCCO"}
+        confirm: 是否确认更新（必填，无默认值，必须明确传递）
+                 - False: 预览模式，仅显示当前记录内容和即将更新的内容，不执行更新
+                 - True: 执行模式，确认并执行更新操作
         
     Returns:
-        ToolResponse: 操作结果，包含原始内容和更新后的内容
+        ToolResponse: 操作结果
+                     - confirm=False时：返回预览信息
+                     - confirm=True时：返回更新前后的对比信息
         
+    🚨 强制两阶段确认流程：
+        阶段1：update_record(table="quotation_records", record_id=5, updates={"quotation_amount": 2000}, confirm=False)
+              返回预览信息，展示给用户
+        阶段2：用户明确确认后（说"确认"、"执行"、"可以"等）
+              update_record(table="quotation_records", record_id=5, updates={"quotation_amount": 2000}, confirm=True)
+              执行实际更新
+    
     示例：
-        update_record(table="text_records", record_id=5, updates={"content": "更新后的内容"})
-        update_record(table="text_records", record_id=5, updates={"category": "日记"})
-        update_record(table="text_records", record_id=5, updates={"内容": "新内容", "分类": "工作"})
+        # 正确流程
+        步骤1：update_record(table="quotation_records", record_id=5, updates={"quotation_amount": 2000}, confirm=False)  # 预览
+        步骤2：向用户展示预览内容
+        步骤3：用户确认后，update_record(table="quotation_records", record_id=5, updates={"quotation_amount": 2000}, confirm=True)  # 执行
+        
+    特殊说明：
+        - SMILES字段更新时会自动校验合法性，无效的SMILES会被拒绝
+        - 必须使用用户原始输入的SMILES，不要修改大小写或格式
+        - 数据库存储原始SMILES字符串，检索时会进行标准化比较
+        - ⚠️ confirm参数必须明确传递，不能省略
     """
     try:
         # 参数验证
         if not table:
-            return _error_response("table 参数不能为空。正确调用方式: update_record(table=\"text_records\", record_id=5, updates={\"content\": \"新内容\"})")
+            return _error_response("table 参数不能为空。正确调用方式: update_record(table=\"quotation_records\", record_id=5, updates={\"quotation_amount\": 2000}, confirm=False)")
         
         if not isinstance(record_id, int):
-            return _error_response(f"record_id 必须是整数。正确调用方式: update_record(table=\"{table}\", record_id=5, updates={{\"content\": \"新内容\"}})")
+            return _error_response(f"record_id 必须是整数。正确调用方式: update_record(table=\"{table}\", record_id=5, updates={{\"quotation_amount\": 2000}}, confirm=False)")
         
         if not updates or not isinstance(updates, dict):
-            return _error_response(f"updates 参数必须是字典类型。正确调用方式: update_record(table=\"{table}\", record_id={record_id}, updates={{\"content\": \"新内容\"}})")
+            return _error_response(f"updates 参数必须是字典类型。正确调用方式: update_record(table=\"{table}\", record_id={record_id}, updates={{\"quotation_amount\": 2000}}, confirm=False)")
         
         # 验证表是否存在
         schema = get_schema(table)
@@ -373,6 +631,17 @@ def update_record(
         
         # 解析字段别名
         resolved_updates = resolve_field_aliases(table, updates)
+        
+        # 验证字段（包括SMILES校验）
+        # validate_fields已经包含了SMILES的合法性校验，只有在基本验证通过后才会进行SMILES验证
+        # 这样可以避免在数据不合法时还导入可能有问题的模块
+        # 更新操作时，is_update=True，只验证要更新的字段，不要求所有必填字段都存在
+        is_valid, error_msg = validate_fields(table, resolved_updates, is_update=True)
+        if not is_valid:
+            return _error_response(error_msg)
+        
+        # 注意：SMILES的合法性已经在validate_fields中验证过了，这里不再重复验证
+        # 数据库存储原始SMILES字符串，检索时会进行标准化比较
         
         conn = _db_manager.get_connection()
         cursor = conn.cursor()
@@ -390,6 +659,23 @@ def update_record(
             conn.close()
             return _error_response(f"未找到 ID={record_id} 的记录")
         
+        # 如果是预览模式，显示当前内容和即将更新的内容
+        if not confirm:
+            conn.close()
+            result_text = f"⚠️ 更新预览（ID: {record_id}）\n\n"
+            result_text += f"【当前内容】\n"
+            for i, field_name in enumerate(fields[1:], 1):  # 跳过id
+                result_text += f"  {field_name}: {record[i]}\n"
+            
+            result_text += f"\n【即将更新的字段】\n"
+            for field_name, value in resolved_updates.items():
+                if field_name in schema["fields"] and not schema["fields"][field_name].get("auto_increment"):
+                    result_text += f"  {field_name}: {value}\n"
+            
+            result_text += f"\n⚠️ 请用户确认后，使用 update_record(table=\"{table}\", record_id={record_id}, updates={resolved_updates}, confirm=True) 执行更新"
+            return _success_response(result_text)
+        
+        # 确认模式：执行更新
         # 构建更新语句
         update_parts = []
         update_params = []
@@ -455,8 +741,10 @@ def delete_records(
     """删除匹配条件的记录（通用版本）
     
     Args:
-        table: 表名
+        table: 表名，如 "quotation_records"
         conditions: 删除条件字典，格式同查询条件
+                   SMILES字段支持精确检索: {"smiles": "CCO"} 或 {"smiles__exact": "CCO"}
+                   注意：删除操作暂不支持SMILES相似度检索
         confirm: 是否确认删除，默认 False
                  - False: 仅预览待删除的记录，不执行删除
                  - True: 确认并执行删除操作
@@ -465,14 +753,14 @@ def delete_records(
         ToolResponse: 操作结果
         
     示例：
-        delete_records(table="text_records", conditions={"id": 5}, confirm=False)  # 预览
-        delete_records(table="text_records", conditions={"id": 5}, confirm=True)   # 确认删除
-        delete_records(table="text_records", conditions={"content__like": "鸡蛋"}, confirm=False)
+        delete_records(table="quotation_records", conditions={"id": 5}, confirm=False)  # 预览
+        delete_records(table="quotation_records", conditions={"id": 5}, confirm=True)   # 确认删除
+        delete_records(table="quotation_records", conditions={"smiles": "CCO"}, confirm=False)  # SMILES精确匹配预览
     """
     try:
         # 参数验证
         if not table:
-            return _error_response("table 参数不能为空。正确调用方式: delete_records(table=\"text_records\", conditions={\"id\": 5}, confirm=False)")
+            return _error_response("table 参数不能为空。正确调用方式: delete_records(table=\"quotation_records\", conditions={\"id\": 5}, confirm=False)")
         
         if not conditions or not isinstance(conditions, dict):
             return _error_response(f"conditions 参数必须是字典类型。正确调用方式: delete_records(table=\"{table}\", conditions={{\"id\": 5}}, confirm=False)")
@@ -486,16 +774,85 @@ def delete_records(
         cursor = conn.cursor()
         
         # 构建WHERE子句
-        where_clause, params = _build_where_clause(conditions, table)
+        where_clause, params, smiles_condition = _build_where_clause(conditions, table)
+        
+        # 如果涉及SMILES条件，需要特殊处理（删除操作暂不支持SMILES相似度检索）
+        if smiles_condition and smiles_condition["mode"] == "similarity":
+            return _error_response("删除操作暂不支持SMILES相似度检索，请使用精确匹配")
         
         # 查询匹配的记录
         fields = list(schema["fields"].keys())
         fields_str = ", ".join(fields)
-        cursor.execute(
-            f"SELECT {fields_str} FROM {table}{where_clause}",
-            params
-        )
-        records = cursor.fetchall()
+        
+        # 如果涉及SMILES精确匹配，需要特殊处理
+        if smiles_condition and smiles_condition["mode"] == "exact":
+            # 先获取所有记录（基于其他条件）
+            query = f"SELECT {fields_str} FROM {table}{where_clause}"
+            if where_clause:
+                cursor.execute(query, params)
+            else:
+                cursor.execute(query)
+            all_records = cursor.fetchall()
+            
+            # 使用Python进行SMILES精确匹配过滤
+            try:
+                from smiles_utils import exact_match_smiles, is_rdkit_available
+                # 提前检查RDKit是否可用
+                rdkit_available, rdkit_error = is_rdkit_available()
+                if not rdkit_available:
+                    # RDKit不可用，提前返回错误
+                    conn.close()
+                    if rdkit_error and ("NumPy" in rdkit_error or "_ARRAY_API" in rdkit_error):
+                        return _error_response(
+                            "SMILES检索功能不可用：RDKit模块与当前NumPy版本不兼容。\n"
+                            "建议解决方案：降级NumPy版本（numpy<2）或升级RDKit模块。\n"
+                            f"错误详情: {rdkit_error}"
+                        )
+                    return _error_response(f"SMILES检索功能不可用: {rdkit_error or 'RDKit模块加载失败'}")
+            except (ImportError, AttributeError, Exception) as e:
+                # 如果导入失败（可能是NumPy版本问题），返回友好的错误信息
+                conn.close()
+                error_msg = str(e)
+                if "_ARRAY_API" in error_msg or "NumPy" in error_msg:
+                    return _error_response(
+                        "SMILES检索功能不可用：RDKit模块与当前NumPy版本不兼容。\n"
+                        "建议解决方案：降级NumPy版本（numpy<2）或升级RDKit模块。\n"
+                        "错误详情: " + error_msg
+                    )
+                return _error_response(f"SMILES验证模块加载失败: {error_msg}")
+            
+            records = []
+            smiles_idx = fields.index("smiles") if "smiles" in fields else None
+            smiles_errors = []
+            
+            for record in all_records:
+                if smiles_idx is not None:
+                    db_smiles = record[smiles_idx]
+                    if db_smiles:
+                        is_match, error = exact_match_smiles(smiles_condition["smiles"], db_smiles)
+                        if error:
+                            # 记录错误但不中断，继续处理其他记录
+                            if error not in smiles_errors:
+                                smiles_errors.append(error)
+                            continue
+                        if not is_match:
+                            continue
+                records.append(record)
+            
+            # 如果有SMILES处理错误且没有找到匹配记录，返回错误信息
+            if smiles_errors and len(records) == 0:
+                conn.close()
+                return _error_response(
+                    f"SMILES检索失败: {smiles_errors[0]}\n"
+                    "可能原因：RDKit模块不可用或SMILES格式错误"
+                )
+        else:
+            # 普通查询
+            cursor.execute(
+                f"SELECT {fields_str} FROM {table}{where_clause}",
+                params
+            )
+            records = cursor.fetchall()
         
         if not records:
             conn.close()
@@ -518,10 +875,18 @@ def delete_records(
         else:
             # 执行删除
             deleted_ids = [r[0] for r in records]
-            cursor.execute(
-                f"DELETE FROM {table}{where_clause}",
-                params
-            )
+            # 如果涉及SMILES精确匹配，需要根据ID删除
+            if smiles_condition and smiles_condition["mode"] == "exact":
+                placeholders = ",".join(["?"] * len(deleted_ids))
+                cursor.execute(
+                    f"DELETE FROM {table} WHERE id IN ({placeholders})",
+                    deleted_ids
+                )
+            else:
+                cursor.execute(
+                    f"DELETE FROM {table}{where_clause}",
+                    params
+                )
             conn.commit()
             conn.close()
             
@@ -539,7 +904,7 @@ def insert_from_excel(table: str, file_path: str) -> ToolResponse:
     """从Excel文件批量插入记录
     
     Args:
-        table: 表名
+        table: 表名，如 "quotation_records"
         file_path: Excel文件路径（相对路径或绝对路径）
                    Excel第一行必须是字段名（支持字段别名）
         
@@ -547,8 +912,12 @@ def insert_from_excel(table: str, file_path: str) -> ToolResponse:
         ToolResponse: 操作结果，包含成功和失败的条数
         
     示例：
-        insert_from_excel(table="text_records", file_path="data.xlsx")
-        insert_from_excel(table="products", file_path="C:/data/products.xlsx")
+        insert_from_excel(table="quotation_records", file_path="data.xlsx")
+        insert_from_excel(table="quotation_records", file_path="C:/data/quotation_data.xlsx")
+        
+    特殊说明：
+        - SMILES字段会自动校验合法性，无效的SMILES会被拒绝并记录错误
+        - 数据库存储原始SMILES字符串，检索时会进行标准化比较
     """
     try:
         if not PANDAS_AVAILABLE:
@@ -594,10 +963,11 @@ def insert_from_excel(table: str, file_path: str) -> ToolResponse:
         fail_count = 0
         fail_details = []
         
-        # 获取要插入的字段（排除自增和自动字段）
+        # 获取要插入的字段（排除自动字段，但允许id字段）
         fields_to_insert = []
         for field_name, field_info in schema["fields"].items():
-            if not field_info.get("auto_increment") and not field_info.get("auto"):
+            # 只排除自动字段，不排除id（id现在可以手动指定）
+            if not field_info.get("auto"):
                 fields_to_insert.append(field_name)
         
         # 为每行数据填充默认值
@@ -616,15 +986,29 @@ def insert_from_excel(table: str, file_path: str) -> ToolResponse:
                 # 解析字段别名（虽然已经映射，但为了统一处理）
                 resolved_data = resolve_field_aliases(table, data)
                 
-                # 验证字段
+                # 验证字段（包括SMILES校验）
+                # validate_fields已经包含了SMILES的合法性校验，只有在基本验证通过后才会进行SMILES验证
+                # 这样可以避免在数据不合法时还导入可能有问题的模块
                 is_valid, error_msg = validate_fields(table, resolved_data)
                 if not is_valid:
                     fail_count += 1
                     fail_details.append(f"第{idx+2}行: {error_msg}")  # +2因为Excel从第2行开始（第1行是标题）
                     continue
                 
+                # 注意：SMILES的合法性已经在validate_fields中验证过了，这里不再重复验证
+                # 数据库存储原始SMILES字符串，检索时会进行标准化比较
+                
                 # 填充默认值
                 complete_data = fill_defaults(table, resolved_data)
+                
+                # 检查流水号（id）是否已存在
+                if "id" in complete_data:
+                    check_id = complete_data["id"]
+                    cursor.execute(f"SELECT id FROM {table} WHERE id = ?", (check_id,))
+                    if cursor.fetchone():
+                        fail_count += 1
+                        fail_details.append(f"第{idx+2}行: 流水号 {check_id} 已存在，流水号必须唯一")
+                        continue
                 
                 # 构建插入语句
                 insert_fields = []
@@ -642,11 +1026,19 @@ def insert_from_excel(table: str, file_path: str) -> ToolResponse:
                 placeholders = ", ".join(["?"] * len(insert_fields))
                 fields_str = ", ".join(insert_fields)
                 
-                cursor.execute(
-                    f"INSERT INTO {table} ({fields_str}) VALUES ({placeholders})",
-                    insert_values
-                )
-                success_count += 1
+                try:
+                    cursor.execute(
+                        f"INSERT INTO {table} ({fields_str}) VALUES ({placeholders})",
+                        insert_values
+                    )
+                    success_count += 1
+                except Exception as e:
+                    # 捕获UNIQUE constraint错误
+                    if "UNIQUE constraint failed" in str(e) or "unique" in str(e).lower():
+                        fail_count += 1
+                        fail_details.append(f"第{idx+2}行: 流水号重复或唯一性约束冲突")
+                    else:
+                        raise
                 
             except Exception as e:
                 fail_count += 1
