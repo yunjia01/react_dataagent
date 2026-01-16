@@ -1,10 +1,17 @@
 # -*- coding: utf-8 -*-
-"""自然语言数据库操作系统 - 优化版
+"""化学分子报价管理系统 - 智能对话助手
 
-优化说明：
-1. 工具函数使用明确的命名参数，让 LLM 更容易理解和正确调用
-2. 查询和删除使用统一的 field + value 接口风格
-3. 系统提示词简洁清晰
+系统功能：
+1. 通过自然语言管理化学分子的SMILES结构式报价记录
+2. 支持报价申请录入、查询、更新和删除操作
+3. 提供SMILES精确检索和相似度检索功能
+4. 批量导入Excel报价数据
+
+核心特性：
+- SMILES结构式自动校验（基于RDKit）
+- 流水号唯一性约束
+- 两阶段确认（更新/删除操作）
+- 智能字段映射和别名支持
 """
 import asyncio
 import os
@@ -17,21 +24,18 @@ from agentscope.memory import InMemoryMemory
 from agentscope.model import OpenAIChatModel
 from agentscope.tool import Toolkit
 
-# 导入数据库操作工具
-from Tool import (
-    insert_record,
-    query_records,
-    update_record,
-    delete_records,
-    get_table_schema,
-    insert_from_excel,
-)
+# 导入SMILES保护器
+from smiles_protector import SMILESProtector
+import protected_tools
 
 # 导入Schema Registry
 from schema_registry import generate_system_prompt, get_all_tables
 
 # 导入数据提取工具
 from data_extractor import extract_data_values
+
+# 导入Msg类（用于构造消息）
+from agentscope.message import Msg
 
 load_dotenv()
 
@@ -41,34 +45,41 @@ SYSTEM_PROMPT = generate_system_prompt()
 
 
 async def main() -> None:
-    """主函数：创建数据库操作对话系统"""
+    """主函数：创建化学分子报价管理对话系统"""
     
     # 连接到 AgentScope Studio
     studio_url = os.environ.get("STUDIO_URL", "http://localhost:3000")
     agentscope.init(
-        project="0112-test",
-        name="dialog-1",
+        project="chemical-quotation",
+        name="quotation-dialog",
         studio_url=studio_url,
     )
     print(f"📡 已连接到 AgentScope Studio: {studio_url}")
     
+    # ⭐ 初始化SMILES保护器
+    protector = SMILESProtector(debug=False)
+    protected_tools.set_protector(protector)
+    print("🛡️  SMILES数据保护已启用")
+    print("   ├─ 输入脱敏：SMILES → Token")
+    print("   └─ 输出过滤：移除SMILES字段\n")
+    
     # 创建工具集
     toolkit = Toolkit()
     
-    # 注册数据库操作工具
-    toolkit.register_tool_function(insert_record)
-    toolkit.register_tool_function(query_records)
-    toolkit.register_tool_function(update_record)
-    toolkit.register_tool_function(delete_records)
-    toolkit.register_tool_function(get_table_schema)
-    toolkit.register_tool_function(insert_from_excel)
+    # ⭐ 注册保护层工具（而不是直接注册Tool中的函数）
+    toolkit.register_tool_function(protected_tools.insert_record)
+    toolkit.register_tool_function(protected_tools.query_records)
+    toolkit.register_tool_function(protected_tools.update_record)
+    toolkit.register_tool_function(protected_tools.delete_records)
+    toolkit.register_tool_function(protected_tools.get_table_schema)
+    toolkit.register_tool_function(protected_tools.insert_from_excel)
     
     # 注册数据提取辅助工具
     toolkit.register_tool_function(extract_data_values)
     
     # 创建智能体
     agent = ReActAgent(
-        name="智能数仓",
+        name="化学分子报价助手",
         sys_prompt=SYSTEM_PROMPT,
         model=OpenAIChatModel(
             api_key=os.environ.get("OpenAI_API_KEY"),
@@ -86,20 +97,32 @@ async def main() -> None:
     # 创建用户代理
     user = UserAgent("用户")
     
-    print("=" * 60)
-    print("🤖 自然语言数据库操作系统 (优化版)")
-    print("=" * 60)
-    print("功能：通过对话操作数据库（增删查改）")
+    print("=" * 80)
+    print("🧪 化学分子报价管理系统 - 智能对话助手")
+    print("=" * 80)
+    print("系统说明：专业的化学分子报价管理系统，支持SMILES结构式录入和智能检索")
     print()
-    print("支持的操作：")
-    print("  📝 插入：'帮我插入：今天买了鸡蛋'")
-    print("  🔍 查询：'查找包含鸡蛋的记录' / '查询ID为5的记录'")
-    print("  ✏️ 更新：'把ID为5的记录改成新内容'")
-    print("  🗑️ 删除：'删除ID为3的记录'")
-    print("  📊 Excel导入：'从data.xlsx文件批量插入数据'")
+    print("📋 业务场景：")
+    print("  • 管理化学分子的SMILES结构式报价申请")
+    print("  • 记录申请报价人和报价金额信息")
+    print("  • 跟踪报价成单状态和时间记录")
+    print()
+    print("💡 支持的操作：")
+    print("  📝 新增报价：'流水号1001，CCO，张三，2024-01-15 10:30:00，金额10000'")
+    print("              或：'插入报价：流水号1001，SMILES是CCO，申请人张三，时间2024-01-15 10:30:00，金额10000'")
+    print("  🔍 查询报价：'查询CCO的报价' / '查找张三的报价记录' / '流水号1001相关'")
+    print("  ✏️ 更新状态：'把流水号1001改为成单' / 'CCO 张三 成交' / '更新报价金额为15000'")
+    print("  🗑️ 删除记录：'删除流水号1001的记录' / '删除CCO的未成单记录'")
+    print("  📊 批量导入：'从quotation_data.xlsx文件批量导入报价'")
+    print()
+    print("🚨 重要提示：")
+    print("  • 流水号必须唯一，重复会报错")
+    print("  • SMILES格式区分大小写（如：CCO表示乙醇，cco无效）")
+    print("  • 必填字段：流水号、SMILES、申请人、申请时间")
+    print("  • 更新和删除操作需要二次确认")
     print()
     print("输入 'exit' 退出系统")
-    print("=" * 60)
+    print("=" * 80)
     print()
     
     # 对话循环
@@ -112,7 +135,18 @@ async def main() -> None:
             print("\n👋 再见！")
             break
         
-        msg = await agent(msg)
+        # ⭐ 输入脱敏：将用户输入的SMILES替换为Token
+        masked_input, detected = protector.mask_input(user_input)
+        
+        if detected:
+            print(f"✅ 已保护 {len(detected)} 个SMILES数据")
+            for item in detected:
+                print(f"   {item['original'][:20]}... → {item['token']}")
+            print()
+        
+        # ⭐ 使用脱敏后的输入构造消息传递给Agent
+        masked_msg = Msg(name="用户", content=masked_input, role="user")
+        msg = await agent(masked_msg)
 
 
 if __name__ == "__main__":

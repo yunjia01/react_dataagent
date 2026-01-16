@@ -85,6 +85,76 @@ def _success_response(message: str) -> ToolResponse:
     )
 
 
+def _filter_hidden_fields(table: str, records: List[Dict]) -> List[Dict]:
+    """过滤隐藏字段（如SMILES），确保不返回给用户
+    
+    Args:
+        table: 表名
+        records: 记录列表，每条记录是一个字典
+        
+    Returns:
+        List[Dict]: 过滤后的记录列表
+    """
+    schema = get_schema(table)
+    if not schema:
+        return records
+    
+    # 获取所有标记为hidden的字段
+    hidden_fields = set()
+    for field_name, field_info in schema["fields"].items():
+        if field_info.get("hidden", False):
+            hidden_fields.add(field_name)
+    
+    # 如果没有隐藏字段，直接返回
+    if not hidden_fields:
+        return records
+    
+    # 过滤每条记录
+    filtered = []
+    for record in records:
+        filtered_record = {
+            k: v for k, v in record.items()
+            if k not in hidden_fields
+        }
+        filtered.append(filtered_record)
+    
+    return filtered
+
+
+def _build_display_text(record: Dict[str, Any], table: str, exclude_fields: set = None) -> str:
+    """构建记录显示文本（自动排除隐藏字段）
+    
+    Args:
+        record: 记录字典
+        table: 表名
+        exclude_fields: 额外需要排除的字段集合
+        
+    Returns:
+        str: 格式化的显示文本
+    """
+    schema = get_schema(table)
+    if not schema:
+        return str(record)
+    
+    # 获取隐藏字段
+    hidden_fields = set()
+    for field_name, field_info in schema["fields"].items():
+        if field_info.get("hidden", False):
+            hidden_fields.add(field_name)
+    
+    # 合并排除字段
+    if exclude_fields:
+        hidden_fields.update(exclude_fields)
+    
+    # 构建显示文本
+    lines = []
+    for field_name, value in record.items():
+        if field_name not in hidden_fields:
+            lines.append(f"  {field_name}: {value}")
+    
+    return "\n".join(lines)
+
+
 def _parse_condition_field(field: str) -> tuple[str, str]:
     """解析条件字段，支持操作符后缀
     
@@ -243,17 +313,41 @@ def insert_record(table: str, data: Dict[str, Any]) -> ToolResponse:
         # 2. 解析字段别名
         resolved_data = resolve_field_aliases(table, data)
         
-        # 3. 验证字段（包括SMILES校验）
-        # validate_fields已经包含了SMILES的合法性校验，只有在基本验证通过后才会进行SMILES验证
-        # 这样可以避免在数据不合法时还导入可能有问题的模块
+        # 3. 处理SMILES字段（支持Token还原后的dict格式）
+        if "smiles" in resolved_data:
+            smiles_value = resolved_data["smiles"]
+            
+            if isinstance(smiles_value, dict):
+                # Token还原后的格式：{"original": "CCO", "canonical": "CCO"}
+                original_smiles = smiles_value.get("original")
+                canonical_smiles = smiles_value.get("canonical")
+                
+                if not original_smiles or not canonical_smiles:
+                    return _error_response("SMILES数据格式错误：缺少original或canonical字段")
+                
+                # 使用原始SMILES作为smiles字段值
+                resolved_data["smiles"] = original_smiles
+                # 添加canonical_smiles字段
+                resolved_data["canonical_smiles"] = canonical_smiles
+                
+            elif isinstance(smiles_value, str):
+                # 直接输入的原始SMILES字符串（需要标准化）
+                from smiles_utils import canonicalize_smiles
+                success, canonical, error = canonicalize_smiles(smiles_value)
+                if not success:
+                    return _error_response(f"❌ SMILES标准化失败: {error}")
+                
+                # 保持原始SMILES，添加canonical_smiles
+                resolved_data["canonical_smiles"] = canonical
+            else:
+                return _error_response("SMILES字段必须是字符串或字典类型")
+        
+        # 4. 验证字段（包括SMILES校验）
         is_valid, error_msg = validate_fields(table, resolved_data)
         if not is_valid:
             return _error_response(error_msg)
         
-        # 注意：SMILES的合法性已经在validate_fields中验证过了，这里不再重复验证
-        # 数据库存储原始SMILES字符串，检索时会进行标准化比较
-        
-        # 4. 填充默认值
+        # 5. 填充默认值
         complete_data = fill_defaults(table, resolved_data)
         
         # 5. 检查流水号（id）是否已存在
@@ -320,11 +414,15 @@ def insert_record(table: str, data: Dict[str, Any]) -> ToolResponse:
         
         conn.close()
         
-        # 8. 返回结果
+        # 8. 返回结果（过滤隐藏字段）
+        safe_data = _filter_hidden_fields(table, [complete_data])[0] if complete_data else {}
+        
         result_text = f"✅ 成功插入1条记录\n"
         result_text += f"表: {table}\n"
         result_text += f"流水号(ID): {record_id}\n"
-        for field, value in complete_data.items():
+        
+        # 只显示非隐藏字段
+        for field, value in safe_data.items():
             if field != "id":  # id已经单独显示过了
                 result_text += f"{field}: {value}\n"
         
@@ -376,13 +474,39 @@ def query_records(
         conn = _db_manager.get_connection()
         cursor = conn.cursor()
         
+        # 处理SMILES条件（支持Token还原后的dict格式）
+        processed_conditions = conditions.copy() if conditions else {}
+        if processed_conditions and "smiles" in processed_conditions:
+            smiles_value = processed_conditions["smiles"]
+            
+            if isinstance(smiles_value, dict):
+                # Token还原后的格式：{"original": "CCO", "canonical": "CCO"}
+                canonical = smiles_value.get("canonical")
+                if not canonical:
+                    return _error_response("SMILES数据格式错误：缺少canonical字段")
+                
+                # 使用canonical_smiles进行检索
+                processed_conditions["canonical_smiles"] = canonical
+                del processed_conditions["smiles"]
+                
+            elif isinstance(smiles_value, str):
+                # 直接输入的原始SMILES（需要标准化后再检索）
+                from smiles_utils import canonicalize_smiles
+                success, canonical, error = canonicalize_smiles(smiles_value)
+                if not success:
+                    return _error_response(f"❌ 查询SMILES标准化失败: {error}")
+                
+                # 使用canonical_smiles进行检索
+                processed_conditions["canonical_smiles"] = canonical
+                del processed_conditions["smiles"]
+        
         # 构建查询
         fields = list(schema["fields"].keys())
         fields_str = ", ".join(fields)
         base_query = f"SELECT {fields_str} FROM {table}"
         
-        # 构建WHERE子句（包含SMILES特殊条件处理）
-        where_clause, params, smiles_condition = _build_where_clause(conditions or {}, table)
+        # 构建WHERE子句（使用处理后的条件）
+        where_clause, params, smiles_condition = _build_where_clause(processed_conditions, table)
         
         # 执行基础查询（如果涉及SMILES，先获取所有记录，后续在Python中过滤）
         if smiles_condition:
@@ -550,7 +674,19 @@ def query_records(
             else:
                 return _success_response("数据库中暂无记录")
         
-        # 格式化结果
+        # 格式化结果（过滤隐藏字段）
+        # 将结果转换为字典列表
+        formatted_results = []
+        for row in results:
+            record = {}
+            for i, field in enumerate(fields):
+                record[field] = row[i]
+            formatted_results.append(record)
+        
+        # 过滤隐藏字段
+        safe_results = _filter_hidden_fields(table, formatted_results)
+        
+        # 构建显示文本
         if conditions:
             result_text = f"🔍 查询结果（表: {table}）：\n"
         else:
@@ -558,10 +694,9 @@ def query_records(
         
         result_text += f"共找到 {total_count} 条，当前显示第 {offset + 1}-{offset + len(results)} 条\n\n"
         
-        for record in results:
-            result_text += f"[ID: {record[0]}]\n"
-            for i, field_name in enumerate(fields[1:], 1):  # 跳过id字段
-                result_text += f"  {field_name}: {record[i]}\n"
+        for record in safe_results:
+            result_text += f"[ID: {record.get('id', 'N/A')}]\n"
+            result_text += _build_display_text(record, table, exclude_fields={'id'})
             result_text += "\n"
         
         if offset + len(results) < total_count:
@@ -632,16 +767,34 @@ def update_record(
         # 解析字段别名
         resolved_updates = resolve_field_aliases(table, updates)
         
-        # 验证字段（包括SMILES校验）
-        # validate_fields已经包含了SMILES的合法性校验，只有在基本验证通过后才会进行SMILES验证
-        # 这样可以避免在数据不合法时还导入可能有问题的模块
-        # 更新操作时，is_update=True，只验证要更新的字段，不要求所有必填字段都存在
+        # 处理SMILES字段（支持Token还原后的dict格式）
+        if "smiles" in resolved_updates:
+            smiles_value = resolved_updates["smiles"]
+            
+            if isinstance(smiles_value, dict):
+                # Token还原后的格式
+                original_smiles = smiles_value.get("original")
+                canonical_smiles = smiles_value.get("canonical")
+                
+                if not original_smiles or not canonical_smiles:
+                    return _error_response("SMILES数据格式错误：缺少original或canonical字段")
+                
+                resolved_updates["smiles"] = original_smiles
+                resolved_updates["canonical_smiles"] = canonical_smiles
+                
+            elif isinstance(smiles_value, str):
+                # 直接输入的原始SMILES
+                from smiles_utils import canonicalize_smiles
+                success, canonical, error = canonicalize_smiles(smiles_value)
+                if not success:
+                    return _error_response(f"❌ SMILES标准化失败: {error}")
+                
+                resolved_updates["canonical_smiles"] = canonical
+        
+        # 验证字段
         is_valid, error_msg = validate_fields(table, resolved_updates, is_update=True)
         if not is_valid:
             return _error_response(error_msg)
-        
-        # 注意：SMILES的合法性已经在validate_fields中验证过了，这里不再重复验证
-        # 数据库存储原始SMILES字符串，检索时会进行标准化比较
         
         conn = _db_manager.get_connection()
         cursor = conn.cursor()
@@ -659,18 +812,25 @@ def update_record(
             conn.close()
             return _error_response(f"未找到 ID={record_id} 的记录")
         
-        # 如果是预览模式，显示当前内容和即将更新的内容
+        # 如果是预览模式，显示当前内容和即将更新的内容（过滤隐藏字段）
         if not confirm:
             conn.close()
+            
+            # 将record转换为字典并过滤隐藏字段
+            record_dict = {}
+            for i, field_name in enumerate(fields):
+                record_dict[field_name] = record[i]
+            
+            safe_record = _filter_hidden_fields(table, [record_dict])[0]
+            safe_updates = _filter_hidden_fields(table, [resolved_updates])[0]
+            
             result_text = f"⚠️ 更新预览（ID: {record_id}）\n\n"
             result_text += f"【当前内容】\n"
-            for i, field_name in enumerate(fields[1:], 1):  # 跳过id
-                result_text += f"  {field_name}: {record[i]}\n"
+            result_text += _build_display_text(safe_record, table, exclude_fields={'id'})
             
-            result_text += f"\n【即将更新的字段】\n"
-            for field_name, value in resolved_updates.items():
-                if field_name in schema["fields"] and not schema["fields"][field_name].get("auto_increment"):
-                    result_text += f"  {field_name}: {value}\n"
+            result_text += f"\n\n【即将更新的字段】\n"
+            for field_name, value in safe_updates.items():
+                result_text += f"  {field_name}: {value}\n"
             
             result_text += f"\n⚠️ 请用户确认后，使用 update_record(table=\"{table}\", record_id={record_id}, updates={resolved_updates}, confirm=True) 执行更新"
             return _success_response(result_text)
@@ -715,17 +875,24 @@ def update_record(
         updated = cursor.fetchone()
         conn.close()
         
-        # 格式化结果
+        # 格式化结果（过滤隐藏字段）
+        old_record = {}
+        new_record = {}
+        for i, field_name in enumerate(fields):
+            old_record[field_name] = record[i]
+            new_record[field_name] = updated[i]
+        
+        safe_old = _filter_hidden_fields(table, [old_record])[0]
+        safe_new = _filter_hidden_fields(table, [new_record])[0]
+        
         result_text = f"✅ 成功更新记录\n\n"
         result_text += f"【原始内容】\n"
         result_text += f"  ID: {record_id}\n"
-        for i, field_name in enumerate(fields[1:], 1):  # 跳过id
-            result_text += f"  {field_name}: {record[i]}\n"
+        result_text += _build_display_text(safe_old, table, exclude_fields={'id'})
         
-        result_text += f"\n【更新后】\n"
+        result_text += f"\n\n【更新后】\n"
         result_text += f"  ID: {updated[0]}\n"
-        for i, field_name in enumerate(fields[1:], 1):
-            result_text += f"  {field_name}: {updated[i]}\n"
+        result_text += _build_display_text(safe_new, table, exclude_fields={'id'})
         
         return _success_response(result_text)
         
@@ -859,13 +1026,23 @@ def delete_records(
             return _success_response("未找到匹配条件的记录")
         
         if not confirm:
-            # 预览模式
+            # 预览模式（过滤隐藏字段）
             conn.close()
-            result_text = f"⚠️ 找到 {len(records)} 条待删除记录：\n\n"
+            
+            # 转换并过滤隐藏字段
+            records_dict = []
             for record in records:
-                result_text += f"[ID: {record[0]}]\n"
-                for i, field_name in enumerate(fields[1:], 1):
-                    result_text += f"  {field_name}: {record[i]}\n"
+                record_dict = {}
+                for i, field_name in enumerate(fields):
+                    record_dict[field_name] = record[i]
+                records_dict.append(record_dict)
+            
+            safe_records = _filter_hidden_fields(table, records_dict)
+            
+            result_text = f"⚠️ 找到 {len(safe_records)} 条待删除记录：\n\n"
+            for record in safe_records:
+                result_text += f"[ID: {record.get('id', 'N/A')}]\n"
+                result_text += _build_display_text(record, table, exclude_fields={'id'})
                 result_text += "\n"
             
             result_text += "⚠️ 删除操作不可撤销！\n"

@@ -28,9 +28,19 @@ TABLE_SCHEMAS: Dict[str, Dict[str, Any]] = {
             "smiles": {
                 "type": "TEXT",
                 "required": True,
-                "description": "分子结构SMILES字符串",
+                "hidden": True,  # ⭐ 标记为隐藏字段，不返回给用户
+                "description": "分子结构SMILES字符串（机密字段）",
                 "aliases": ["SMILES", "smiles", "分子结构", "结构式"],
                 "validation": {"not_empty": True, "smiles_validation": True}
+            },
+            "canonical_smiles": {
+                "type": "TEXT",
+                "required": False,
+                "auto": True,
+                "hidden": True,  # ⭐ 标记为隐藏字段
+                "description": "标准化SMILES（系统自动计算，用于检索，机密字段）",
+                "aliases": [],
+                "validation": {}
             },
             "applicant": {
                 "type": "TEXT",
@@ -364,6 +374,63 @@ SMILES（Simplified Molecular Input Line Entry System）是化学分子结构的
 - 支持两种检索方式：
   1. 精确检索：查找完全相同的分子结构（基于标准化SMILES字符串匹配）
   2. 相似度检索：查找结构相似的分子（基于Morgan指纹和Tanimoto相似度，默认阈值0.7）
+
+【SMILES数据保护机制】⭐⭐⭐
+为保护SMILES数据隐私，系统实现了Token化保护：
+
+🔒 Token格式：
+- 用户输入的SMILES会被自动替换为Token：SMILES_<8位哈希>
+- 示例：用户输入"CCO"，你会看到"SMILES_a3c5b7d9"
+- Token是基于标准化SMILES生成的，相同分子的不同写法会映射到同一Token
+
+✅ 如何识别Token：
+- 所有以"SMILES_"开头且长度为15的字符串都是Token
+- 示例：SMILES_a3c5b7d9、SMILES_f2e4d8c1
+
+🎯 Token处理规则：
+1. **输入时**：用户输入的SMILES已被自动替换为Token，你直接使用Token即可
+2. **工具调用时**：将Token作为smiles字段的值传递给工具函数
+   - 示例：{"smiles": "SMILES_a3c5b7d9"}
+3. **输出时**：工具返回结果中不会包含SMILES字段（已被自动过滤）
+4. **字段映射**：Token会被自动识别为smiles字段，你按正常逻辑处理即可
+
+📋 实际示例：
+
+示例1：插入操作
+用户输入："插入报价：CCO，张三，10000，2024-01-15 10:00:00"
+你看到的："插入报价：SMILES_a3c5b7d9，张三，10000，2024-01-15 10:00:00"
+你的操作：
+  insert_record(table="quotation_records", data={
+    "smiles": "SMILES_a3c5b7d9",  ← Token
+    "applicant": "张三",
+    "quotation_amount": 10000,
+    "application_time": "2024-01-15 10:00:00"
+  })
+工具返回：
+  "✅ 成功插入1条记录
+   流水号(ID): 1001
+   applicant: 张三
+   quotation_amount: 10000
+   ..."  ← 注意：不包含smiles字段
+
+示例2：查询操作
+用户输入："查询CCO的报价"
+你看到的："查询SMILES_a3c5b7d9的报价"
+你的操作：
+  query_records(table="quotation_records", conditions={"smiles": "SMILES_a3c5b7d9"})
+工具返回：
+  "🔍 查询结果：
+   [ID: 1001]
+   applicant: 张三
+   quotation_amount: 10000
+   ..."  ← 注意：不包含smiles字段
+
+🚨 重要规则：
+- ✅ 直接使用Token，不要尝试"解密"或修改
+- ✅ Token会被自动识别为smiles字段
+- ✅ 所有返回结果都不包含SMILES信息，只显示业务字段
+- ❌ 不要在回复中提及Token的具体值（如"SMILES_a3c5b7d9"）
+- ❌ 不要尝试猜测Token对应的真实SMILES
 
 【SMILES检索优化策略】
 ✅ 所有涉及SMILES的检索都采用"精确优先"策略：

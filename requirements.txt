@@ -1,0 +1,31 @@
+# 化学分子报价管理系统 - 依赖包
+
+# 核心框架
+agentscope>=0.1.0
+
+# 化学计算库（SMILES处理）
+rdkit>=2023.9.1
+
+# 数据处理
+pandas>=2.0.0
+openpyxl>=3.1.0
+
+# 环境配置
+python-dotenv>=1.0.0
+
+# NumPy版本要求
+# 注意：RDKit可能与NumPy 2.x不兼容
+# 如遇到_ARRAY_API错误，请降级NumPy
+numpy<2.0.0
+
+# 说明：
+# 1. rdkit是SMILES标准化和验证的核心依赖
+# 2. pandas用于Excel批量导入功能
+# 3. openpyxl是pandas读取Excel文件的依赖
+# 4. numpy版本限制是为了确保RDKit兼容性
+#
+# 安装方法：
+# pip install -r requirements.txt
+#
+# 如果pip安装rdkit失败，建议使用conda：
+# conda install -c conda-forge rdkit
