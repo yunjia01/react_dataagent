@@ -79,9 +79,9 @@ def migrate_database(db_path: str = "text_data.db"):
                         continue
                     
                     # 计算canonical_smiles
-                    success, canonical, error = canonicalize_smiles(smiles)
+                    canonical, error = canonicalize_smiles(smiles)
                     
-                    if success and canonical:
+                    if canonical:
                         cursor.execute(
                             "UPDATE quotation_records SET canonical_smiles = ? WHERE id = ?",
                             (canonical, record_id)

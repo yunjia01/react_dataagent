@@ -62,23 +62,41 @@ class SMILESProtector:
         if not user_input or not isinstance(user_input, str):
             return user_input, []
         
-        # 提取所有可能的SMILES候选
-        candidates = self._extract_candidates_by_scan(user_input)
+        # ⭐ 优化：如果输入全是非ASCII字符，直接跳过（避免中文等导致的死循环）
+        if not any(c.isascii() for c in user_input):
+            if self.debug:
+                print("[DEBUG] 输入不包含ASCII字符，跳过SMILES检测")
+            return user_input, []
+        
+        # ⭐ 异常保护：提取候选时捕获异常
+        try:
+            # 提取所有可能的SMILES候选
+            candidates = self._extract_candidates_by_scan(user_input)
+        except Exception as e:
+            if self.debug:
+                print(f"[DEBUG] 提取SMILES候选时出错: {e}")
+            return user_input, []
         
         if not candidates:
             return user_input, []
         
         # 验证和Token化
         detected_smiles = []
-        replacements = []  # (原始SMILES, Token, 起始位置)
+        replacements = []  # (原始SMILES, Token, 起始位置, 结束位置)
         
         for candidate, start_pos, end_pos in candidates:
             # 快速过滤明显不是SMILES的字符串
             if not self._quick_filter(candidate):
                 continue
             
-            # 使用RDKit验证并标准化
-            success, canonical, error = self._canonicalize_cached(candidate)
+            # ⭐ 异常保护：验证SMILES时捕获异常
+            try:
+                # 使用RDKit验证并标准化
+                success, canonical, error = self._canonicalize_cached(candidate)
+            except Exception as e:
+                if self.debug:
+                    print(f"[DEBUG] 验证SMILES '{candidate}' 时出错: {e}")
+                continue
             
             if success and canonical:
                 # 生成或获取Token
@@ -185,8 +203,8 @@ class SMILESProtector:
         while i < len(text):
             char = text[i]
             
-            # SMILES必须以字母或方括号开头
-            if char.isalpha() or char == '[':
+            # ⭐ 修复：SMILES必须以ASCII字母或方括号开头（排除中文等Unicode字符）
+            if (char.isascii() and char.isalpha()) or char == '[':
                 # 扫描连续的SMILES字符
                 start = i
                 while i < len(text) and text[i] in self.SMILES_VALID_CHARS:
@@ -213,19 +231,23 @@ class SMILESProtector:
         if len(candidate) < 2 or len(candidate) > 500:
             return False
         
-        # 必须以字母或方括号开头
-        if not (candidate[0].isalpha() or candidate[0] == '['):
+        # ⭐ 修复：必须以ASCII字母或方括号开头
+        if not ((candidate[0].isascii() and candidate[0].isalpha()) or candidate[0] == '['):
             return False
         
         # 不能是纯数字
         if candidate.isdigit():
             return False
         
+        # ⭐ 优化：至少包含一个字母（排除纯符号）
+        if not any(c.isalpha() for c in candidate):
+            return False
+        
         # 常见的非SMILES关键词（中文、常见英文词）
         non_smiles_keywords = {
             '申请', '报价', '金额', '成单', '未成单', '时间', '日期',
             'insert', 'query', 'update', 'delete', 'table', 'data',
-            'true', 'false', 'null', 'none'
+            'true', 'false', 'null', 'none', 'select', 'from', 'where'
         }
         if candidate.lower() in non_smiles_keywords:
             return False
@@ -245,10 +267,17 @@ class SMILESProtector:
         if smiles in self._validation_cache:
             return self._validation_cache[smiles]
         
+        # ⭐ 安全检查：空字符串或过长
+        if not smiles or len(smiles) > 1000:
+            error_msg = "SMILES为空或过长"
+            self._validation_cache[smiles] = (False, None, error_msg)
+            return False, None, error_msg
+        
         # 调用smiles_utils进行标准化
         try:
             from smiles_utils import canonicalize_smiles
-            success, canonical, error = canonicalize_smiles(smiles)
+            canonical, error = canonicalize_smiles(smiles)
+            success = (canonical is not None)
             
             # 缓存结果
             self._validation_cache[smiles] = (success, canonical, error)

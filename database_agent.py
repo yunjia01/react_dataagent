@@ -24,8 +24,9 @@ from agentscope.memory import InMemoryMemory
 from agentscope.model import OpenAIChatModel
 from agentscope.tool import Toolkit
 
-# 导入SMILES保护器
+# 导入SMILES保护器和结果拦截器
 from smiles_protector import SMILESProtector
+from result_interceptor import create_interceptor
 import protected_tools
 
 # 导入Schema Registry
@@ -59,9 +60,15 @@ async def main() -> None:
     # ⭐ 初始化SMILES保护器
     protector = SMILESProtector(debug=False)
     protected_tools.set_protector(protector)
+    
+    # ⭐ 初始化结果拦截器（双通道输出）
+    interceptor = create_interceptor(protector, enable_user_channel=True)
+    protected_tools.set_interceptor(interceptor)
+    
     print("🛡️  SMILES数据保护已启用")
     print("   ├─ 输入脱敏：SMILES → Token")
-    print("   └─ 输出过滤：移除SMILES字段\n")
+    print("   ├─ 用户通道：显示完整数据（包含SMILES）")
+    print("   └─ LLM通道：移除SMILES字段（仅看脱敏数据）\n")
     
     # 创建工具集
     toolkit = Toolkit()
