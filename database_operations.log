@@ -438,3 +438,1470 @@ sqlite3.InterfaceError: Error binding parameter 0 - probably unsupported type.
 2026-01-23 16:48:41,429 - Tool - INFO - [CDXML_QUERY] 开始处理CDXML文件: C:\Users\qiang.fan02\Desktop\Structure2D_COMPOUND_CID_180.cdxml
 2026-01-23 16:48:41,474 - Tool - ERROR - [CDXML_QUERY] 文件验证失败: Open Babel不支持CDXML格式（版本太旧？）
 2026-01-23 16:48:54,225 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 10:27:49,139 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 10:27:49,141 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 10:27:49,146 - __main__ - INFO - [CONFIG] API Base URL: https://openai-oneapi.atompai.com/v1
+2026-01-26 10:27:49,146 - __main__ - INFO - [CONFIG] Model Name: gpt-5
+2026-01-26 10:27:49,147 - __main__ - INFO - [CONFIG] API Key: [HIDDEN]
+2026-01-26 10:28:01,452 - openai._base_client - INFO - Retrying request to /chat/completions in 0.427966 seconds
+2026-01-26 10:28:01,889 - openai._base_client - INFO - Retrying request to /chat/completions in 0.987796 seconds
+2026-01-26 10:31:07,511 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 10:31:07,514 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 10:31:07,519 - __main__ - INFO - [CONFIG] API Base URL: https://openai-oneapi.atompai.com/v1
+2026-01-26 10:31:07,519 - __main__ - INFO - [CONFIG] Model Name: gpt-5
+2026-01-26 10:31:07,519 - __main__ - INFO - [CONFIG] API Key: [HIDDEN]
+2026-01-26 10:31:25,340 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 10:37:37,143 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 10:37:39,841 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 13:49:19,367 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 13:49:19,370 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 13:49:19,377 - __main__ - INFO - [CONFIG] API Base URL: https://openai-oneapi.atompai.com/v1
+2026-01-26 13:49:19,377 - __main__ - INFO - [CONFIG] Model Name: gpt-5
+2026-01-26 13:49:19,377 - __main__ - INFO - [CONFIG] API Key: [HIDDEN]
+2026-01-26 13:49:34,624 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 13:49:43,405 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 13:49:46,932 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 13:50:06,282 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 13:50:06,779 - Tool - INFO - [CDXML_QUERY] 开始处理CDXML文件: C:\Users\qiang.fan02\Desktop\2112.cdxml
+2026-01-26 13:50:06,838 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 13:50:06,871 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 13:50:06,872 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 13:50:06,872 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 13:50:06,873 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 10 原子, 9 键
+2026-01-26 13:50:06,884 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 1: O.[HH].[HH].[HH].[HH].[HH].[HH]
+2026-01-26 13:50:06,884 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 1 个SMILES
+2026-01-26 13:50:06,884 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 1 个分子
+2026-01-26 13:50:06,886 - cdxml_utils - INFO - [CDXML] 标准化: O.[HH].[HH].[HH].[HH].[HH].[HH] → O.[HH].[HH].[HH].[HH].[HH].[HH]
+2026-01-26 13:50:06,886 - cdxml_utils - INFO - [CDXML] 标准化完成: 1个原始分子 → 1个唯一分子 (跳过0个无效)
+2026-01-26 13:50:06,886 - Tool - INFO - [CDXML_QUERY] 文件验证通过: 包含 1 个有效分子
+2026-01-26 13:50:06,887 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 13:50:06,887 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 13:50:06,887 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 13:50:06,888 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 13:50:06,888 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 10 原子, 9 键
+2026-01-26 13:50:06,888 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 1: O.[HH].[HH].[HH].[HH].[HH].[HH]
+2026-01-26 13:50:06,888 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 1 个SMILES
+2026-01-26 13:50:06,888 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 1 个分子
+2026-01-26 13:50:06,890 - cdxml_utils - INFO - [CDXML] 标准化: O.[HH].[HH].[HH].[HH].[HH].[HH] → O.[HH].[HH].[HH].[HH].[HH].[HH]
+2026-01-26 13:50:06,890 - cdxml_utils - INFO - [CDXML] 标准化完成: 1个原始分子 → 1个唯一分子 (跳过0个无效)
+2026-01-26 13:50:06,890 - Tool - INFO - [CDXML_QUERY] 成功提取 1 个唯一分子
+2026-01-26 13:50:06,890 - Tool - INFO - [CDXML_QUERY] 调用 query_records: 1个分子, mode=exact
+2026-01-26 13:50:06,895 - Tool - ERROR - [CDXML_QUERY] CDXML查询异常: 'ToolResponse' object has no attribute 'success'
+Traceback (most recent call last):
+  File "D:\Project\react_database\Tool.py", line 1468, in query_from_cdxml
+    if result.success:
+       ^^^^^^^^^^^^^^
+AttributeError: 'ToolResponse' object has no attribute 'success'
+2026-01-26 13:50:19,491 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 13:50:56,756 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 13:51:01,568 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 13:54:31,799 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 13:54:32,024 - Tool - INFO - [CDXML_QUERY] 开始处理CDXML文件: C:\Users\qiang.fan02\Desktop\32321.cdxml
+2026-01-26 13:54:32,024 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 13:54:32,024 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 13:54:32,024 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 13:54:32,024 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 13:54:32,024 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 13:54:32,024 - Tool - ERROR - [CDXML_QUERY] 文件验证失败: ❌ CDXML文件解析失败
+
+Open Babel: 不支持CDXML格式
+XML解析: CDXML文件中未找到SMILES信息
+文件包含: 27 个XML元素
+找到 1 个fragment节点
+建议：在ChemDraw中另存为.mol或.sdf格式
+
+💡 解决方案：
+1. 在ChemDraw中：File → Save As → 选择 'MDL Molfile (*.mol)' 格式
+2. 或者：Edit → Copy As → SMILES，然后直接把SMILES发给我查询
+3. 或者：File → Save As → 选择 'SDF (*.sdf)' 格式
+
+当前Open Babel版本: 3.1.0
+支持的格式: .mol, .sdf, .cdx（不支持 .cdxml）
+2026-01-26 13:54:37,842 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:08:30,677 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 14:08:30,680 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 14:08:30,686 - __main__ - INFO - [CONFIG] API Base URL: https://openai-oneapi.atompai.com/v1
+2026-01-26 14:08:30,686 - __main__ - INFO - [CONFIG] Model Name: gpt-5
+2026-01-26 14:08:30,686 - __main__ - INFO - [CONFIG] API Key: [HIDDEN]
+2026-01-26 14:08:53,291 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:08:58,513 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:09:06,527 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:09:06,849 - Tool - INFO - [CDXML_QUERY] 开始处理CDXML文件: C:\Users\qiang.fan02\Desktop\32321.cdxml
+2026-01-26 14:09:06,867 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 14:09:06,874 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 14:09:06,874 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 14:09:06,875 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 14:09:06,875 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 14:09:06,875 - cdxml_utils - INFO - [CDXML_XML] 解析警告 - 原子错误: 6, 键错误: 6
+2026-01-26 14:09:06,876 - cdxml_utils - WARNING - [CDXML_XML] 构建失败: 0个有效原子（6个原子解析错误）
+2026-01-26 14:09:06,876 - Tool - ERROR - [CDXML_QUERY] 文件验证失败: ❌ CDXML文件解析失败
+
+Open Babel: 不支持CDXML格式
+XML解析: CDXML文件中未找到SMILES信息
+文件包含: 27 个XML元素
+找到 1 个fragment节点
+建议：在ChemDraw中另存为.mol或.sdf格式
+
+💡 解决方案：
+1. 在ChemDraw中：File → Save As → 选择 'MDL Molfile (*.mol)' 格式
+2. 或者：Edit → Copy As → SMILES，然后直接把SMILES发给我查询
+3. 或者：File → Save As → 选择 'SDF (*.sdf)' 格式
+
+当前Open Babel版本: 3.1.0
+支持的格式: .mol, .sdf, .cdx（不支持 .cdxml）
+2026-01-26 14:09:14,289 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:12:29,944 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 14:12:29,947 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 14:12:29,952 - __main__ - INFO - [CONFIG] API Base URL: https://openai-oneapi.atompai.com/v1
+2026-01-26 14:12:29,952 - __main__ - INFO - [CONFIG] Model Name: gpt-5
+2026-01-26 14:12:29,952 - __main__ - INFO - [CONFIG] API Key: [HIDDEN]
+2026-01-26 14:12:44,878 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:12:47,943 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:13:02,000 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:13:02,782 - Tool - INFO - [CDXML_QUERY] 开始处理CDXML文件: C:\Users\qiang.fan02\Desktop\32321.cdxml
+2026-01-26 14:13:02,806 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 14:13:02,817 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 14:13:02,818 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 14:13:02,818 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 14:13:02,818 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 14:13:02,826 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 14:13:02,826 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 14:13:02,826 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 1 个唯一SMILES（标准化后）
+2026-01-26 14:13:02,827 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 1 个分子
+2026-01-26 14:13:02,827 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 14:13:02,827 - cdxml_utils - INFO - [CDXML] 标准化完成: 1个原始分子 → 1个唯一分子 (跳过0个无效)
+2026-01-26 14:13:02,827 - Tool - INFO - [CDXML_QUERY] 文件验证通过: 包含 1 个有效分子
+2026-01-26 14:13:02,828 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 14:13:02,828 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 14:13:02,829 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 14:13:02,829 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 14:13:02,829 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 14:13:02,830 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 14:13:02,831 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 14:13:02,831 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 1 个唯一SMILES（标准化后）
+2026-01-26 14:13:02,831 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 1 个分子
+2026-01-26 14:13:02,831 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 14:13:02,832 - cdxml_utils - INFO - [CDXML] 标准化完成: 1个原始分子 → 1个唯一分子 (跳过0个无效)
+2026-01-26 14:13:02,832 - Tool - INFO - [CDXML_QUERY] 成功提取 1 个唯一分子
+2026-01-26 14:13:02,832 - Tool - INFO - [CDXML_QUERY] 调用 query_records: 1个分子, mode=exact
+2026-01-26 14:13:02,834 - Tool - ERROR - [CDXML_QUERY] CDXML查询异常: 'ToolResponse' object has no attribute 'success'
+Traceback (most recent call last):
+  File "D:\Project\react_database\Tool.py", line 1468, in query_from_cdxml
+    if result.success:
+       ^^^^^^^^^^^^^^
+AttributeError: 'ToolResponse' object has no attribute 'success'
+2026-01-26 14:13:10,421 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:16:09,407 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 14:16:09,409 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 14:16:09,413 - __main__ - INFO - [CONFIG] API Base URL: https://openai-oneapi.atompai.com/v1
+2026-01-26 14:16:09,414 - __main__ - INFO - [CONFIG] Model Name: gpt-5
+2026-01-26 14:16:09,414 - __main__ - INFO - [CONFIG] API Key: [HIDDEN]
+2026-01-26 14:16:25,591 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:16:29,842 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:16:45,970 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:16:46,211 - Tool - INFO - [CDXML_QUERY] 开始处理CDXML文件: C:\Users\qiang.fan02\Desktop\32321.cdxml
+2026-01-26 14:16:46,229 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 14:16:46,240 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 14:16:46,241 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 14:16:46,241 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 14:16:46,242 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 14:16:46,249 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 14:16:46,250 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 14:16:46,250 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 1 个唯一SMILES（标准化后）
+2026-01-26 14:16:46,250 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 1 个分子
+2026-01-26 14:16:46,251 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 14:16:46,251 - cdxml_utils - INFO - [CDXML] 标准化完成: 1个原始分子 → 1个唯一分子 (跳过0个无效)
+2026-01-26 14:16:46,251 - Tool - INFO - [CDXML_QUERY] 文件验证通过: 包含 1 个有效分子
+2026-01-26 14:16:46,252 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 14:16:46,252 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 14:16:46,253 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 14:16:46,253 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 14:16:46,253 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 14:16:46,254 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 14:16:46,254 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 14:16:46,254 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 1 个唯一SMILES（标准化后）
+2026-01-26 14:16:46,255 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 1 个分子
+2026-01-26 14:16:46,255 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 14:16:46,255 - cdxml_utils - INFO - [CDXML] 标准化完成: 1个原始分子 → 1个唯一分子 (跳过0个无效)
+2026-01-26 14:16:46,256 - Tool - INFO - [CDXML_QUERY] 成功提取 1 个唯一分子
+2026-01-26 14:16:46,256 - Tool - INFO - [CDXML_QUERY] 调用 query_records: 1个分子, mode=exact
+2026-01-26 14:16:46,257 - Tool - INFO - [CDXML_QUERY] 查询完成
+2026-01-26 14:16:56,514 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:29:52,547 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 14:29:52,550 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 14:30:20,897 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 14:30:20,900 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 14:30:56,034 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 14:30:56,036 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 14:30:56,036 - Tool - INFO - [CDXML_QUERY] 开始处理CDXML文件: C:\Users\qiang.fan02\Desktop\32321.cdxml
+2026-01-26 14:30:56,059 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 14:30:56,066 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 14:30:56,067 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 14:30:56,067 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 14:30:56,067 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 14:30:56,143 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 14:30:56,143 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 14:30:56,143 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 1 个唯一SMILES（标准化后）
+2026-01-26 14:30:56,143 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 1 个分子
+2026-01-26 14:30:56,143 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 14:30:56,143 - cdxml_utils - INFO - [CDXML] 标准化完成: 1个原始分子 → 1个唯一分子 (跳过0个无效)
+2026-01-26 14:30:56,143 - Tool - INFO - [CDXML_QUERY] 文件验证通过: 包含 1 个有效分子
+2026-01-26 14:30:56,143 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 14:30:56,144 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 14:30:56,144 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 14:30:56,144 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 14:30:56,144 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 14:30:56,144 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 14:30:56,144 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 14:30:56,144 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 1 个唯一SMILES（标准化后）
+2026-01-26 14:30:56,144 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 1 个分子
+2026-01-26 14:30:56,145 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 14:30:56,145 - cdxml_utils - INFO - [CDXML] 标准化完成: 1个原始分子 → 1个唯一分子 (跳过0个无效)
+2026-01-26 14:30:56,145 - Tool - INFO - [CDXML_QUERY] 成功提取 1 个唯一分子
+2026-01-26 14:30:56,145 - Tool - INFO - [CDXML_QUERY] 调用 query_records: 1个分子, threshold=0.8, limit=5
+2026-01-26 14:30:56,145 - Tool - INFO - [CDXML_QUERY] 查询完成
+2026-01-26 14:36:51,305 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 14:36:51,307 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 14:36:51,307 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\32321.cdxml
+2026-01-26 14:36:51,329 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 14:36:51,337 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 14:36:51,337 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 14:36:51,338 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 14:36:51,338 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 14:36:51,418 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 14:36:51,418 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 14:36:51,418 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 1 个唯一SMILES（标准化后）
+2026-01-26 14:36:51,418 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 1 个分子
+2026-01-26 14:36:51,418 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 14:36:51,418 - cdxml_utils - INFO - [CDXML] 标准化完成: 1个原始分子 → 1个唯一分子 (跳过0个无效)
+2026-01-26 14:36:51,419 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 14:36:51,419 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 14:36:51,419 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 14:36:51,419 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 14:36:51,419 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 14:36:51,420 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 14:36:51,420 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 14:36:51,420 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 1 个唯一SMILES（标准化后）
+2026-01-26 14:36:51,420 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 1 个分子
+2026-01-26 14:36:51,420 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 14:36:51,420 - cdxml_utils - INFO - [CDXML] 标准化完成: 1个原始分子 → 1个唯一分子 (跳过0个无效)
+2026-01-26 14:36:51,420 - Tool - INFO - [CDXML_QUERY] 成功提取 1 个唯一分子
+2026-01-26 14:36:51,420 - Tool - INFO - [CDXML_QUERY] 转发查询: 1个SMILES, limit=5, 额外条件=0个
+2026-01-26 14:36:51,421 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\32321.cdxml
+2026-01-26 14:36:51,421 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 14:36:51,421 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 14:36:51,422 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 14:36:51,422 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 14:36:51,422 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 14:36:51,422 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 14:36:51,422 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 14:36:51,422 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 1 个唯一SMILES（标准化后）
+2026-01-26 14:36:51,422 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 1 个分子
+2026-01-26 14:36:51,423 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 14:36:51,423 - cdxml_utils - INFO - [CDXML] 标准化完成: 1个原始分子 → 1个唯一分子 (跳过0个无效)
+2026-01-26 14:36:51,423 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 14:36:51,423 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 14:36:51,423 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 14:36:51,423 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 14:36:51,423 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 14:36:51,424 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 14:36:51,424 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 14:36:51,424 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 1 个唯一SMILES（标准化后）
+2026-01-26 14:36:51,424 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 1 个分子
+2026-01-26 14:36:51,424 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 14:36:51,424 - cdxml_utils - INFO - [CDXML] 标准化完成: 1个原始分子 → 1个唯一分子 (跳过0个无效)
+2026-01-26 14:36:51,424 - Tool - INFO - [CDXML_QUERY] 成功提取 1 个唯一分子
+2026-01-26 14:36:51,424 - Tool - INFO - [CDXML_QUERY] 转发查询: 1个SMILES, limit=10, 额外条件=1个
+2026-01-26 14:38:25,904 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 14:38:25,908 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 14:38:25,913 - __main__ - INFO - [CONFIG] API Base URL: https://openai-oneapi.atompai.com/v1
+2026-01-26 14:38:25,913 - __main__ - INFO - [CONFIG] Model Name: gpt-5
+2026-01-26 14:38:25,913 - __main__ - INFO - [CONFIG] API Key: [HIDDEN]
+2026-01-26 14:38:42,073 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:38:46,294 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:38:57,311 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:38:57,610 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\32321.cdxml
+2026-01-26 14:38:57,628 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 14:38:57,635 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 14:38:57,635 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 14:38:57,636 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 14:38:57,636 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 14:38:57,644 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 14:38:57,644 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 14:38:57,644 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 1 个唯一SMILES（标准化后）
+2026-01-26 14:38:57,644 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 1 个分子
+2026-01-26 14:38:57,644 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 14:38:57,645 - cdxml_utils - INFO - [CDXML] 标准化完成: 1个原始分子 → 1个唯一分子 (跳过0个无效)
+2026-01-26 14:38:57,645 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 14:38:57,645 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 14:38:57,645 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 14:38:57,645 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 14:38:57,645 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 14:38:57,646 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 14:38:57,646 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 14:38:57,646 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 1 个唯一SMILES（标准化后）
+2026-01-26 14:38:57,646 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 1 个分子
+2026-01-26 14:38:57,646 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 14:38:57,646 - cdxml_utils - INFO - [CDXML] 标准化完成: 1个原始分子 → 1个唯一分子 (跳过0个无效)
+2026-01-26 14:38:57,646 - Tool - INFO - [CDXML_QUERY] 成功提取 1 个唯一分子
+2026-01-26 14:38:57,646 - Tool - ERROR - [CDXML_QUERY] CDXML查询异常: 'str' object has no attribute 'copy'
+Traceback (most recent call last):
+  File "D:\Project\react_database\Tool.py", line 1429, in query_from_cdxml
+    merged_conditions = conditions.copy() if conditions else {}
+                        ^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'copy'
+2026-01-26 14:39:07,216 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:41:36,263 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 14:41:36,265 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 14:41:36,267 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\32321.cdxml
+2026-01-26 14:41:36,267 - Tool - INFO - [CDXML_QUERY] 忽略mode参数（exact），查询模式在query_records中统一配置
+2026-01-26 14:41:36,290 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 14:41:36,296 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 14:41:36,297 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 14:41:36,297 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 14:41:36,297 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 14:41:36,377 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 14:41:36,377 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 14:41:36,377 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 1 个唯一SMILES（标准化后）
+2026-01-26 14:41:36,378 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 1 个分子
+2026-01-26 14:41:36,378 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 14:41:36,378 - cdxml_utils - INFO - [CDXML] 标准化完成: 1个原始分子 → 1个唯一分子 (跳过0个无效)
+2026-01-26 14:41:36,378 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 14:41:36,378 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 14:41:36,378 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 14:41:36,379 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 14:41:36,379 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 14:41:36,379 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 14:41:36,379 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 14:41:36,379 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 1 个唯一SMILES（标准化后）
+2026-01-26 14:41:36,379 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 1 个分子
+2026-01-26 14:41:36,379 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 14:41:36,380 - cdxml_utils - INFO - [CDXML] 标准化完成: 1个原始分子 → 1个唯一分子 (跳过0个无效)
+2026-01-26 14:41:36,380 - Tool - INFO - [CDXML_QUERY] 成功提取 1 个唯一分子
+2026-01-26 14:41:36,380 - Tool - INFO - [CDXML_QUERY] 转发查询: 1个SMILES, limit=100, 额外条件=0个
+2026-01-26 14:41:36,381 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\32321.cdxml
+2026-01-26 14:41:36,382 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 14:41:36,382 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 14:41:36,382 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 14:41:36,382 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 14:41:36,382 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 14:41:36,383 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 14:41:36,383 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 14:41:36,383 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 1 个唯一SMILES（标准化后）
+2026-01-26 14:41:36,383 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 1 个分子
+2026-01-26 14:41:36,383 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 14:41:36,383 - cdxml_utils - INFO - [CDXML] 标准化完成: 1个原始分子 → 1个唯一分子 (跳过0个无效)
+2026-01-26 14:41:36,384 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 14:41:36,384 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 14:41:36,384 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 14:41:36,384 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 14:41:36,384 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 14:41:36,384 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 14:41:36,384 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 14:41:36,385 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 1 个唯一SMILES（标准化后）
+2026-01-26 14:41:36,385 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 1 个分子
+2026-01-26 14:41:36,385 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 14:41:36,385 - cdxml_utils - INFO - [CDXML] 标准化完成: 1个原始分子 → 1个唯一分子 (跳过0个无效)
+2026-01-26 14:41:36,385 - Tool - INFO - [CDXML_QUERY] 成功提取 1 个唯一分子
+2026-01-26 14:41:36,385 - Tool - INFO - [CDXML_QUERY] 转发查询: 1个SMILES, limit=5, 额外条件=0个
+2026-01-26 14:41:36,386 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\32321.cdxml
+2026-01-26 14:41:36,386 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 14:41:36,386 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 14:41:36,386 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 14:41:36,386 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 14:41:36,386 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 14:41:36,387 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 14:41:36,387 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 14:41:36,387 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 1 个唯一SMILES（标准化后）
+2026-01-26 14:41:36,387 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 1 个分子
+2026-01-26 14:41:36,387 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 14:41:36,387 - cdxml_utils - INFO - [CDXML] 标准化完成: 1个原始分子 → 1个唯一分子 (跳过0个无效)
+2026-01-26 14:41:36,387 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 14:41:36,387 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 14:41:36,388 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 14:41:36,388 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 14:41:36,388 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 14:41:36,388 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 14:41:36,388 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 14:41:36,388 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 1 个唯一SMILES（标准化后）
+2026-01-26 14:41:36,388 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 1 个分子
+2026-01-26 14:41:36,388 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 14:41:36,388 - cdxml_utils - INFO - [CDXML] 标准化完成: 1个原始分子 → 1个唯一分子 (跳过0个无效)
+2026-01-26 14:41:36,388 - Tool - INFO - [CDXML_QUERY] 成功提取 1 个唯一分子
+2026-01-26 14:41:36,388 - Tool - WARNING - [CDXML_QUERY] conditions参数类型错误: <class 'str'>, 期望dict，忽略该参数
+2026-01-26 14:41:36,388 - Tool - INFO - [CDXML_QUERY] 转发查询: 1个SMILES, limit=5, 额外条件=0个
+2026-01-26 14:43:27,835 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 14:43:27,837 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 14:43:27,842 - __main__ - INFO - [CONFIG] API Base URL: https://openai-oneapi.atompai.com/v1
+2026-01-26 14:43:27,842 - __main__ - INFO - [CONFIG] Model Name: gpt-5
+2026-01-26 14:43:27,842 - __main__ - INFO - [CONFIG] API Key: [HIDDEN]
+2026-01-26 14:43:46,493 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:43:55,166 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:44:14,314 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:44:24,044 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:44:24,294 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\32321.cdxml
+2026-01-26 14:44:24,313 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 14:44:24,320 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 14:44:24,321 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 14:44:24,321 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 14:44:24,321 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 14:44:24,329 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 14:44:24,330 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 14:44:24,330 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 1 个唯一SMILES（标准化后）
+2026-01-26 14:44:24,330 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 1 个分子
+2026-01-26 14:44:24,330 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 14:44:24,330 - cdxml_utils - INFO - [CDXML] 标准化完成: 1个原始分子 → 1个唯一分子 (跳过0个无效)
+2026-01-26 14:44:24,331 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 14:44:24,331 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 14:44:24,332 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 14:44:24,332 - cdxml_utils - INFO - [CDXML_XML] 找到 1 个fragment节点
+2026-01-26 14:44:24,332 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 14:44:24,332 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 14:44:24,333 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 14:44:24,333 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 1 个唯一SMILES（标准化后）
+2026-01-26 14:44:24,333 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 1 个分子
+2026-01-26 14:44:24,333 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 14:44:24,333 - cdxml_utils - INFO - [CDXML] 标准化完成: 1个原始分子 → 1个唯一分子 (跳过0个无效)
+2026-01-26 14:44:24,333 - Tool - INFO - [CDXML_QUERY] 成功提取 1 个唯一分子
+2026-01-26 14:44:24,333 - Tool - WARNING - [CDXML_QUERY] conditions参数类型错误: <class 'str'>, 期望dict，忽略该参数
+2026-01-26 14:44:24,333 - Tool - INFO - [CDXML_QUERY] 转发查询: 1个SMILES, limit=100, 额外条件=0个
+2026-01-26 14:44:28,960 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:51:32,782 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:52:00,604 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:52:12,219 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:52:12,710 - Tool - INFO - [INSERT] 开始插入: 表=quotation_records, confirm_duplicate=False
+2026-01-26 14:52:12,711 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.02MB)
+2026-01-26 14:52:19,891 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:52:28,450 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:52:31,878 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:53:04,176 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:53:04,434 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\d.cdxml
+2026-01-26 14:53:04,435 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 14:53:04,435 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 14:53:04,436 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 14:53:04,436 - cdxml_utils - INFO - [CDXML_XML] 找到 2 个fragment节点
+2026-01-26 14:53:04,436 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 14:53:04,437 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 14:53:04,437 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 14:53:04,437 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 9 原子, 9 键
+2026-01-26 14:53:04,438 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 21: ClP(Cl)c1ccccc1 (9原子, 9键)
+2026-01-26 14:53:04,438 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: ClP(Cl)c1ccccc1 -> ClP(Cl)c1ccccc1
+2026-01-26 14:53:04,438 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 2 个唯一SMILES（标准化后）
+2026-01-26 14:53:04,439 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 2 个分子
+2026-01-26 14:53:04,439 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 14:53:04,439 - cdxml_utils - INFO - [CDXML] 标准化: ClP(Cl)c1ccccc1 → ClP(Cl)c1ccccc1
+2026-01-26 14:53:04,440 - cdxml_utils - INFO - [CDXML] 标准化完成: 2个原始分子 → 2个唯一分子 (跳过0个无效)
+2026-01-26 14:53:04,440 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 14:53:04,440 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 14:53:04,441 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 14:53:04,441 - cdxml_utils - INFO - [CDXML_XML] 找到 2 个fragment节点
+2026-01-26 14:53:04,441 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 6 原子, 6 键
+2026-01-26 14:53:04,442 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 14:53:04,442 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 14:53:04,443 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 9 原子, 9 键
+2026-01-26 14:53:04,443 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 21: ClP(Cl)c1ccccc1 (9原子, 9键)
+2026-01-26 14:53:04,443 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: ClP(Cl)c1ccccc1 -> ClP(Cl)c1ccccc1
+2026-01-26 14:53:04,444 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 2 个唯一SMILES（标准化后）
+2026-01-26 14:53:04,444 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 2 个分子
+2026-01-26 14:53:04,444 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 14:53:04,445 - cdxml_utils - INFO - [CDXML] 标准化: ClP(Cl)c1ccccc1 → ClP(Cl)c1ccccc1
+2026-01-26 14:53:04,445 - cdxml_utils - INFO - [CDXML] 标准化完成: 2个原始分子 → 2个唯一分子 (跳过0个无效)
+2026-01-26 14:53:04,445 - Tool - INFO - [CDXML_QUERY] 成功提取 2 个唯一分子
+2026-01-26 14:53:04,445 - Tool - WARNING - [CDXML_QUERY] conditions参数类型错误: <class 'str'>, 期望dict，忽略该参数
+2026-01-26 14:53:04,445 - Tool - INFO - [CDXML_QUERY] 转发查询: 2个SMILES, limit=100, 额外条件=0个
+2026-01-26 14:53:09,450 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 14:53:16,627 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:56:03,948 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:56:04,317 - Tool - INFO - [INSERT] 开始插入: 表=quotation_records, confirm_duplicate=False
+2026-01-26 14:56:04,318 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.02MB)
+2026-01-26 14:56:09,333 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 14:56:18,463 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:57:07,231 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:57:07,749 - Tool - INFO - [INSERT] 开始插入: 表=quotation_records, confirm_duplicate=False
+2026-01-26 14:57:07,751 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.02MB)
+2026-01-26 14:57:12,753 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 14:57:17,761 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 14:57:22,493 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:57:39,564 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 14:57:44,667 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 14:57:47,987 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:09:18,479 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:09:18,727 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\126.cdxml
+2026-01-26 15:09:18,727 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 15:09:18,727 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 15:09:18,728 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 15:09:18,728 - cdxml_utils - INFO - [CDXML_XML] 找到 2 个fragment节点
+2026-01-26 15:09:18,728 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 3 原子, 2 键
+2026-01-26 15:09:18,728 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 8: CCO (3原子, 2键)
+2026-01-26 15:09:18,728 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: CCO -> CCO
+2026-01-26 15:09:18,728 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 6 原子, 6 键
+2026-01-26 15:09:18,729 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 15:09:18,729 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 15:09:18,729 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 2 个唯一SMILES（标准化后）
+2026-01-26 15:09:18,729 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 2 个分子
+2026-01-26 15:09:18,729 - cdxml_utils - INFO - [CDXML] 标准化: CCO → CCO
+2026-01-26 15:09:18,729 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 15:09:18,729 - cdxml_utils - INFO - [CDXML] 标准化完成: 2个原始分子 → 2个唯一分子 (跳过0个无效)
+2026-01-26 15:09:18,730 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 15:09:18,730 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 15:09:18,730 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 15:09:18,730 - cdxml_utils - INFO - [CDXML_XML] 找到 2 个fragment节点
+2026-01-26 15:09:18,730 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 3 原子, 2 键
+2026-01-26 15:09:18,731 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 8: CCO (3原子, 2键)
+2026-01-26 15:09:18,731 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: CCO -> CCO
+2026-01-26 15:09:18,731 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 6 原子, 6 键
+2026-01-26 15:09:18,731 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 15:09:18,731 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 15:09:18,731 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 2 个唯一SMILES（标准化后）
+2026-01-26 15:09:18,732 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 2 个分子
+2026-01-26 15:09:18,732 - cdxml_utils - INFO - [CDXML] 标准化: CCO → CCO
+2026-01-26 15:09:18,732 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 15:09:18,732 - cdxml_utils - INFO - [CDXML] 标准化完成: 2个原始分子 → 2个唯一分子 (跳过0个无效)
+2026-01-26 15:09:18,732 - Tool - INFO - [CDXML_QUERY] 成功提取 2 个唯一分子
+2026-01-26 15:09:18,732 - Tool - WARNING - [CDXML_QUERY] conditions参数类型错误: <class 'str'>, 期望dict，忽略该参数
+2026-01-26 15:09:18,732 - Tool - INFO - [CDXML_QUERY] 转发查询: 2个SMILES, limit=100, 额外条件=0个
+2026-01-26 15:09:23,744 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 15:09:30,545 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:13:11,624 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:13:11,966 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\test.cdxml
+2026-01-26 15:13:11,966 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 15:13:11,966 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 15:13:11,967 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 15:13:11,967 - cdxml_utils - INFO - [CDXML_XML] 找到 3 个fragment节点
+2026-01-26 15:13:11,967 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 7 原子, 7 键
+2026-01-26 15:13:11,968 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 36: Cc1ccccc1 (7原子, 7键)
+2026-01-26 15:13:11,968 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: Cc1ccccc1 -> Cc1ccccc1
+2026-01-26 15:13:11,968 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 9 原子, 9 键
+2026-01-26 15:13:11,968 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 43: ClP(Cl)c1ccccc1 (9原子, 9键)
+2026-01-26 15:13:11,968 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: ClP(Cl)c1ccccc1 -> ClP(Cl)c1ccccc1
+2026-01-26 15:13:11,969 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 6 原子, 6 键
+2026-01-26 15:13:11,969 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 15:13:11,969 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 15:13:11,969 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 3 个唯一SMILES（标准化后）
+2026-01-26 15:13:11,969 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 3 个分子
+2026-01-26 15:13:11,970 - cdxml_utils - INFO - [CDXML] 标准化: Cc1ccccc1 → Cc1ccccc1
+2026-01-26 15:13:11,970 - cdxml_utils - INFO - [CDXML] 标准化: ClP(Cl)c1ccccc1 → ClP(Cl)c1ccccc1
+2026-01-26 15:13:11,970 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 15:13:11,970 - cdxml_utils - INFO - [CDXML] 标准化完成: 3个原始分子 → 3个唯一分子 (跳过0个无效)
+2026-01-26 15:13:11,970 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 15:13:11,970 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 15:13:11,971 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 15:13:11,971 - cdxml_utils - INFO - [CDXML_XML] 找到 3 个fragment节点
+2026-01-26 15:13:11,971 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 7 原子, 7 键
+2026-01-26 15:13:11,971 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 36: Cc1ccccc1 (7原子, 7键)
+2026-01-26 15:13:11,972 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: Cc1ccccc1 -> Cc1ccccc1
+2026-01-26 15:13:11,972 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 9 原子, 9 键
+2026-01-26 15:13:11,972 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 43: ClP(Cl)c1ccccc1 (9原子, 9键)
+2026-01-26 15:13:11,972 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: ClP(Cl)c1ccccc1 -> ClP(Cl)c1ccccc1
+2026-01-26 15:13:11,973 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 6 原子, 6 键
+2026-01-26 15:13:11,973 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 15:13:11,973 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 15:13:11,973 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 3 个唯一SMILES（标准化后）
+2026-01-26 15:13:11,973 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 3 个分子
+2026-01-26 15:13:11,974 - cdxml_utils - INFO - [CDXML] 标准化: Cc1ccccc1 → Cc1ccccc1
+2026-01-26 15:13:11,974 - cdxml_utils - INFO - [CDXML] 标准化: ClP(Cl)c1ccccc1 → ClP(Cl)c1ccccc1
+2026-01-26 15:13:11,974 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 15:13:11,974 - cdxml_utils - INFO - [CDXML] 标准化完成: 3个原始分子 → 3个唯一分子 (跳过0个无效)
+2026-01-26 15:13:11,974 - Tool - INFO - [CDXML_QUERY] 成功提取 3 个唯一分子
+2026-01-26 15:13:11,974 - Tool - WARNING - [CDXML_QUERY] conditions参数类型错误: <class 'str'>, 期望dict，忽略该参数
+2026-01-26 15:13:11,974 - Tool - INFO - [CDXML_QUERY] 转发查询: 3个SMILES, limit=100, 额外条件=0个
+2026-01-26 15:13:16,979 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 15:13:25,156 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:20:39,153 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:20:39,421 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\test.cdxml
+2026-01-26 15:20:39,421 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 15:20:39,421 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 15:20:39,422 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 15:20:39,422 - cdxml_utils - INFO - [CDXML_XML] 找到 3 个fragment节点
+2026-01-26 15:20:39,422 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 7 原子, 7 键
+2026-01-26 15:20:39,422 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 36: Cc1ccccc1 (7原子, 7键)
+2026-01-26 15:20:39,423 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: Cc1ccccc1 -> Cc1ccccc1
+2026-01-26 15:20:39,423 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 9 原子, 9 键
+2026-01-26 15:20:39,423 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 43: ClP(Cl)c1ccccc1 (9原子, 9键)
+2026-01-26 15:20:39,423 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: ClP(Cl)c1ccccc1 -> ClP(Cl)c1ccccc1
+2026-01-26 15:20:39,423 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 6 原子, 6 键
+2026-01-26 15:20:39,424 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 15:20:39,424 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 15:20:39,424 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 3 个唯一SMILES（标准化后）
+2026-01-26 15:20:39,424 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 3 个分子
+2026-01-26 15:20:39,424 - cdxml_utils - INFO - [CDXML] 标准化: Cc1ccccc1 → Cc1ccccc1
+2026-01-26 15:20:39,425 - cdxml_utils - INFO - [CDXML] 标准化: ClP(Cl)c1ccccc1 → ClP(Cl)c1ccccc1
+2026-01-26 15:20:39,425 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 15:20:39,425 - cdxml_utils - INFO - [CDXML] 标准化完成: 3个原始分子 → 3个唯一分子 (跳过0个无效)
+2026-01-26 15:20:39,425 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 15:20:39,425 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 15:20:39,426 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 15:20:39,426 - cdxml_utils - INFO - [CDXML_XML] 找到 3 个fragment节点
+2026-01-26 15:20:39,426 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 7 原子, 7 键
+2026-01-26 15:20:39,426 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 36: Cc1ccccc1 (7原子, 7键)
+2026-01-26 15:20:39,427 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: Cc1ccccc1 -> Cc1ccccc1
+2026-01-26 15:20:39,427 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 9 原子, 9 键
+2026-01-26 15:20:39,427 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 43: ClP(Cl)c1ccccc1 (9原子, 9键)
+2026-01-26 15:20:39,427 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: ClP(Cl)c1ccccc1 -> ClP(Cl)c1ccccc1
+2026-01-26 15:20:39,427 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 6 原子, 6 键
+2026-01-26 15:20:39,428 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 15:20:39,428 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 15:20:39,428 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 3 个唯一SMILES（标准化后）
+2026-01-26 15:20:39,428 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 3 个分子
+2026-01-26 15:20:39,428 - cdxml_utils - INFO - [CDXML] 标准化: Cc1ccccc1 → Cc1ccccc1
+2026-01-26 15:20:39,428 - cdxml_utils - INFO - [CDXML] 标准化: ClP(Cl)c1ccccc1 → ClP(Cl)c1ccccc1
+2026-01-26 15:20:39,429 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 15:20:39,429 - cdxml_utils - INFO - [CDXML] 标准化完成: 3个原始分子 → 3个唯一分子 (跳过0个无效)
+2026-01-26 15:20:39,429 - Tool - INFO - [CDXML_QUERY] 成功提取 3 个唯一分子
+2026-01-26 15:20:39,429 - Tool - WARNING - [CDXML_QUERY] conditions参数类型错误: <class 'str'>, 期望dict，忽略该参数
+2026-01-26 15:20:39,429 - Tool - INFO - [CDXML_QUERY] 转发查询: 3个SMILES, limit=100, 额外条件=0个
+2026-01-26 15:20:44,435 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 15:20:59,101 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:21:36,579 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:21:42,220 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 15:21:47,242 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 15:21:52,272 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 15:22:02,999 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:22:50,138 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:22:55,735 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 15:23:00,774 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 15:23:05,820 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 15:23:16,783 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:27:26,011 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:27:26,545 - Tool - INFO - [INSERT] 开始插入: 表=quotation_records, confirm_duplicate=False
+2026-01-26 15:27:26,548 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.02MB)
+2026-01-26 15:27:31,555 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 15:27:36,569 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 15:27:43,898 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:29:34,895 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:29:35,078 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\test.cdxml
+2026-01-26 15:29:35,078 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 15:29:35,078 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 15:29:35,079 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 15:29:35,079 - cdxml_utils - INFO - [CDXML_XML] 找到 3 个fragment节点
+2026-01-26 15:29:35,079 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 9 原子, 9 键
+2026-01-26 15:29:35,079 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 43: ClP(Cl)c1ccccc1 (9原子, 9键)
+2026-01-26 15:29:35,080 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: ClP(Cl)c1ccccc1 -> ClP(Cl)c1ccccc1
+2026-01-26 15:29:35,080 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 6 原子, 6 键
+2026-01-26 15:29:35,080 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 15:29:35,080 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 15:29:35,080 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 3 原子, 2 键
+2026-01-26 15:29:35,081 - cdxml_utils - INFO - [CDXML_XML] 解析警告 - 原子错误: 1, 键错误: 1
+2026-01-26 15:29:35,081 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 60: C[O-] (2原子, 1键)
+2026-01-26 15:29:35,081 - cdxml_utils - INFO -   └─ 成功构建，但有警告: 1个原子问题, 1个键问题
+2026-01-26 15:29:35,081 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: C[O-] -> C[O-]
+2026-01-26 15:29:35,081 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 3 个唯一SMILES（标准化后）
+2026-01-26 15:29:35,081 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 3 个分子
+2026-01-26 15:29:35,081 - cdxml_utils - INFO - [CDXML] 标准化: ClP(Cl)c1ccccc1 → ClP(Cl)c1ccccc1
+2026-01-26 15:29:35,081 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 15:29:35,082 - cdxml_utils - INFO - [CDXML] 标准化: C[O-] → C[O-]
+2026-01-26 15:29:35,082 - cdxml_utils - INFO - [CDXML] 标准化完成: 3个原始分子 → 3个唯一分子 (跳过0个无效)
+2026-01-26 15:29:35,082 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 15:29:35,082 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 15:29:35,082 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 15:29:35,083 - cdxml_utils - INFO - [CDXML_XML] 找到 3 个fragment节点
+2026-01-26 15:29:35,083 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 9 原子, 9 键
+2026-01-26 15:29:35,083 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 43: ClP(Cl)c1ccccc1 (9原子, 9键)
+2026-01-26 15:29:35,083 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: ClP(Cl)c1ccccc1 -> ClP(Cl)c1ccccc1
+2026-01-26 15:29:35,083 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 6 原子, 6 键
+2026-01-26 15:29:35,083 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 15:29:35,084 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 15:29:35,084 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 3 原子, 2 键
+2026-01-26 15:29:35,084 - cdxml_utils - INFO - [CDXML_XML] 解析警告 - 原子错误: 1, 键错误: 1
+2026-01-26 15:29:35,084 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 60: C[O-] (2原子, 1键)
+2026-01-26 15:29:35,084 - cdxml_utils - INFO -   └─ 成功构建，但有警告: 1个原子问题, 1个键问题
+2026-01-26 15:29:35,084 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: C[O-] -> C[O-]
+2026-01-26 15:29:35,085 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 3 个唯一SMILES（标准化后）
+2026-01-26 15:29:35,085 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 3 个分子
+2026-01-26 15:29:35,085 - cdxml_utils - INFO - [CDXML] 标准化: ClP(Cl)c1ccccc1 → ClP(Cl)c1ccccc1
+2026-01-26 15:29:35,085 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 15:29:35,085 - cdxml_utils - INFO - [CDXML] 标准化: C[O-] → C[O-]
+2026-01-26 15:29:35,085 - cdxml_utils - INFO - [CDXML] 标准化完成: 3个原始分子 → 3个唯一分子 (跳过0个无效)
+2026-01-26 15:29:35,085 - Tool - INFO - [CDXML_QUERY] 成功提取 3 个唯一分子
+2026-01-26 15:29:35,085 - Tool - WARNING - [CDXML_QUERY] conditions参数类型错误: <class 'str'>, 期望dict，忽略该参数
+2026-01-26 15:29:35,086 - Tool - INFO - [CDXML_QUERY] 转发查询: 3个SMILES, limit=100, 额外条件=0个
+2026-01-26 15:29:40,096 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 15:29:51,887 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:43:36,668 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 15:43:36,671 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 15:43:36,671 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\test.cdxml
+2026-01-26 15:43:36,693 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 15:43:36,701 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 15:43:36,702 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 15:43:36,702 - cdxml_utils - INFO - [CDXML_XML] 找到 3 个fragment节点
+2026-01-26 15:43:36,702 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 9 原子, 9 键
+2026-01-26 15:43:36,786 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 43: ClP(Cl)c1ccccc1 (9原子, 9键)
+2026-01-26 15:43:36,787 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: ClP(Cl)c1ccccc1 -> ClP(Cl)c1ccccc1
+2026-01-26 15:43:36,787 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 6 原子, 6 键
+2026-01-26 15:43:36,787 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 15:43:36,787 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 15:43:36,787 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 3 原子, 2 键
+2026-01-26 15:43:36,788 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 60: [C+]#C[O-] (3原子, 2键)
+2026-01-26 15:43:36,788 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: [C+]#C[O-] -> [C+]#C[O-]
+2026-01-26 15:43:36,788 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 3 个唯一SMILES（标准化后）
+2026-01-26 15:43:36,788 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 3 个分子
+2026-01-26 15:43:36,788 - cdxml_utils - INFO - [CDXML] 标准化: ClP(Cl)c1ccccc1 → ClP(Cl)c1ccccc1
+2026-01-26 15:43:36,788 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 15:43:36,789 - cdxml_utils - INFO - [CDXML] 标准化: [C+]#C[O-] → [C+]#C[O-]
+2026-01-26 15:43:36,789 - cdxml_utils - INFO - [CDXML] 标准化完成: 3个原始分子 → 3个唯一分子 (跳过0个无效)
+2026-01-26 15:43:36,789 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 15:43:36,789 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 15:43:36,789 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 15:43:36,789 - cdxml_utils - INFO - [CDXML_XML] 找到 3 个fragment节点
+2026-01-26 15:43:36,790 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 9 原子, 9 键
+2026-01-26 15:43:36,790 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 43: ClP(Cl)c1ccccc1 (9原子, 9键)
+2026-01-26 15:43:36,790 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: ClP(Cl)c1ccccc1 -> ClP(Cl)c1ccccc1
+2026-01-26 15:43:36,790 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 6 原子, 6 键
+2026-01-26 15:43:36,790 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 15:43:36,790 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 15:43:36,790 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 3 原子, 2 键
+2026-01-26 15:43:36,791 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 60: [C+]#C[O-] (3原子, 2键)
+2026-01-26 15:43:36,791 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: [C+]#C[O-] -> [C+]#C[O-]
+2026-01-26 15:43:36,791 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 3 个唯一SMILES（标准化后）
+2026-01-26 15:43:36,791 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 3 个分子
+2026-01-26 15:43:36,791 - cdxml_utils - INFO - [CDXML] 标准化: ClP(Cl)c1ccccc1 → ClP(Cl)c1ccccc1
+2026-01-26 15:43:36,791 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 15:43:36,791 - cdxml_utils - INFO - [CDXML] 标准化: [C+]#C[O-] → [C+]#C[O-]
+2026-01-26 15:43:36,792 - cdxml_utils - INFO - [CDXML] 标准化完成: 3个原始分子 → 3个唯一分子 (跳过0个无效)
+2026-01-26 15:43:36,792 - Tool - INFO - [CDXML_QUERY] 成功提取 3 个唯一分子
+2026-01-26 15:43:36,792 - Tool - INFO - [CDXML_QUERY] 转发查询: 3个SMILES, limit=10, 额外条件=0个
+2026-01-26 15:46:43,184 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 15:46:43,187 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 15:46:43,193 - __main__ - INFO - [CONFIG] API Base URL: https://openai-oneapi.atompai.com/v1
+2026-01-26 15:46:43,193 - __main__ - INFO - [CONFIG] Model Name: gpt-5
+2026-01-26 15:46:43,193 - __main__ - INFO - [CONFIG] API Key: [HIDDEN]
+2026-01-26 15:47:07,264 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:47:13,613 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:48:32,971 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:48:33,386 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\test.cdxml
+2026-01-26 15:48:33,407 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 15:48:33,414 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 15:48:33,415 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 15:48:33,415 - cdxml_utils - INFO - [CDXML_XML] 找到 3 个fragment节点
+2026-01-26 15:48:33,415 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 9 原子, 9 键
+2026-01-26 15:48:33,423 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 43: ClP(Cl)c1ccccc1 (9原子, 9键)
+2026-01-26 15:48:33,423 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: ClP(Cl)c1ccccc1 -> ClP(Cl)c1ccccc1
+2026-01-26 15:48:33,423 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 6 原子, 6 键
+2026-01-26 15:48:33,424 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 15:48:33,424 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 15:48:33,424 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 3 原子, 2 键
+2026-01-26 15:48:33,425 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 60: [C+]#C[O-] (3原子, 2键)
+2026-01-26 15:48:33,425 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: [C+]#C[O-] -> [C+]#C[O-]
+2026-01-26 15:48:33,425 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 3 个唯一SMILES（标准化后）
+2026-01-26 15:48:33,425 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 3 个分子
+2026-01-26 15:48:33,426 - cdxml_utils - INFO - [CDXML] 标准化: ClP(Cl)c1ccccc1 → ClP(Cl)c1ccccc1
+2026-01-26 15:48:33,426 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 15:48:33,426 - cdxml_utils - INFO - [CDXML] 标准化: [C+]#C[O-] → [C+]#C[O-]
+2026-01-26 15:48:33,426 - cdxml_utils - INFO - [CDXML] 标准化完成: 3个原始分子 → 3个唯一分子 (跳过0个无效)
+2026-01-26 15:48:33,426 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 15:48:33,426 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 15:48:33,427 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 15:48:33,427 - cdxml_utils - INFO - [CDXML_XML] 找到 3 个fragment节点
+2026-01-26 15:48:33,427 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 9 原子, 9 键
+2026-01-26 15:48:33,427 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 43: ClP(Cl)c1ccccc1 (9原子, 9键)
+2026-01-26 15:48:33,428 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: ClP(Cl)c1ccccc1 -> ClP(Cl)c1ccccc1
+2026-01-26 15:48:33,428 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 6 原子, 6 键
+2026-01-26 15:48:33,429 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 15:48:33,429 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 15:48:33,429 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 3 原子, 2 键
+2026-01-26 15:48:33,429 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 60: [C+]#C[O-] (3原子, 2键)
+2026-01-26 15:48:33,430 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: [C+]#C[O-] -> [C+]#C[O-]
+2026-01-26 15:48:33,430 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 3 个唯一SMILES（标准化后）
+2026-01-26 15:48:33,430 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 3 个分子
+2026-01-26 15:48:33,430 - cdxml_utils - INFO - [CDXML] 标准化: ClP(Cl)c1ccccc1 → ClP(Cl)c1ccccc1
+2026-01-26 15:48:33,430 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 15:48:33,430 - cdxml_utils - INFO - [CDXML] 标准化: [C+]#C[O-] → [C+]#C[O-]
+2026-01-26 15:48:33,431 - cdxml_utils - INFO - [CDXML] 标准化完成: 3个原始分子 → 3个唯一分子 (跳过0个无效)
+2026-01-26 15:48:33,431 - Tool - INFO - [CDXML_QUERY] 成功提取 3 个唯一分子
+2026-01-26 15:48:33,431 - Tool - WARNING - [CDXML_QUERY] conditions参数类型错误: <class 'str'>, 期望dict，忽略该参数
+2026-01-26 15:48:33,431 - Tool - INFO - [CDXML_QUERY] 转发查询: 3个SMILES, limit=100, 额外条件=0个
+2026-01-26 15:48:43,826 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:55:38,450 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:55:58,315 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:56:09,844 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:56:10,425 - Tool - INFO - [INSERT] 开始插入: 表=quotation_records, confirm_duplicate=False
+2026-01-26 15:56:10,427 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.02MB)
+2026-01-26 15:56:20,124 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:56:48,389 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:56:52,383 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:57:09,073 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:57:14,353 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 15:57:20,543 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:57:48,394 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 15:57:48,698 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\test.cdxml
+2026-01-26 15:57:48,699 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 15:57:48,699 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 15:57:48,700 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 15:57:48,700 - cdxml_utils - INFO - [CDXML_XML] 找到 4 个fragment节点
+2026-01-26 15:57:48,700 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 9 原子, 9 键
+2026-01-26 15:57:48,701 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 43: ClP(Cl)c1ccccc1 (9原子, 9键)
+2026-01-26 15:57:48,701 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: ClP(Cl)c1ccccc1 -> ClP(Cl)c1ccccc1
+2026-01-26 15:57:48,701 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 6 原子, 6 键
+2026-01-26 15:57:48,702 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 15:57:48,702 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 15:57:48,702 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 3 原子, 2 键
+2026-01-26 15:57:48,702 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 60: [C+]#C[O-] (3原子, 2键)
+2026-01-26 15:57:48,702 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: [C+]#C[O-] -> [C+]#C[O-]
+2026-01-26 15:57:48,702 - cdxml_utils - INFO - [CDXML_XML] Fragment 3: 14 原子, 14 键
+2026-01-26 15:57:48,704 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 66: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O (14原子, 14键)
+2026-01-26 15:57:48,704 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O -> C#CCOn1c(=O)[nH]c(C)c(Br)c1=O
+2026-01-26 15:57:48,704 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 4 个唯一SMILES（标准化后）
+2026-01-26 15:57:48,704 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 4 个分子
+2026-01-26 15:57:48,705 - cdxml_utils - INFO - [CDXML] 标准化: ClP(Cl)c1ccccc1 → ClP(Cl)c1ccccc1
+2026-01-26 15:57:48,705 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 15:57:48,705 - cdxml_utils - INFO - [CDXML] 标准化: [C+]#C[O-] → [C+]#C[O-]
+2026-01-26 15:57:48,705 - cdxml_utils - INFO - [CDXML] 标准化: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O → C#CCOn1c(=O)[nH]c(C)c(Br)c1=O
+2026-01-26 15:57:48,705 - cdxml_utils - INFO - [CDXML] 标准化完成: 4个原始分子 → 4个唯一分子 (跳过0个无效)
+2026-01-26 15:57:48,706 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 15:57:48,706 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 15:57:48,706 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 15:57:48,706 - cdxml_utils - INFO - [CDXML_XML] 找到 4 个fragment节点
+2026-01-26 15:57:48,706 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 9 原子, 9 键
+2026-01-26 15:57:48,707 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 43: ClP(Cl)c1ccccc1 (9原子, 9键)
+2026-01-26 15:57:48,707 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: ClP(Cl)c1ccccc1 -> ClP(Cl)c1ccccc1
+2026-01-26 15:57:48,707 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 6 原子, 6 键
+2026-01-26 15:57:48,707 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 15:57:48,707 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 15:57:48,708 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 3 原子, 2 键
+2026-01-26 15:57:48,708 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 60: [C+]#C[O-] (3原子, 2键)
+2026-01-26 15:57:48,708 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: [C+]#C[O-] -> [C+]#C[O-]
+2026-01-26 15:57:48,708 - cdxml_utils - INFO - [CDXML_XML] Fragment 3: 14 原子, 14 键
+2026-01-26 15:57:48,708 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 66: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O (14原子, 14键)
+2026-01-26 15:57:48,709 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O -> C#CCOn1c(=O)[nH]c(C)c(Br)c1=O
+2026-01-26 15:57:48,709 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 4 个唯一SMILES（标准化后）
+2026-01-26 15:57:48,709 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 4 个分子
+2026-01-26 15:57:48,709 - cdxml_utils - INFO - [CDXML] 标准化: ClP(Cl)c1ccccc1 → ClP(Cl)c1ccccc1
+2026-01-26 15:57:48,709 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 15:57:48,709 - cdxml_utils - INFO - [CDXML] 标准化: [C+]#C[O-] → [C+]#C[O-]
+2026-01-26 15:57:48,710 - cdxml_utils - INFO - [CDXML] 标准化: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O → C#CCOn1c(=O)[nH]c(C)c(Br)c1=O
+2026-01-26 15:57:48,710 - cdxml_utils - INFO - [CDXML] 标准化完成: 4个原始分子 → 4个唯一分子 (跳过0个无效)
+2026-01-26 15:57:48,710 - Tool - INFO - [CDXML_QUERY] 成功提取 4 个唯一分子
+2026-01-26 15:57:48,710 - Tool - WARNING - [CDXML_QUERY] conditions参数类型错误: <class 'str'>, 期望dict，忽略该参数
+2026-01-26 15:57:48,710 - Tool - INFO - [CDXML_QUERY] 转发查询: 4个SMILES, limit=100, 额外条件=0个
+2026-01-26 15:57:53,714 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 15:57:59,148 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 16:04:01,133 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 16:04:01,549 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\test.cdxml
+2026-01-26 16:04:01,549 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 16:04:01,550 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 16:04:01,551 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 16:04:01,551 - cdxml_utils - INFO - [CDXML_XML] 找到 5 个fragment节点
+2026-01-26 16:04:01,551 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 9 原子, 9 键
+2026-01-26 16:04:01,552 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 43: ClP(Cl)c1ccccc1 (9原子, 9键)
+2026-01-26 16:04:01,552 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: ClP(Cl)c1ccccc1 -> ClP(Cl)c1ccccc1
+2026-01-26 16:04:01,552 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 6 原子, 6 键
+2026-01-26 16:04:01,553 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 16:04:01,553 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 16:04:01,554 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 3 原子, 2 键
+2026-01-26 16:04:01,554 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 60: [C+]#C[O-] (3原子, 2键)
+2026-01-26 16:04:01,554 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: [C+]#C[O-] -> [C+]#C[O-]
+2026-01-26 16:04:01,555 - cdxml_utils - INFO - [CDXML_XML] Fragment 3: 14 原子, 14 键
+2026-01-26 16:04:01,555 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 66: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O (14原子, 14键)
+2026-01-26 16:04:01,556 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O -> C#CCOn1c(=O)[nH]c(C)c(Br)c1=O
+2026-01-26 16:04:01,556 - cdxml_utils - INFO - [CDXML_XML] Fragment 4: 41 原子, 44 键
+2026-01-26 16:04:01,556 - cdxml_utils - INFO - [CDXML_XML] 解析警告 - 原子错误: 0, 键错误: 2
+2026-01-26 16:04:01,557 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 94: CC(=O)NCC(=O)NC1CCCCN(CC(F)(F)F)C1=O.Cc1cc(=O)[nH]c2ccccc12.Fc1ccccc1F (41原子, 42键)
+2026-01-26 16:04:01,558 - cdxml_utils - INFO -   └─ 成功构建，但有警告: 0个原子问题, 2个键问题
+2026-01-26 16:04:01,559 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: CC(=O)NCC(=O)NC1CCCCN(CC(F)(F)F)C1=O.Cc1cc(=O)[nH]c2ccccc12.Fc1ccccc1F -> CC(=O)NCC(=O)NC1CCCCN(CC(F)(F)F)C1=O.Cc1cc(=O)[nH]c2ccccc12.Fc1ccccc1F
+2026-01-26 16:04:01,559 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 5 个唯一SMILES（标准化后）
+2026-01-26 16:04:01,559 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 5 个分子
+2026-01-26 16:04:01,560 - cdxml_utils - INFO - [CDXML] 标准化: ClP(Cl)c1ccccc1 → ClP(Cl)c1ccccc1
+2026-01-26 16:04:01,560 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 16:04:01,560 - cdxml_utils - INFO - [CDXML] 标准化: [C+]#C[O-] → [C+]#C[O-]
+2026-01-26 16:04:01,560 - cdxml_utils - INFO - [CDXML] 标准化: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O → C#CCOn1c(=O)[nH]c(C)c(Br)c1=O
+2026-01-26 16:04:01,561 - cdxml_utils - INFO - [CDXML] 标准化: CC(=O)NCC(=O)NC1CCCCN(CC(F)(F)F)C1=O.Cc1cc(=O)[nH]c2ccccc12.Fc1ccccc1F → CC(=O)NCC(=O)NC1CCCCN(CC(F)(F)F)C1=O.Cc1cc(=O)[nH]c2ccccc12.Fc1ccccc1F
+2026-01-26 16:04:01,561 - cdxml_utils - INFO - [CDXML] 标准化完成: 5个原始分子 → 5个唯一分子 (跳过0个无效)
+2026-01-26 16:04:01,562 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 16:04:01,562 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 16:04:01,562 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 16:04:01,563 - cdxml_utils - INFO - [CDXML_XML] 找到 5 个fragment节点
+2026-01-26 16:04:01,563 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 9 原子, 9 键
+2026-01-26 16:04:01,563 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 43: ClP(Cl)c1ccccc1 (9原子, 9键)
+2026-01-26 16:04:01,563 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: ClP(Cl)c1ccccc1 -> ClP(Cl)c1ccccc1
+2026-01-26 16:04:01,563 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 6 原子, 6 键
+2026-01-26 16:04:01,564 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 16:04:01,564 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 16:04:01,564 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 3 原子, 2 键
+2026-01-26 16:04:01,564 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 60: [C+]#C[O-] (3原子, 2键)
+2026-01-26 16:04:01,564 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: [C+]#C[O-] -> [C+]#C[O-]
+2026-01-26 16:04:01,565 - cdxml_utils - INFO - [CDXML_XML] Fragment 3: 14 原子, 14 键
+2026-01-26 16:04:01,565 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 66: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O (14原子, 14键)
+2026-01-26 16:04:01,565 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O -> C#CCOn1c(=O)[nH]c(C)c(Br)c1=O
+2026-01-26 16:04:01,565 - cdxml_utils - INFO - [CDXML_XML] Fragment 4: 41 原子, 44 键
+2026-01-26 16:04:01,566 - cdxml_utils - INFO - [CDXML_XML] 解析警告 - 原子错误: 0, 键错误: 2
+2026-01-26 16:04:01,566 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 94: CC(=O)NCC(=O)NC1CCCCN(CC(F)(F)F)C1=O.Cc1cc(=O)[nH]c2ccccc12.Fc1ccccc1F (41原子, 42键)
+2026-01-26 16:04:01,566 - cdxml_utils - INFO -   └─ 成功构建，但有警告: 0个原子问题, 2个键问题
+2026-01-26 16:04:01,567 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: CC(=O)NCC(=O)NC1CCCCN(CC(F)(F)F)C1=O.Cc1cc(=O)[nH]c2ccccc12.Fc1ccccc1F -> CC(=O)NCC(=O)NC1CCCCN(CC(F)(F)F)C1=O.Cc1cc(=O)[nH]c2ccccc12.Fc1ccccc1F
+2026-01-26 16:04:01,567 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 5 个唯一SMILES（标准化后）
+2026-01-26 16:04:01,567 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 5 个分子
+2026-01-26 16:04:01,568 - cdxml_utils - INFO - [CDXML] 标准化: ClP(Cl)c1ccccc1 → ClP(Cl)c1ccccc1
+2026-01-26 16:04:01,568 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 16:04:01,568 - cdxml_utils - INFO - [CDXML] 标准化: [C+]#C[O-] → [C+]#C[O-]
+2026-01-26 16:04:01,568 - cdxml_utils - INFO - [CDXML] 标准化: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O → C#CCOn1c(=O)[nH]c(C)c(Br)c1=O
+2026-01-26 16:04:01,569 - cdxml_utils - INFO - [CDXML] 标准化: CC(=O)NCC(=O)NC1CCCCN(CC(F)(F)F)C1=O.Cc1cc(=O)[nH]c2ccccc12.Fc1ccccc1F → CC(=O)NCC(=O)NC1CCCCN(CC(F)(F)F)C1=O.Cc1cc(=O)[nH]c2ccccc12.Fc1ccccc1F
+2026-01-26 16:04:01,569 - cdxml_utils - INFO - [CDXML] 标准化完成: 5个原始分子 → 5个唯一分子 (跳过0个无效)
+2026-01-26 16:04:01,569 - Tool - INFO - [CDXML_QUERY] 成功提取 5 个唯一分子
+2026-01-26 16:04:01,569 - Tool - WARNING - [CDXML_QUERY] conditions参数类型错误: <class 'str'>, 期望dict，忽略该参数
+2026-01-26 16:04:01,569 - Tool - INFO - [CDXML_QUERY] 转发查询: 5个SMILES, limit=100, 额外条件=0个
+2026-01-26 16:04:06,578 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 16:04:14,166 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 16:04:57,862 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 16:04:58,294 - Tool - INFO - [INSERT] 开始插入: 表=quotation_records, confirm_duplicate=False
+2026-01-26 16:04:58,296 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.02MB)
+2026-01-26 16:05:03,300 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 16:05:08,306 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 16:05:16,202 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 16:05:44,380 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 16:05:45,132 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\test.cdxml
+2026-01-26 16:05:45,132 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 16:05:45,132 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 16:05:45,133 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 16:05:45,133 - cdxml_utils - INFO - [CDXML_XML] 找到 5 个fragment节点
+2026-01-26 16:05:45,134 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 9 原子, 9 键
+2026-01-26 16:05:45,134 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 43: ClP(Cl)c1ccccc1 (9原子, 9键)
+2026-01-26 16:05:45,134 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: ClP(Cl)c1ccccc1 -> ClP(Cl)c1ccccc1
+2026-01-26 16:05:45,134 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 6 原子, 6 键
+2026-01-26 16:05:45,135 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 16:05:45,135 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 16:05:45,135 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 3 原子, 2 键
+2026-01-26 16:05:45,135 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 60: [C+]#C[O-] (3原子, 2键)
+2026-01-26 16:05:45,135 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: [C+]#C[O-] -> [C+]#C[O-]
+2026-01-26 16:05:45,135 - cdxml_utils - INFO - [CDXML_XML] Fragment 3: 14 原子, 14 键
+2026-01-26 16:05:45,136 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 66: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O (14原子, 14键)
+2026-01-26 16:05:45,136 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O -> C#CCOn1c(=O)[nH]c(C)c(Br)c1=O
+2026-01-26 16:05:45,136 - cdxml_utils - INFO - [CDXML_XML] Fragment 4: 41 原子, 44 键
+2026-01-26 16:05:45,136 - cdxml_utils - INFO - [CDXML_XML] 解析警告 - 原子错误: 0, 键错误: 2
+2026-01-26 16:05:45,137 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 94: CC(=O)NCC(=O)NC1CCCCN(CC(F)(F)F)C1=O.Cc1cc(=O)[nH]c2ccccc12.Fc1ccccc1F (41原子, 42键)
+2026-01-26 16:05:45,137 - cdxml_utils - INFO -   └─ 成功构建，但有警告: 0个原子问题, 2个键问题
+2026-01-26 16:05:45,138 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: CC(=O)NCC(=O)NC1CCCCN(CC(F)(F)F)C1=O.Cc1cc(=O)[nH]c2ccccc12.Fc1ccccc1F -> CC(=O)NCC(=O)NC1CCCCN(CC(F)(F)F)C1=O.Cc1cc(=O)[nH]c2ccccc12.Fc1ccccc1F
+2026-01-26 16:05:45,138 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 5 个唯一SMILES（标准化后）
+2026-01-26 16:05:45,138 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 5 个分子
+2026-01-26 16:05:45,138 - cdxml_utils - INFO - [CDXML] 标准化: ClP(Cl)c1ccccc1 → ClP(Cl)c1ccccc1
+2026-01-26 16:05:45,139 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 16:05:45,139 - cdxml_utils - INFO - [CDXML] 标准化: [C+]#C[O-] → [C+]#C[O-]
+2026-01-26 16:05:45,139 - cdxml_utils - INFO - [CDXML] 标准化: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O → C#CCOn1c(=O)[nH]c(C)c(Br)c1=O
+2026-01-26 16:05:45,140 - cdxml_utils - INFO - [CDXML] 标准化: CC(=O)NCC(=O)NC1CCCCN(CC(F)(F)F)C1=O.Cc1cc(=O)[nH]c2ccccc12.Fc1ccccc1F → CC(=O)NCC(=O)NC1CCCCN(CC(F)(F)F)C1=O.Cc1cc(=O)[nH]c2ccccc12.Fc1ccccc1F
+2026-01-26 16:05:45,140 - cdxml_utils - INFO - [CDXML] 标准化完成: 5个原始分子 → 5个唯一分子 (跳过0个无效)
+2026-01-26 16:05:45,140 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 16:05:45,140 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 16:05:45,141 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 16:05:45,141 - cdxml_utils - INFO - [CDXML_XML] 找到 5 个fragment节点
+2026-01-26 16:05:45,141 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 9 原子, 9 键
+2026-01-26 16:05:45,142 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 43: ClP(Cl)c1ccccc1 (9原子, 9键)
+2026-01-26 16:05:45,142 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: ClP(Cl)c1ccccc1 -> ClP(Cl)c1ccccc1
+2026-01-26 16:05:45,142 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 6 原子, 6 键
+2026-01-26 16:05:45,143 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 16:05:45,143 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 16:05:45,143 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 3 原子, 2 键
+2026-01-26 16:05:45,143 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 60: [C+]#C[O-] (3原子, 2键)
+2026-01-26 16:05:45,143 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: [C+]#C[O-] -> [C+]#C[O-]
+2026-01-26 16:05:45,143 - cdxml_utils - INFO - [CDXML_XML] Fragment 3: 14 原子, 14 键
+2026-01-26 16:05:45,144 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 66: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O (14原子, 14键)
+2026-01-26 16:05:45,144 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O -> C#CCOn1c(=O)[nH]c(C)c(Br)c1=O
+2026-01-26 16:05:45,144 - cdxml_utils - INFO - [CDXML_XML] Fragment 4: 41 原子, 44 键
+2026-01-26 16:05:45,144 - cdxml_utils - INFO - [CDXML_XML] 解析警告 - 原子错误: 0, 键错误: 2
+2026-01-26 16:05:45,145 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 94: CC(=O)NCC(=O)NC1CCCCN(CC(F)(F)F)C1=O.Cc1cc(=O)[nH]c2ccccc12.Fc1ccccc1F (41原子, 42键)
+2026-01-26 16:05:45,145 - cdxml_utils - INFO -   └─ 成功构建，但有警告: 0个原子问题, 2个键问题
+2026-01-26 16:05:45,146 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: CC(=O)NCC(=O)NC1CCCCN(CC(F)(F)F)C1=O.Cc1cc(=O)[nH]c2ccccc12.Fc1ccccc1F -> CC(=O)NCC(=O)NC1CCCCN(CC(F)(F)F)C1=O.Cc1cc(=O)[nH]c2ccccc12.Fc1ccccc1F
+2026-01-26 16:05:45,146 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 5 个唯一SMILES（标准化后）
+2026-01-26 16:05:45,146 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 5 个分子
+2026-01-26 16:05:45,146 - cdxml_utils - INFO - [CDXML] 标准化: ClP(Cl)c1ccccc1 → ClP(Cl)c1ccccc1
+2026-01-26 16:05:45,147 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 16:05:45,147 - cdxml_utils - INFO - [CDXML] 标准化: [C+]#C[O-] → [C+]#C[O-]
+2026-01-26 16:05:45,147 - cdxml_utils - INFO - [CDXML] 标准化: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O → C#CCOn1c(=O)[nH]c(C)c(Br)c1=O
+2026-01-26 16:05:45,148 - cdxml_utils - INFO - [CDXML] 标准化: CC(=O)NCC(=O)NC1CCCCN(CC(F)(F)F)C1=O.Cc1cc(=O)[nH]c2ccccc12.Fc1ccccc1F → CC(=O)NCC(=O)NC1CCCCN(CC(F)(F)F)C1=O.Cc1cc(=O)[nH]c2ccccc12.Fc1ccccc1F
+2026-01-26 16:05:45,148 - cdxml_utils - INFO - [CDXML] 标准化完成: 5个原始分子 → 5个唯一分子 (跳过0个无效)
+2026-01-26 16:05:45,148 - Tool - INFO - [CDXML_QUERY] 成功提取 5 个唯一分子
+2026-01-26 16:05:45,148 - Tool - WARNING - [CDXML_QUERY] conditions参数类型错误: <class 'str'>, 期望dict，忽略该参数
+2026-01-26 16:05:45,148 - Tool - INFO - [CDXML_QUERY] 转发查询: 5个SMILES, limit=100, 额外条件=0个
+2026-01-26 16:05:50,153 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 16:05:54,442 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 16:11:58,214 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 16:12:03,557 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 16:12:10,301 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 16:29:11,186 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 16:29:11,189 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 16:29:11,189 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\test.cdxml
+2026-01-26 16:29:11,211 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 16:29:11,219 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 16:29:11,220 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 16:29:11,220 - cdxml_utils - INFO - [CDXML_XML] 找到 5 个fragment节点
+2026-01-26 16:29:11,220 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 9 原子, 9 键
+2026-01-26 16:29:11,298 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 43: ClP(Cl)c1ccccc1 (9原子, 9键)
+2026-01-26 16:29:11,298 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: ClP(Cl)c1ccccc1 -> ClP(Cl)c1ccccc1
+2026-01-26 16:29:11,298 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 6 原子, 6 键
+2026-01-26 16:29:11,298 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 16:29:11,299 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 16:29:11,299 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 3 原子, 2 键
+2026-01-26 16:29:11,299 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 60: [C+]#C[O-] (3原子, 2键)
+2026-01-26 16:29:11,299 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: [C+]#C[O-] -> [C+]#C[O-]
+2026-01-26 16:29:11,299 - cdxml_utils - INFO - [CDXML_XML] Fragment 3: 14 原子, 14 键
+2026-01-26 16:29:11,299 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 66: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O (14原子, 14键)
+2026-01-26 16:29:11,299 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O -> C#CCOn1c(=O)[nH]c(C)c(Br)c1=O
+2026-01-26 16:29:11,299 - cdxml_utils - INFO - [CDXML_XML] Fragment 4: 41 原子, 44 键
+2026-01-26 16:29:11,300 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 94: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O (41原子, 44键)
+2026-01-26 16:29:11,301 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O -> CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O
+2026-01-26 16:29:11,301 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 5 个唯一SMILES（标准化后）
+2026-01-26 16:29:11,301 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 5 个分子
+2026-01-26 16:29:11,302 - cdxml_utils - INFO - [CDXML] 标准化: ClP(Cl)c1ccccc1 → ClP(Cl)c1ccccc1
+2026-01-26 16:29:11,302 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 16:29:11,302 - cdxml_utils - INFO - [CDXML] 标准化: [C+]#C[O-] → [C+]#C[O-]
+2026-01-26 16:29:11,302 - cdxml_utils - INFO - [CDXML] 标准化: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O → C#CCOn1c(=O)[nH]c(C)c(Br)c1=O
+2026-01-26 16:29:11,303 - cdxml_utils - INFO - [CDXML] 标准化: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O → CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O
+2026-01-26 16:29:11,303 - cdxml_utils - INFO - [CDXML] 标准化完成: 5个原始分子 → 5个唯一分子 (跳过0个无效)
+2026-01-26 16:29:11,303 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 16:29:11,303 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 16:29:11,304 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 16:29:11,304 - cdxml_utils - INFO - [CDXML_XML] 找到 5 个fragment节点
+2026-01-26 16:29:11,304 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 9 原子, 9 键
+2026-01-26 16:29:11,304 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 43: ClP(Cl)c1ccccc1 (9原子, 9键)
+2026-01-26 16:29:11,304 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: ClP(Cl)c1ccccc1 -> ClP(Cl)c1ccccc1
+2026-01-26 16:29:11,304 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 6 原子, 6 键
+2026-01-26 16:29:11,305 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 16:29:11,305 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 16:29:11,305 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 3 原子, 2 键
+2026-01-26 16:29:11,305 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 60: [C+]#C[O-] (3原子, 2键)
+2026-01-26 16:29:11,305 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: [C+]#C[O-] -> [C+]#C[O-]
+2026-01-26 16:29:11,305 - cdxml_utils - INFO - [CDXML_XML] Fragment 3: 14 原子, 14 键
+2026-01-26 16:29:11,305 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 66: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O (14原子, 14键)
+2026-01-26 16:29:11,306 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O -> C#CCOn1c(=O)[nH]c(C)c(Br)c1=O
+2026-01-26 16:29:11,306 - cdxml_utils - INFO - [CDXML_XML] Fragment 4: 41 原子, 44 键
+2026-01-26 16:29:11,306 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 94: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O (41原子, 44键)
+2026-01-26 16:29:11,307 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O -> CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O
+2026-01-26 16:29:11,307 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 5 个唯一SMILES（标准化后）
+2026-01-26 16:29:11,307 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 5 个分子
+2026-01-26 16:29:11,307 - cdxml_utils - INFO - [CDXML] 标准化: ClP(Cl)c1ccccc1 → ClP(Cl)c1ccccc1
+2026-01-26 16:29:11,308 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 16:29:11,308 - cdxml_utils - INFO - [CDXML] 标准化: [C+]#C[O-] → [C+]#C[O-]
+2026-01-26 16:29:11,308 - cdxml_utils - INFO - [CDXML] 标准化: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O → C#CCOn1c(=O)[nH]c(C)c(Br)c1=O
+2026-01-26 16:29:11,308 - cdxml_utils - INFO - [CDXML] 标准化: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O → CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O
+2026-01-26 16:29:11,308 - cdxml_utils - INFO - [CDXML] 标准化完成: 5个原始分子 → 5个唯一分子 (跳过0个无效)
+2026-01-26 16:29:11,308 - Tool - INFO - [CDXML_QUERY] 成功提取 5 个唯一分子
+2026-01-26 16:29:11,309 - Tool - INFO - [CDXML_QUERY] 转发查询: 5个SMILES, limit=5, 额外条件=0个
+2026-01-26 16:29:40,937 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 16:29:40,941 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 16:30:28,822 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 16:30:28,825 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 16:30:28,826 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\test.cdxml
+2026-01-26 16:30:28,846 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 16:30:28,853 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 16:30:28,854 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 16:30:28,854 - cdxml_utils - INFO - [CDXML_XML] 找到 5 个fragment节点
+2026-01-26 16:30:28,854 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 9 原子, 9 键
+2026-01-26 16:30:28,939 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 43: ClP(Cl)c1ccccc1 (9原子, 9键)
+2026-01-26 16:30:28,939 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: ClP(Cl)c1ccccc1 -> ClP(Cl)c1ccccc1
+2026-01-26 16:30:28,939 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 6 原子, 6 键
+2026-01-26 16:30:28,940 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 16:30:28,940 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 16:30:28,940 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 3 原子, 2 键
+2026-01-26 16:30:28,940 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 60: [C+]#C[O-] (3原子, 2键)
+2026-01-26 16:30:28,940 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: [C+]#C[O-] -> [C+]#C[O-]
+2026-01-26 16:30:28,940 - cdxml_utils - INFO - [CDXML_XML] Fragment 3: 14 原子, 14 键
+2026-01-26 16:30:28,941 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 66: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O (14原子, 14键)
+2026-01-26 16:30:28,941 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O -> C#CCOn1c(=O)[nH]c(C)c(Br)c1=O
+2026-01-26 16:30:28,941 - cdxml_utils - INFO - [CDXML_XML] Fragment 4: 41 原子, 44 键
+2026-01-26 16:30:28,942 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 94: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O (41原子, 44键)
+2026-01-26 16:30:28,942 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O -> CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O
+2026-01-26 16:30:28,943 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 5 个唯一SMILES（标准化后）
+2026-01-26 16:30:28,943 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 5 个分子
+2026-01-26 16:30:28,943 - cdxml_utils - INFO - [CDXML] 标准化: ClP(Cl)c1ccccc1 → ClP(Cl)c1ccccc1
+2026-01-26 16:30:28,943 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 16:30:28,943 - cdxml_utils - INFO - [CDXML] 标准化: [C+]#C[O-] → [C+]#C[O-]
+2026-01-26 16:30:28,943 - cdxml_utils - INFO - [CDXML] 标准化: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O → C#CCOn1c(=O)[nH]c(C)c(Br)c1=O
+2026-01-26 16:30:28,944 - cdxml_utils - INFO - [CDXML] 标准化: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O → CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O
+2026-01-26 16:30:28,944 - cdxml_utils - INFO - [CDXML] 标准化完成: 5个原始分子 → 5个唯一分子 (跳过0个无效)
+2026-01-26 16:30:28,944 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 16:30:28,944 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 16:30:28,945 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 16:30:28,945 - cdxml_utils - INFO - [CDXML_XML] 找到 5 个fragment节点
+2026-01-26 16:30:28,945 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 9 原子, 9 键
+2026-01-26 16:30:28,945 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 43: ClP(Cl)c1ccccc1 (9原子, 9键)
+2026-01-26 16:30:28,945 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: ClP(Cl)c1ccccc1 -> ClP(Cl)c1ccccc1
+2026-01-26 16:30:28,945 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 6 原子, 6 键
+2026-01-26 16:30:28,946 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 15: c1ccccc1 (6原子, 6键)
+2026-01-26 16:30:28,946 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: c1ccccc1 -> c1ccccc1
+2026-01-26 16:30:28,946 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 3 原子, 2 键
+2026-01-26 16:30:28,946 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 60: [C+]#C[O-] (3原子, 2键)
+2026-01-26 16:30:28,946 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: [C+]#C[O-] -> [C+]#C[O-]
+2026-01-26 16:30:28,946 - cdxml_utils - INFO - [CDXML_XML] Fragment 3: 14 原子, 14 键
+2026-01-26 16:30:28,946 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 66: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O (14原子, 14键)
+2026-01-26 16:30:28,946 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O -> C#CCOn1c(=O)[nH]c(C)c(Br)c1=O
+2026-01-26 16:30:28,947 - cdxml_utils - INFO - [CDXML_XML] Fragment 4: 41 原子, 44 键
+2026-01-26 16:30:28,947 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 94: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O (41原子, 44键)
+2026-01-26 16:30:28,948 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O -> CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O
+2026-01-26 16:30:28,948 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 5 个唯一SMILES（标准化后）
+2026-01-26 16:30:28,948 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 5 个分子
+2026-01-26 16:30:28,949 - cdxml_utils - INFO - [CDXML] 标准化: ClP(Cl)c1ccccc1 → ClP(Cl)c1ccccc1
+2026-01-26 16:30:28,949 - cdxml_utils - INFO - [CDXML] 标准化: c1ccccc1 → c1ccccc1
+2026-01-26 16:30:28,949 - cdxml_utils - INFO - [CDXML] 标准化: [C+]#C[O-] → [C+]#C[O-]
+2026-01-26 16:30:28,949 - cdxml_utils - INFO - [CDXML] 标准化: C#CCOn1c(=O)[nH]c(C)c(Br)c1=O → C#CCOn1c(=O)[nH]c(C)c(Br)c1=O
+2026-01-26 16:30:28,949 - cdxml_utils - INFO - [CDXML] 标准化: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O → CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O
+2026-01-26 16:30:28,950 - cdxml_utils - INFO - [CDXML] 标准化完成: 5个原始分子 → 5个唯一分子 (跳过0个无效)
+2026-01-26 16:30:28,950 - Tool - INFO - [CDXML_QUERY] 成功提取 5 个唯一分子
+2026-01-26 16:30:28,950 - Tool - INFO - [CDXML_QUERY] 转发查询: 5个SMILES, limit=5, 额外条件=0个
+2026-01-26 16:40:05,357 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 16:40:05,359 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 16:40:05,365 - __main__ - INFO - [CONFIG] API Base URL: https://openai-oneapi.atompai.com/v1
+2026-01-26 16:40:05,365 - __main__ - INFO - [CONFIG] Model Name: gpt-5
+2026-01-26 16:40:05,365 - __main__ - INFO - [CONFIG] API Key: [HIDDEN]
+2026-01-26 16:40:58,712 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 16:41:25,852 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 16:41:38,032 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 16:41:38,625 - Tool - INFO - [INSERT] 开始插入: 表=quotation_records, confirm_duplicate=False
+2026-01-26 16:41:38,627 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.02MB)
+2026-01-26 16:41:50,318 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 16:42:20,513 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 16:42:20,695 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\test.cdxml
+2026-01-26 16:42:20,713 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 16:42:20,719 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 16:42:20,720 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 16:42:20,721 - cdxml_utils - INFO - [CDXML_XML] 找到 3 个fragment节点
+2026-01-26 16:42:20,721 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 3 原子, 2 键
+2026-01-26 16:42:20,722 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 60: [C+]#C[O-] (3原子, 2键)
+2026-01-26 16:42:20,722 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: [C+]#C[O-] -> [C+]#C[O-]
+2026-01-26 16:42:20,722 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 41 原子, 44 键
+2026-01-26 16:42:20,723 - cdxml_utils - WARNING - [CDXML_XML] 分子 94 存在 3 个未指定立体化学的手性中心
+2026-01-26 16:42:20,724 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 94: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O (41原子, 44键)
+2026-01-26 16:42:20,724 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O -> CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O
+2026-01-26 16:42:20,724 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 38 原子, 43 键
+2026-01-26 16:42:20,725 - cdxml_utils - WARNING - [CDXML_XML] 分子 179 存在 1 个未指定立体化学的手性中心
+2026-01-26 16:42:20,725 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 179: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 (38原子, 43键)
+2026-01-26 16:42:20,726 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 -> O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 16:42:20,726 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 3 个唯一SMILES（标准化后）
+2026-01-26 16:42:20,726 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 3 个分子
+2026-01-26 16:42:20,727 - cdxml_utils - INFO - [CDXML] 标准化: [C+]#C[O-] → [C+]#C[O-]
+2026-01-26 16:42:20,727 - cdxml_utils - INFO - [CDXML] 标准化: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O → CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O
+2026-01-26 16:42:20,728 - cdxml_utils - INFO - [CDXML] 标准化: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 → O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 16:42:20,729 - cdxml_utils - INFO - [CDXML] 标准化完成: 3个原始分子 → 3个唯一分子 (跳过0个无效)
+2026-01-26 16:42:20,729 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 16:42:20,729 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 16:42:20,730 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 16:42:20,730 - cdxml_utils - INFO - [CDXML_XML] 找到 3 个fragment节点
+2026-01-26 16:42:20,730 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 3 原子, 2 键
+2026-01-26 16:42:20,731 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 60: [C+]#C[O-] (3原子, 2键)
+2026-01-26 16:42:20,731 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: [C+]#C[O-] -> [C+]#C[O-]
+2026-01-26 16:42:20,731 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 41 原子, 44 键
+2026-01-26 16:42:20,732 - cdxml_utils - WARNING - [CDXML_XML] 分子 94 存在 3 个未指定立体化学的手性中心
+2026-01-26 16:42:20,733 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 94: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O (41原子, 44键)
+2026-01-26 16:42:20,733 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O -> CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O
+2026-01-26 16:42:20,734 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 38 原子, 43 键
+2026-01-26 16:42:20,734 - cdxml_utils - WARNING - [CDXML_XML] 分子 179 存在 1 个未指定立体化学的手性中心
+2026-01-26 16:42:20,735 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 179: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 (38原子, 43键)
+2026-01-26 16:42:20,735 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 -> O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 16:42:20,735 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 3 个唯一SMILES（标准化后）
+2026-01-26 16:42:20,735 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 3 个分子
+2026-01-26 16:42:20,736 - cdxml_utils - INFO - [CDXML] 标准化: [C+]#C[O-] → [C+]#C[O-]
+2026-01-26 16:42:20,736 - cdxml_utils - INFO - [CDXML] 标准化: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O → CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O
+2026-01-26 16:42:20,737 - cdxml_utils - INFO - [CDXML] 标准化: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 → O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 16:42:20,737 - cdxml_utils - INFO - [CDXML] 标准化完成: 3个原始分子 → 3个唯一分子 (跳过0个无效)
+2026-01-26 16:42:20,737 - Tool - INFO - [CDXML_QUERY] 成功提取 3 个唯一分子
+2026-01-26 16:42:20,737 - Tool - WARNING - [CDXML_QUERY] conditions参数类型错误: <class 'str'>, 期望dict，忽略该参数
+2026-01-26 16:42:20,737 - Tool - INFO - [CDXML_QUERY] 转发查询: 3个SMILES, limit=100, 额外条件=0个
+2026-01-26 16:42:29,892 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 16:51:30,789 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 16:51:30,792 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 16:52:22,257 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 16:52:22,259 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 16:52:22,260 - Tool - INFO - [脱敏] 脱敏功能已启用
+2026-01-26 16:52:53,507 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 16:52:53,509 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 16:52:53,510 - Tool - INFO - [脱敏] 脱敏功能已启用
+2026-01-26 16:52:53,510 - Tool - INFO - [脱敏] 脱敏功能已禁用
+2026-01-26 16:52:53,510 - Tool - INFO - [脱敏] 脱敏功能已启用
+2026-01-26 16:58:19,776 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 16:58:19,778 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 17:01:53,539 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 17:01:53,542 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 17:03:09,058 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-26 17:03:09,060 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-26 17:03:09,073 - __main__ - INFO - [CONFIG] API Base URL: https://openai-oneapi.atompai.com/v1
+2026-01-26 17:03:09,074 - __main__ - INFO - [CONFIG] Model Name: gpt-5
+2026-01-26 17:03:09,075 - __main__ - INFO - [CONFIG] API Key: [HIDDEN]
+2026-01-26 17:05:14,458 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 17:05:20,042 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 17:08:56,744 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 17:08:56,920 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\test.cdxml
+2026-01-26 17:08:56,944 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 17:08:56,950 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 17:08:56,951 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 17:08:56,951 - cdxml_utils - INFO - [CDXML_XML] 找到 3 个fragment节点
+2026-01-26 17:08:56,951 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 3 原子, 2 键
+2026-01-26 17:08:56,959 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 60: [C+]#C[O-] (3原子, 2键)
+2026-01-26 17:08:56,959 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: [C+]#C[O-] -> [C+]#C[O-]
+2026-01-26 17:08:56,959 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 41 原子, 44 键
+2026-01-26 17:08:56,960 - cdxml_utils - WARNING - [CDXML_XML] 分子 94 存在 3 个未指定立体化学的手性中心
+2026-01-26 17:08:56,960 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 94: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O (41原子, 44键)
+2026-01-26 17:08:56,961 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O -> CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O
+2026-01-26 17:08:56,961 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 38 原子, 43 键
+2026-01-26 17:08:56,962 - cdxml_utils - WARNING - [CDXML_XML] 分子 179 存在 1 个未指定立体化学的手性中心
+2026-01-26 17:08:56,963 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 179: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 (38原子, 43键)
+2026-01-26 17:08:56,963 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 -> O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 17:08:56,964 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 3 个唯一SMILES（标准化后）
+2026-01-26 17:08:56,964 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 3 个分子
+2026-01-26 17:08:56,964 - cdxml_utils - INFO - [CDXML] 标准化: [C+]#C[O-] → [C+]#C[O-]
+2026-01-26 17:08:56,965 - cdxml_utils - INFO - [CDXML] 标准化: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O → CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O
+2026-01-26 17:08:56,966 - cdxml_utils - INFO - [CDXML] 标准化: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 → O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 17:08:56,966 - cdxml_utils - INFO - [CDXML] 标准化完成: 3个原始分子 → 3个唯一分子 (跳过0个无效)
+2026-01-26 17:08:56,966 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 17:08:56,966 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 17:08:56,967 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 17:08:56,967 - cdxml_utils - INFO - [CDXML_XML] 找到 3 个fragment节点
+2026-01-26 17:08:56,968 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 3 原子, 2 键
+2026-01-26 17:08:56,968 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 60: [C+]#C[O-] (3原子, 2键)
+2026-01-26 17:08:56,968 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: [C+]#C[O-] -> [C+]#C[O-]
+2026-01-26 17:08:56,968 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 41 原子, 44 键
+2026-01-26 17:08:56,969 - cdxml_utils - WARNING - [CDXML_XML] 分子 94 存在 3 个未指定立体化学的手性中心
+2026-01-26 17:08:56,969 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 94: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O (41原子, 44键)
+2026-01-26 17:08:56,970 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O -> CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O
+2026-01-26 17:08:56,970 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 38 原子, 43 键
+2026-01-26 17:08:56,970 - cdxml_utils - WARNING - [CDXML_XML] 分子 179 存在 1 个未指定立体化学的手性中心
+2026-01-26 17:08:56,971 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 179: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 (38原子, 43键)
+2026-01-26 17:08:56,972 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 -> O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 17:08:56,972 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 3 个唯一SMILES（标准化后）
+2026-01-26 17:08:56,972 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 3 个分子
+2026-01-26 17:08:56,972 - cdxml_utils - INFO - [CDXML] 标准化: [C+]#C[O-] → [C+]#C[O-]
+2026-01-26 17:08:56,973 - cdxml_utils - INFO - [CDXML] 标准化: CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O → CC(=O)NC(Cc1cc(=O)[nH]c2ccccc12)C(=O)NC1CCC(c2cccc(F)c2F)CN(CC(F)(F)F)C1=O
+2026-01-26 17:08:56,974 - cdxml_utils - INFO - [CDXML] 标准化: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 → O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 17:08:56,974 - cdxml_utils - INFO - [CDXML] 标准化完成: 3个原始分子 → 3个唯一分子 (跳过0个无效)
+2026-01-26 17:08:56,974 - Tool - INFO - [CDXML_QUERY] 成功提取 3 个唯一分子
+2026-01-26 17:08:56,974 - Tool - WARNING - [CDXML_QUERY] conditions参数类型错误: <class 'str'>, 期望dict，忽略该参数
+2026-01-26 17:08:56,974 - Tool - INFO - [CDXML_QUERY] 转发查询: 3个SMILES, limit=100, 额外条件=0个
+2026-01-26 17:09:05,859 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 17:09:42,418 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 17:09:48,879 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 17:10:13,750 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 17:10:21,338 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 17:11:44,900 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 17:13:42,137 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 17:13:57,440 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 17:14:13,367 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 17:14:13,873 - Tool - INFO - [INSERT] 开始插入: 表=quotation_records, confirm_duplicate=False
+2026-01-26 17:14:13,875 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.02MB)
+2026-01-26 17:14:18,880 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 17:14:30,774 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 17:15:14,090 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 17:15:14,361 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\test.cdxml
+2026-01-26 17:15:14,362 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 17:15:14,362 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 17:15:14,362 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 17:15:14,363 - cdxml_utils - INFO - [CDXML_XML] 找到 2 个fragment节点
+2026-01-26 17:15:14,363 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 38 原子, 43 键
+2026-01-26 17:15:14,364 - cdxml_utils - WARNING - [CDXML_XML] 分子 179 存在 1 个未指定立体化学的手性中心
+2026-01-26 17:15:14,364 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 179: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 (38原子, 43键)
+2026-01-26 17:15:14,365 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 -> O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 17:15:14,365 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 33 原子, 37 键
+2026-01-26 17:15:14,366 - cdxml_utils - WARNING - [CDXML_XML] 分子 292 存在 1 个未指定立体化学的手性中心
+2026-01-26 17:15:14,366 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 292: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 (33原子, 37键)
+2026-01-26 17:15:14,367 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 -> O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1
+2026-01-26 17:15:14,367 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 2 个唯一SMILES（标准化后）
+2026-01-26 17:15:14,367 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 2 个分子
+2026-01-26 17:15:14,368 - cdxml_utils - INFO - [CDXML] 标准化: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 → O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 17:15:14,369 - cdxml_utils - INFO - [CDXML] 标准化: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 → O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1
+2026-01-26 17:15:14,369 - cdxml_utils - INFO - [CDXML] 标准化完成: 2个原始分子 → 2个唯一分子 (跳过0个无效)
+2026-01-26 17:15:14,369 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 17:15:14,369 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 17:15:14,370 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 17:15:14,370 - cdxml_utils - INFO - [CDXML_XML] 找到 2 个fragment节点
+2026-01-26 17:15:14,370 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 38 原子, 43 键
+2026-01-26 17:15:14,371 - cdxml_utils - WARNING - [CDXML_XML] 分子 179 存在 1 个未指定立体化学的手性中心
+2026-01-26 17:15:14,371 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 179: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 (38原子, 43键)
+2026-01-26 17:15:14,372 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 -> O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 17:15:14,372 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 33 原子, 37 键
+2026-01-26 17:15:14,372 - cdxml_utils - WARNING - [CDXML_XML] 分子 292 存在 1 个未指定立体化学的手性中心
+2026-01-26 17:15:14,373 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 292: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 (33原子, 37键)
+2026-01-26 17:15:14,373 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 -> O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1
+2026-01-26 17:15:14,374 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 2 个唯一SMILES（标准化后）
+2026-01-26 17:15:14,374 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 2 个分子
+2026-01-26 17:15:14,374 - cdxml_utils - INFO - [CDXML] 标准化: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 → O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 17:15:14,375 - cdxml_utils - INFO - [CDXML] 标准化: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 → O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1
+2026-01-26 17:15:14,375 - cdxml_utils - INFO - [CDXML] 标准化完成: 2个原始分子 → 2个唯一分子 (跳过0个无效)
+2026-01-26 17:15:14,375 - Tool - INFO - [CDXML_QUERY] 成功提取 2 个唯一分子
+2026-01-26 17:15:14,375 - Tool - WARNING - [CDXML_QUERY] conditions参数类型错误: <class 'str'>, 期望dict，忽略该参数
+2026-01-26 17:15:14,375 - Tool - INFO - [CDXML_QUERY] 转发查询: 2个SMILES, limit=100, 额外条件=0个
+2026-01-26 17:15:19,382 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 17:15:24,834 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 17:16:22,596 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 17:16:23,014 - Tool - INFO - [INSERT] 开始插入: 表=quotation_records, confirm_duplicate=False
+2026-01-26 17:16:23,016 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.02MB)
+2026-01-26 17:16:28,028 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 17:16:33,036 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 17:16:40,418 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 17:17:02,330 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 17:17:02,607 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\test.cdxml
+2026-01-26 17:17:02,607 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 17:17:02,607 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 17:17:02,608 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 17:17:02,608 - cdxml_utils - INFO - [CDXML_XML] 找到 3 个fragment节点
+2026-01-26 17:17:02,609 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 38 原子, 43 键
+2026-01-26 17:17:02,609 - cdxml_utils - WARNING - [CDXML_XML] 分子 179 存在 1 个未指定立体化学的手性中心
+2026-01-26 17:17:02,610 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 179: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 (38原子, 43键)
+2026-01-26 17:17:02,610 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 -> O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 17:17:02,610 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 33 原子, 37 键
+2026-01-26 17:17:02,611 - cdxml_utils - WARNING - [CDXML_XML] 分子 292 存在 1 个未指定立体化学的手性中心
+2026-01-26 17:17:02,611 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 292: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 (33原子, 37键)
+2026-01-26 17:17:02,612 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 -> O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1
+2026-01-26 17:17:02,612 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 33 原子, 37 键
+2026-01-26 17:17:02,613 - cdxml_utils - WARNING - [CDXML_XML] 分子 405 存在 1 个未指定立体化学的手性中心
+2026-01-26 17:17:02,613 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 405: CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1 (33原子, 37键)
+2026-01-26 17:17:02,614 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1 -> CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1
+2026-01-26 17:17:02,614 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 3 个唯一SMILES（标准化后）
+2026-01-26 17:17:02,614 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 3 个分子
+2026-01-26 17:17:02,615 - cdxml_utils - INFO - [CDXML] 标准化: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 → O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 17:17:02,615 - cdxml_utils - INFO - [CDXML] 标准化: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 → O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1
+2026-01-26 17:17:02,616 - cdxml_utils - INFO - [CDXML] 标准化: CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1 → CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1
+2026-01-26 17:17:02,616 - cdxml_utils - INFO - [CDXML] 标准化完成: 3个原始分子 → 3个唯一分子 (跳过0个无效)
+2026-01-26 17:17:02,616 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 17:17:02,616 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 17:17:02,617 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 17:17:02,617 - cdxml_utils - INFO - [CDXML_XML] 找到 3 个fragment节点
+2026-01-26 17:17:02,617 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 38 原子, 43 键
+2026-01-26 17:17:02,618 - cdxml_utils - WARNING - [CDXML_XML] 分子 179 存在 1 个未指定立体化学的手性中心
+2026-01-26 17:17:02,618 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 179: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 (38原子, 43键)
+2026-01-26 17:17:02,619 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 -> O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 17:17:02,619 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 33 原子, 37 键
+2026-01-26 17:17:02,620 - cdxml_utils - WARNING - [CDXML_XML] 分子 292 存在 1 个未指定立体化学的手性中心
+2026-01-26 17:17:02,620 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 292: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 (33原子, 37键)
+2026-01-26 17:17:02,621 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 -> O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1
+2026-01-26 17:17:02,621 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 33 原子, 37 键
+2026-01-26 17:17:02,621 - cdxml_utils - WARNING - [CDXML_XML] 分子 405 存在 1 个未指定立体化学的手性中心
+2026-01-26 17:17:02,622 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 405: CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1 (33原子, 37键)
+2026-01-26 17:17:02,622 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1 -> CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1
+2026-01-26 17:17:02,623 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 3 个唯一SMILES（标准化后）
+2026-01-26 17:17:02,623 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 3 个分子
+2026-01-26 17:17:02,623 - cdxml_utils - INFO - [CDXML] 标准化: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 → O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 17:17:02,624 - cdxml_utils - INFO - [CDXML] 标准化: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 → O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1
+2026-01-26 17:17:02,624 - cdxml_utils - INFO - [CDXML] 标准化: CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1 → CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1
+2026-01-26 17:17:02,625 - cdxml_utils - INFO - [CDXML] 标准化完成: 3个原始分子 → 3个唯一分子 (跳过0个无效)
+2026-01-26 17:17:02,625 - Tool - INFO - [CDXML_QUERY] 成功提取 3 个唯一分子
+2026-01-26 17:17:02,625 - Tool - WARNING - [CDXML_QUERY] conditions参数类型错误: <class 'str'>, 期望dict，忽略该参数
+2026-01-26 17:17:02,625 - Tool - INFO - [CDXML_QUERY] 转发查询: 3个SMILES, limit=100, 额外条件=0个
+2026-01-26 17:17:07,626 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 17:17:12,342 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 18:12:04,160 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 18:12:04,765 - Tool - INFO - [INSERT] 开始插入: 表=quotation_records, confirm_duplicate=False
+2026-01-26 18:12:04,766 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.02MB)
+2026-01-26 18:12:09,778 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 18:12:14,787 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 18:12:20,786 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 18:12:41,105 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 18:12:41,326 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\test.cdxml
+2026-01-26 18:12:41,326 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 18:12:41,326 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 18:12:41,327 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 18:12:41,328 - cdxml_utils - INFO - [CDXML_XML] 找到 4 个fragment节点
+2026-01-26 18:12:41,328 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 38 原子, 43 键
+2026-01-26 18:12:41,328 - cdxml_utils - WARNING - [CDXML_XML] 分子 179 存在 1 个未指定立体化学的手性中心
+2026-01-26 18:12:41,329 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 179: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 (38原子, 43键)
+2026-01-26 18:12:41,329 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 -> O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 18:12:41,329 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 33 原子, 37 键
+2026-01-26 18:12:41,330 - cdxml_utils - WARNING - [CDXML_XML] 分子 292 存在 1 个未指定立体化学的手性中心
+2026-01-26 18:12:41,331 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 292: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 (33原子, 37键)
+2026-01-26 18:12:41,331 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 -> O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1
+2026-01-26 18:12:41,331 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 33 原子, 37 键
+2026-01-26 18:12:41,332 - cdxml_utils - WARNING - [CDXML_XML] 分子 405 存在 1 个未指定立体化学的手性中心
+2026-01-26 18:12:41,332 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 405: CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1 (33原子, 37键)
+2026-01-26 18:12:41,333 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1 -> CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1
+2026-01-26 18:12:41,333 - cdxml_utils - INFO - [CDXML_XML] Fragment 3: 33 原子, 37 键
+2026-01-26 18:12:41,334 - cdxml_utils - WARNING - [CDXML_XML] 分子 478 存在 2 个未指定立体化学的手性中心
+2026-01-26 18:12:41,334 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 478: Cc1c(F)cccc1CN1CCOC(C(=O)N2Cc3[nH]c4ccccc4c3CC2C(=O)O)C1 (33原子, 37键)
+2026-01-26 18:12:41,335 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: Cc1c(F)cccc1CN1CCOC(C(=O)N2Cc3[nH]c4ccccc4c3CC2C(=O)O)C1 -> Cc1c(F)cccc1CN1CCOC(C(=O)N2Cc3[nH]c4ccccc4c3CC2C(=O)O)C1
+2026-01-26 18:12:41,335 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 4 个唯一SMILES（标准化后）
+2026-01-26 18:12:41,335 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 4 个分子
+2026-01-26 18:12:41,335 - cdxml_utils - INFO - [CDXML] 标准化: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 → O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 18:12:41,336 - cdxml_utils - INFO - [CDXML] 标准化: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 → O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1
+2026-01-26 18:12:41,337 - cdxml_utils - INFO - [CDXML] 标准化: CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1 → CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1
+2026-01-26 18:12:41,337 - cdxml_utils - INFO - [CDXML] 标准化: Cc1c(F)cccc1CN1CCOC(C(=O)N2Cc3[nH]c4ccccc4c3CC2C(=O)O)C1 → Cc1c(F)cccc1CN1CCOC(C(=O)N2Cc3[nH]c4ccccc4c3CC2C(=O)O)C1
+2026-01-26 18:12:41,338 - cdxml_utils - INFO - [CDXML] 标准化完成: 4个原始分子 → 4个唯一分子 (跳过0个无效)
+2026-01-26 18:12:41,338 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 18:12:41,338 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 18:12:41,339 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 18:12:41,339 - cdxml_utils - INFO - [CDXML_XML] 找到 4 个fragment节点
+2026-01-26 18:12:41,339 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 38 原子, 43 键
+2026-01-26 18:12:41,340 - cdxml_utils - WARNING - [CDXML_XML] 分子 179 存在 1 个未指定立体化学的手性中心
+2026-01-26 18:12:41,341 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 179: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 (38原子, 43键)
+2026-01-26 18:12:41,342 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 -> O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 18:12:41,342 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 33 原子, 37 键
+2026-01-26 18:12:41,342 - cdxml_utils - WARNING - [CDXML_XML] 分子 292 存在 1 个未指定立体化学的手性中心
+2026-01-26 18:12:41,343 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 292: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 (33原子, 37键)
+2026-01-26 18:12:41,343 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 -> O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1
+2026-01-26 18:12:41,344 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 33 原子, 37 键
+2026-01-26 18:12:41,345 - cdxml_utils - WARNING - [CDXML_XML] 分子 405 存在 1 个未指定立体化学的手性中心
+2026-01-26 18:12:41,346 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 405: CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1 (33原子, 37键)
+2026-01-26 18:12:41,347 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1 -> CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1
+2026-01-26 18:12:41,347 - cdxml_utils - INFO - [CDXML_XML] Fragment 3: 33 原子, 37 键
+2026-01-26 18:12:41,350 - cdxml_utils - WARNING - [CDXML_XML] 分子 478 存在 2 个未指定立体化学的手性中心
+2026-01-26 18:12:41,351 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 478: Cc1c(F)cccc1CN1CCOC(C(=O)N2Cc3[nH]c4ccccc4c3CC2C(=O)O)C1 (33原子, 37键)
+2026-01-26 18:12:41,352 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: Cc1c(F)cccc1CN1CCOC(C(=O)N2Cc3[nH]c4ccccc4c3CC2C(=O)O)C1 -> Cc1c(F)cccc1CN1CCOC(C(=O)N2Cc3[nH]c4ccccc4c3CC2C(=O)O)C1
+2026-01-26 18:12:41,352 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 4 个唯一SMILES（标准化后）
+2026-01-26 18:12:41,352 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 4 个分子
+2026-01-26 18:12:41,353 - cdxml_utils - INFO - [CDXML] 标准化: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 → O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 18:12:41,354 - cdxml_utils - INFO - [CDXML] 标准化: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 → O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1
+2026-01-26 18:12:41,355 - cdxml_utils - INFO - [CDXML] 标准化: CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1 → CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1
+2026-01-26 18:12:41,355 - cdxml_utils - INFO - [CDXML] 标准化: Cc1c(F)cccc1CN1CCOC(C(=O)N2Cc3[nH]c4ccccc4c3CC2C(=O)O)C1 → Cc1c(F)cccc1CN1CCOC(C(=O)N2Cc3[nH]c4ccccc4c3CC2C(=O)O)C1
+2026-01-26 18:12:41,355 - cdxml_utils - INFO - [CDXML] 标准化完成: 4个原始分子 → 4个唯一分子 (跳过0个无效)
+2026-01-26 18:12:41,356 - Tool - INFO - [CDXML_QUERY] 成功提取 4 个唯一分子
+2026-01-26 18:12:41,356 - Tool - WARNING - [CDXML_QUERY] conditions参数类型错误: <class 'str'>, 期望dict，忽略该参数
+2026-01-26 18:12:41,356 - Tool - INFO - [CDXML_QUERY] 转发查询: 4个SMILES, limit=100, 额外条件=0个
+2026-01-26 18:12:46,364 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 18:12:55,036 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 18:13:28,517 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 18:13:28,792 - Tool - INFO - [CDXML_QUERY] 开始处理文件: C:\Users\qiang.fan02\Desktop\test.cdxml
+2026-01-26 18:13:28,792 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 18:13:28,793 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 18:13:28,794 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 18:13:28,794 - cdxml_utils - INFO - [CDXML_XML] 找到 4 个fragment节点
+2026-01-26 18:13:28,794 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 38 原子, 43 键
+2026-01-26 18:13:28,795 - cdxml_utils - WARNING - [CDXML_XML] 分子 179 存在 1 个未指定立体化学的手性中心
+2026-01-26 18:13:28,795 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 179: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 (38原子, 43键)
+2026-01-26 18:13:28,796 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 -> O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 18:13:28,796 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 33 原子, 37 键
+2026-01-26 18:13:28,796 - cdxml_utils - WARNING - [CDXML_XML] 分子 292 存在 1 个未指定立体化学的手性中心
+2026-01-26 18:13:28,797 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 292: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 (33原子, 37键)
+2026-01-26 18:13:28,797 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 -> O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1
+2026-01-26 18:13:28,798 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 33 原子, 37 键
+2026-01-26 18:13:28,798 - cdxml_utils - WARNING - [CDXML_XML] 分子 405 存在 1 个未指定立体化学的手性中心
+2026-01-26 18:13:28,799 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 405: CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1 (33原子, 37键)
+2026-01-26 18:13:28,799 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1 -> CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1
+2026-01-26 18:13:28,799 - cdxml_utils - INFO - [CDXML_XML] Fragment 3: 33 原子, 37 键
+2026-01-26 18:13:28,800 - cdxml_utils - WARNING - [CDXML_XML] 分子 478 存在 2 个未指定立体化学的手性中心
+2026-01-26 18:13:28,800 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 478: Cc1c(F)cccc1CN1CCOC(C(=O)N2Cc3[nH]c4ccccc4c3CC2C(=O)O)C1 (33原子, 37键)
+2026-01-26 18:13:28,801 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: Cc1c(F)cccc1CN1CCOC(C(=O)N2Cc3[nH]c4ccccc4c3CC2C(=O)O)C1 -> Cc1c(F)cccc1CN1CCOC(C(=O)N2Cc3[nH]c4ccccc4c3CC2C(=O)O)C1
+2026-01-26 18:13:28,801 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 4 个唯一SMILES（标准化后）
+2026-01-26 18:13:28,801 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 4 个分子
+2026-01-26 18:13:28,802 - cdxml_utils - INFO - [CDXML] 标准化: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 → O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 18:13:28,802 - cdxml_utils - INFO - [CDXML] 标准化: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 → O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1
+2026-01-26 18:13:28,803 - cdxml_utils - INFO - [CDXML] 标准化: CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1 → CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1
+2026-01-26 18:13:28,804 - cdxml_utils - INFO - [CDXML] 标准化: Cc1c(F)cccc1CN1CCOC(C(=O)N2Cc3[nH]c4ccccc4c3CC2C(=O)O)C1 → Cc1c(F)cccc1CN1CCOC(C(=O)N2Cc3[nH]c4ccccc4c3CC2C(=O)O)C1
+2026-01-26 18:13:28,804 - cdxml_utils - INFO - [CDXML] 标准化完成: 4个原始分子 → 4个唯一分子 (跳过0个无效)
+2026-01-26 18:13:28,804 - cdxml_utils - INFO - [CDXML] 文件格式: .cdxml -> Open Babel格式: cdxml
+2026-01-26 18:13:28,804 - cdxml_utils - INFO - [CDXML] Open Babel不支持CDXML，尝试XML直接解析...
+2026-01-26 18:13:28,805 - cdxml_utils - INFO - [CDXML_XML] 开始解析CDXML文件，根标签: CDXML
+2026-01-26 18:13:28,806 - cdxml_utils - INFO - [CDXML_XML] 找到 4 个fragment节点
+2026-01-26 18:13:28,806 - cdxml_utils - INFO - [CDXML_XML] Fragment 0: 38 原子, 43 键
+2026-01-26 18:13:28,807 - cdxml_utils - WARNING - [CDXML_XML] 分子 179 存在 1 个未指定立体化学的手性中心
+2026-01-26 18:13:28,807 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 179: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 (38原子, 43键)
+2026-01-26 18:13:28,808 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 -> O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 18:13:28,808 - cdxml_utils - INFO - [CDXML_XML] Fragment 1: 33 原子, 37 键
+2026-01-26 18:13:28,809 - cdxml_utils - WARNING - [CDXML_XML] 分子 292 存在 1 个未指定立体化学的手性中心
+2026-01-26 18:13:28,810 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 292: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 (33原子, 37键)
+2026-01-26 18:13:28,810 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 -> O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1
+2026-01-26 18:13:28,811 - cdxml_utils - INFO - [CDXML_XML] Fragment 2: 33 原子, 37 键
+2026-01-26 18:13:28,811 - cdxml_utils - WARNING - [CDXML_XML] 分子 405 存在 1 个未指定立体化学的手性中心
+2026-01-26 18:13:28,812 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 405: CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1 (33原子, 37键)
+2026-01-26 18:13:28,812 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1 -> CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1
+2026-01-26 18:13:28,813 - cdxml_utils - INFO - [CDXML_XML] Fragment 3: 33 原子, 37 键
+2026-01-26 18:13:28,814 - cdxml_utils - WARNING - [CDXML_XML] 分子 478 存在 2 个未指定立体化学的手性中心
+2026-01-26 18:13:28,814 - cdxml_utils - INFO - [CDXML_XML] 从原子/键构建分子 478: Cc1c(F)cccc1CN1CCOC(C(=O)N2Cc3[nH]c4ccccc4c3CC2C(=O)O)C1 (33原子, 37键)
+2026-01-26 18:13:28,815 - cdxml_utils - INFO - [CDXML_XML] Fragment构建成功: Cc1c(F)cccc1CN1CCOC(C(=O)N2Cc3[nH]c4ccccc4c3CC2C(=O)O)C1 -> Cc1c(F)cccc1CN1CCOC(C(=O)N2Cc3[nH]c4ccccc4c3CC2C(=O)O)C1
+2026-01-26 18:13:28,815 - cdxml_utils - INFO - [CDXML_XML] 成功从XML提取 4 个唯一SMILES（标准化后）
+2026-01-26 18:13:28,815 - cdxml_utils - INFO - [CDXML] XML解析成功，提取到 4 个分子
+2026-01-26 18:13:28,815 - cdxml_utils - INFO - [CDXML] 标准化: O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21 → O=C(NC1(C(=O)O)CC(CO)C1)C1c2ccccc2CN1C(=O)OCC1c2ccccc2-c2ccccc21
+2026-01-26 18:13:28,816 - cdxml_utils - INFO - [CDXML] 标准化: O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1 → O=C(O)CC(NC(=O)c1cc(C23CC4CC(CC(C4)C2)C3)c(O)cc1O)c1ccc(Cl)cc1
+2026-01-26 18:13:28,817 - cdxml_utils - INFO - [CDXML] 标准化: CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1 → CSC1CCN(C(=O)C2(C)CCC(N3CCc4c([nH]c5ccccc45)C3C(=O)O)CC2)CC1
+2026-01-26 18:13:28,818 - cdxml_utils - INFO - [CDXML] 标准化: Cc1c(F)cccc1CN1CCOC(C(=O)N2Cc3[nH]c4ccccc4c3CC2C(=O)O)C1 → Cc1c(F)cccc1CN1CCOC(C(=O)N2Cc3[nH]c4ccccc4c3CC2C(=O)O)C1
+2026-01-26 18:13:28,818 - cdxml_utils - INFO - [CDXML] 标准化完成: 4个原始分子 → 4个唯一分子 (跳过0个无效)
+2026-01-26 18:13:28,818 - Tool - INFO - [CDXML_QUERY] 成功提取 4 个唯一分子
+2026-01-26 18:13:28,818 - Tool - WARNING - [CDXML_QUERY] conditions参数类型错误: <class 'str'>, 期望dict，忽略该参数
+2026-01-26 18:13:28,818 - Tool - INFO - [CDXML_QUERY] 转发查询: 4个SMILES, limit=100, 额外条件=0个
+2026-01-26 18:13:33,821 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 18:13:54,012 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-26 18:13:59,708 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 18:14:04,734 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 18:14:09,756 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 18:14:14,781 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-26 18:14:28,124 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"

@@ -28,14 +28,39 @@ def extract_smiles_from_cdxml_xml(cdxml_path: str) -> Tuple[List[Tuple[str, str]
         (molecules_list, error_message)
     """
     try:
-        # 解析XML
-        with open(cdxml_path, 'r', encoding='utf-8') as f:
-            content = f.read()
+        # ⭐ P0: 文件格式验证
+        # 1. 检查文件是否为二进制CDX格式
+        with open(cdxml_path, 'rb') as f:
+            header = f.read(4)
+            if header == b'VjCD':
+                logger.error(f"[CDXML_XML] 文件 {cdxml_path} 是CDX二进制格式，不是CDXML文本格式")
+                return [], "错误：这是CDX二进制文件，请使用CDXML格式或转换后重试"
+        
+        # 2. 读取文件内容（支持多种编码）
+        content = None
+        for encoding in ['utf-8', 'utf-8-sig', 'gbk', 'latin-1']:
+            try:
+                with open(cdxml_path, 'r', encoding=encoding) as f:
+                    content = f.read()
+                logger.debug(f"[CDXML_XML] 成功使用 {encoding} 编码读取文件")
+                break
+            except UnicodeDecodeError:
+                continue
+        
+        if not content:
+            logger.error(f"[CDXML_XML] 无法读取文件 {cdxml_path}，尝试了多种编码均失败")
+            return [], "文件编码错误，无法读取"
+        
+        # 3. 验证XML格式
+        if not content.strip().startswith('<?xml') and not content.strip().startswith('<CDXML'):
+            logger.error(f"[CDXML_XML] 文件不是有效的XML/CDXML格式")
+            return [], "文件格式错误：不是有效的CDXML文件"
         
         tree = ET.ElementTree(ET.fromstring(content))
         root = tree.getroot()
         
         molecules = []
+        seen_canonical = set()  # 使用canonical SMILES进行去重
         logger.info(f"[CDXML_XML] 开始解析CDXML文件，根标签: {root.tag}")
         
         # 方法1: 查找所有可能包含SMILES的属性
@@ -44,14 +69,39 @@ def extract_smiles_from_cdxml_xml(cdxml_path: str) -> Tuple[List[Tuple[str, str]
             # 检查元素的所有属性
             for attr_name, attr_value in elem.attrib.items():
                 if attr_name.lower() in ['smiles', 'canonicalsmiles', 'isomericsmiles']:
-                    if attr_value and attr_value.strip() and attr_value not in [mol[0] for mol in molecules]:
-                        name = elem.get('name', elem.get('id', f'Molecule_{len(molecules)+1}'))
-                        molecules.append((attr_value.strip(), name))
-                        logger.info(f"[CDXML_XML] 从属性 {attr_name} 提取: {attr_value[:50]}")
+                    if attr_value and attr_value.strip():
+                        # 使用canonical SMILES进行去重
+                        try:
+                            from smiles_utils import canonicalize_smiles
+                            canonical, err = canonicalize_smiles(attr_value.strip())
+                            if canonical and canonical not in seen_canonical:
+                                name = elem.get('name', elem.get('id', f'Molecule_{len(molecules)+1}'))
+                                molecules.append((canonical, name))
+                                seen_canonical.add(canonical)
+                                logger.info(f"[CDXML_XML] 从属性 {attr_name} 提取: {attr_value[:50]} -> {canonical[:50]}")
+                        except Exception as e:
+                            logger.debug(f"[CDXML_XML] SMILES标准化失败: {attr_value} - {e}")
+        
+        # ⭐ P1: 检测反应式（包含反应箭头）
+        arrows = root.findall('.//arrow')
+        if arrows:
+            logger.warning(f"[CDXML_XML] ⚠️  检测到 {len(arrows)} 个反应箭头！")
+            logger.warning(f"[CDXML_XML] 这可能是反应式而非单一分子，建议分别保存反应物和产物")
         
         # 方法2: 查找fragment节点（ChemDraw的分子容器）
         fragments = root.findall('.//fragment')
         logger.info(f"[CDXML_XML] 找到 {len(fragments)} 个fragment节点")
+        
+        # ⭐ P0: 检测空白文件
+        if not fragments:
+            logger.warning(f"[CDXML_XML] ⚠️  文件中未发现任何fragment节点")
+            return [], "文件中没有化学结构"
+        
+        # 检查是否所有fragment都为空
+        all_empty = all(len(f.findall('.//n')) == 0 for f in fragments)
+        if all_empty:
+            logger.warning(f"[CDXML_XML] ⚠️  所有fragment都为空，文件中无有效化学结构")
+            return [], "文件中没有有效的化学结构"
         
         for idx, frag in enumerate(fragments):
             # 尝试从fragment构建分子
@@ -64,9 +114,17 @@ def extract_smiles_from_cdxml_xml(cdxml_path: str) -> Tuple[List[Tuple[str, str]
                 # 尝试用RDKit从原子/键信息构建分子
                 smiles = _build_smiles_from_atoms_bonds(atoms, bonds, frag.get('id', f'frag_{idx}'))
                 if smiles:
-                    name = frag.get('name', frag.get('id', f'Molecule_{len(molecules)+1}'))
-                    if smiles not in [mol[0] for mol in molecules]:
-                        molecules.append((smiles, name))
+                    # 使用canonical SMILES进行去重
+                    try:
+                        from smiles_utils import canonicalize_smiles
+                        canonical, err = canonicalize_smiles(smiles)
+                        if canonical and canonical not in seen_canonical:
+                            name = frag.get('name', frag.get('id', f'Molecule_{len(molecules)+1}'))
+                            molecules.append((canonical, name))
+                            seen_canonical.add(canonical)
+                            logger.info(f"[CDXML_XML] Fragment构建成功: {smiles} -> {canonical}")
+                    except Exception as e:
+                        logger.debug(f"[CDXML_XML] SMILES标准化失败: {smiles} - {e}")
         
         # 方法3: 查找text或label节点中的SMILES（有时用户会复制SMILES到文档中）
         text_nodes = root.findall('.//t') + root.findall('.//s')
@@ -79,14 +137,15 @@ def extract_smiles_from_cdxml_xml(cdxml_path: str) -> Tuple[List[Tuple[str, str]
                     try:
                         from smiles_utils import canonicalize_smiles
                         canonical, err = canonicalize_smiles(text_content.strip())
-                        if canonical and canonical not in [mol[0] for mol in molecules]:
+                        if canonical and canonical not in seen_canonical:
                             molecules.append((canonical, 'TextLabel'))
-                            logger.info(f"[CDXML_XML] 从文本节点提取: {text_content[:50]}")
+                            seen_canonical.add(canonical)
+                            logger.info(f"[CDXML_XML] 从文本节点提取: {text_content[:50]} -> {canonical[:50]}")
                     except:
                         pass
         
         if molecules:
-            logger.info(f"[CDXML_XML] 成功从XML提取 {len(molecules)} 个SMILES")
+            logger.info(f"[CDXML_XML] 成功从XML提取 {len(molecules)} 个唯一SMILES（标准化后）")
             return molecules, None
         
         # 如果所有方法都失败，返回详细的诊断信息
@@ -123,7 +182,18 @@ def _build_smiles_from_atoms_bonds(atoms, bonds, frag_id: str) -> Optional[str]:
     2. 解析键的连接关系
     3. 使用RDKit构建分子对象
     4. 生成SMILES
+    
+    增强功能：
+    - 支持原子电荷（Charge属性）
+    - 支持同位素（Isotope属性）
+    - 支持显式氢（NumHydrogens属性）
+    - 支持自由基（Radical属性）⭐ NEW
+    - 详细的错误诊断
     """
+    
+    # ⭐ P0: 超大分子预警
+    if len(atoms) > 200:
+        logger.warning(f"[CDXML_XML] ⚠️  超大分子警告: Fragment {frag_id} 包含 {len(atoms)} 个原子，处理可能耗时较长")
     try:
         from rdkit import Chem
         from rdkit.Chem import AllChem
@@ -131,6 +201,7 @@ def _build_smiles_from_atoms_bonds(atoms, bonds, frag_id: str) -> Optional[str]:
         # 创建一个可编辑的分子
         mol = Chem.RWMol()
         atom_map = {}  # CDXML ID -> RDKit atom index
+        parse_errors = []  # 记录解析错误
         
         # 添加原子
         for atom in atoms:
@@ -138,48 +209,262 @@ def _build_smiles_from_atoms_bonds(atoms, bonds, frag_id: str) -> Optional[str]:
             # ChemDraw使用Element属性存储元素符号（如6=C, 7=N, 8=O）
             element_num = atom.get('Element')
             
-            if element_num:
-                try:
-                    element_num = int(element_num)
-                    rdkit_atom = Chem.Atom(element_num)
-                    idx = mol.AddAtom(rdkit_atom)
-                    atom_map[atom_id] = idx
-                except:
-                    pass
+            if not element_num:
+                # 尝试从NodeType或其他属性推断
+                node_type = atom.get('NodeType')
+                element_label = atom.get('Element_label')  # 某些CDXML版本使用
+                
+                # 🔧 改进：深度提取文本标签中的元素信息
+                text_label = None
+                for child in atom:
+                    if child.tag == 't':
+                        # 深入<t>标签内部查找<s>标签（ChemDraw 23.x格式）
+                        for subchild in child:
+                            if subchild.tag == 's' and subchild.text:
+                                text_label = subchild.text.strip()
+                                break
+                        if not text_label and child.text:
+                            text_label = child.text.strip()
+                    elif child.tag == 's' and child.text:
+                        text_label = child.text.strip()
+                    
+                    if text_label:
+                        break
+                
+                # 🔧 改进：从文本标签解析元素符号（处理C+, O-, Cl等）
+                if text_label:
+                    # 去除电荷符号和数字，提取元素符号
+                    element_symbol = text_label.replace('+', '').replace('-', '')
+                    # 去除数字（如2+变成空）
+                    import re
+                    element_symbol = re.sub(r'\d', '', element_symbol).strip()
+                    
+                    element_map = {
+                        'C': 6, 'N': 7, 'O': 8, 'S': 16, 'P': 15, 
+                        'F': 9, 'Cl': 17, 'Br': 35, 'I': 53, 'H': 1,
+                        'B': 5, 'Si': 14, 'Se': 34, 'As': 33
+                    }
+                    
+                    if element_symbol in element_map:
+                        element_num = str(element_map[element_symbol])
+                        logger.debug(f"[CDXML_XML] 原子 {atom_id}: 从文本标签 '{text_label}' 推断元素 {element_symbol} -> {element_num}")
+                
+                # 如果文本标签解析失败，尝试其他方法
+                if not element_num and element_label:
+                    # 尝试从标签推断元素
+                    element_map = {'C': 6, 'N': 7, 'O': 8, 'S': 16, 'P': 15, 'F': 9, 'Cl': 17, 'Br': 35, 'I': 53}
+                    element_num = str(element_map.get(element_label, 6))
+                    logger.debug(f"[CDXML_XML] 原子 {atom_id}: 从Element_label推断元素 {element_label} -> {element_num}")
+                
+                if not element_num and (node_type == 'Unspecified' or node_type == 'GenericNickname'):
+                    # 默认为碳原子
+                    element_num = '6'
+                    logger.debug(f"[CDXML_XML] 原子 {atom_id}: NodeType={node_type}，默认为碳")
+                
+                # 最后的默认处理：即使有文本标签但无法推断，也默认为碳
+                if not element_num:
+                    if text_label:
+                        logger.warning(f"[CDXML_XML] 原子 {atom_id}: 无法从标签 '{text_label}' 推断元素，默认为碳")
+                    else:
+                        logger.debug(f"[CDXML_XML] 原子 {atom_id}: 无Element属性且无标签，默认为碳（隐式碳）")
+                    element_num = '6'  # ✅ 改为默认碳而不是跳过原子
+            
+            try:
+                element_num = int(element_num)
+                rdkit_atom = Chem.Atom(element_num)
+                
+                # 处理原子电荷
+                charge = atom.get('Charge')
+                if charge:
+                    try:
+                        rdkit_atom.SetFormalCharge(int(charge))
+                        logger.debug(f"[CDXML_XML] 原子 {atom_id}: 设置电荷 {charge}")
+                    except ValueError:
+                        parse_errors.append(f"原子 {atom_id} 电荷格式错误: {charge}")
+                
+                # 处理同位素
+                isotope = atom.get('Isotope')
+                if isotope:
+                    try:
+                        rdkit_atom.SetIsotope(int(isotope))
+                        logger.debug(f"[CDXML_XML] 原子 {atom_id}: 设置同位素 {isotope}")
+                    except ValueError:
+                        parse_errors.append(f"原子 {atom_id} 同位素格式错误: {isotope}")
+                
+                # 处理显式氢数
+                num_hydrogens = atom.get('NumHydrogens')
+                if num_hydrogens:
+                    try:
+                        rdkit_atom.SetNumExplicitHs(int(num_hydrogens))
+                        logger.debug(f"[CDXML_XML] 原子 {atom_id}: 设置氢数 {num_hydrogens}")
+                    except ValueError:
+                        parse_errors.append(f"原子 {atom_id} 氢数格式错误: {num_hydrogens}")
+                
+                # ⭐ P0: 处理自由基 (Radical属性)
+                radical = atom.get('Radical')
+                if radical:
+                    try:
+                        # ChemDraw的Radical类型: Singlet, Doublet, Triplet, None
+                        radical_electrons = 0
+                        if radical == 'Doublet':
+                            radical_electrons = 1
+                        elif radical == 'Triplet':
+                            radical_electrons = 2
+                        
+                        if radical_electrons > 0:
+                            rdkit_atom.SetNumRadicalElectrons(radical_electrons)
+                            logger.debug(f"[CDXML_XML] 原子 {atom_id}: 设置自由基电子数 {radical_electrons}")
+                    except Exception as e:
+                        parse_errors.append(f"原子 {atom_id} 自由基设置错误: {radical} - {e}")
+                
+                idx = mol.AddAtom(rdkit_atom)
+                atom_map[atom_id] = idx
+                
+            except Exception as e:
+                parse_errors.append(f"原子 {atom_id} 解析失败: {str(e)}")
+                logger.debug(f"[CDXML_XML] 原子解析错误: {e}")
         
         # 添加键
+        bond_errors = []  # 记录键解析错误
         for bond in bonds:
             begin_id = bond.get('B')  # Begin atom
             end_id = bond.get('E')    # End atom
             order = bond.get('Order', '1')  # Bond order
             
-            if begin_id in atom_map and end_id in atom_map:
-                begin_idx = atom_map[begin_id]
-                end_idx = atom_map[end_id]
+            if not begin_id or not end_id:
+                bond_errors.append(f"键缺少起始或结束原子: B={begin_id}, E={end_id}")
+                continue
+            
+            if begin_id not in atom_map or end_id not in atom_map:
+                bond_errors.append(f"键引用了未知原子: B={begin_id}, E={end_id}")
+                continue
+            
+            begin_idx = atom_map[begin_id]
+            end_idx = atom_map[end_id]
+            
+            # 转换键级
+            bond_type = Chem.BondType.SINGLE
+            bond_dir = Chem.BondDir.NONE  # 立体化学方向信息
+            
+            try:
+                # ⭐ P0: 检测配位键（金属配合物）
+                display_type = bond.get('Display', '')
+                bond_display = bond.get('BondDisplay', '')
                 
-                # 转换键级
-                bond_type = Chem.BondType.SINGLE
-                if order == '2':
+                if display_type == 'Coordination' or bond_display == 'Coordination':
+                    # 配位键（金属-配体键）
+                    bond_type = Chem.BondType.DATIVE
+                    logger.debug(f"[CDXML_XML] 键 {begin_id}-{end_id}: 设置为配位键")
+                # 基本键类型
+                elif order == '2':
                     bond_type = Chem.BondType.DOUBLE
                 elif order == '3':
                     bond_type = Chem.BondType.TRIPLE
                 elif order == '1.5':
                     bond_type = Chem.BondType.AROMATIC
+                elif order == '1':
+                    bond_type = Chem.BondType.SINGLE
+                else:
+                    # 尝试转换为浮点数
+                    try:
+                        order_float = float(order)
+                        if 1.4 <= order_float <= 1.6:
+                            bond_type = Chem.BondType.AROMATIC
+                        else:
+                            logger.debug(f"[CDXML_XML] 未知键级 {order}，默认为单键")
+                    except ValueError:
+                        logger.debug(f"[CDXML_XML] 无法解析键级 {order}，默认为单键")
                 
-                mol.AddBond(begin_idx, end_idx, bond_type)
+                # 处理立体化学信息 - 使用BondDir而不是BondStereo
+                # (display_type 和 bond_display 已在前面获取)
+                
+                if display_type == 'WedgeBegin' or bond_display == 'WedgeBegin':
+                    bond_dir = Chem.BondDir.BEGINWEDGE
+                    logger.debug(f"[CDXML_XML] 键 {begin_id}-{end_id}: 设置为楔形键（向前）")
+                elif display_type == 'WedgedHashBegin' or display_type == 'WedgedHashEnd' or bond_display == 'WedgedHashBegin' or bond_display == 'WedgedHashEnd':
+                    bond_dir = Chem.BondDir.BEGINDASH
+                    logger.debug(f"[CDXML_XML] 键 {begin_id}-{end_id}: 设置为虚线键（向后）")
+                elif display_type == 'Hash' or bond_display == 'Hash':
+                    bond_dir = Chem.BondDir.BEGINDASH
+                    logger.debug(f"[CDXML_XML] 键 {begin_id}-{end_id}: 设置为虚线键")
+                
+                # 添加键
+                bond_idx = mol.AddBond(begin_idx, end_idx, bond_type) - 1
+                
+                # 设置立体化学方向信息 - 使用SetBondDir而不是SetStereo
+                if bond_dir != Chem.BondDir.NONE:
+                    mol.GetBondWithIdx(bond_idx).SetBondDir(bond_dir)
+                
+            except Exception as e:
+                bond_errors.append(f"键 {begin_id}-{end_id} 添加失败: {str(e)}")
+                logger.debug(f"[CDXML_XML] 键添加错误: {e}")
         
-        # 转换为普通分子并生成SMILES
+        # 汇总诊断信息
+        if parse_errors or bond_errors:
+            logger.info(f"[CDXML_XML] 解析警告 - 原子错误: {len(parse_errors)}, 键错误: {len(bond_errors)}")
+            for err in parse_errors[:3]:  # 只记录前3个错误
+                logger.debug(f"  原子: {err}")
+            for err in bond_errors[:3]:
+                logger.debug(f"  键: {err}")
+        
+        # 转换为普通分子并验证
         mol = mol.GetMol()
-        if mol and mol.GetNumAtoms() > 0:
-            Chem.SanitizeMol(mol)
-            smiles = Chem.MolToSmiles(mol)
-            logger.info(f"[CDXML_XML] 从原子/键构建分子 {frag_id}: {smiles}")
-            return smiles
+        if not mol or mol.GetNumAtoms() == 0:
+            error_msg = f"构建失败: 0个有效原子"
+            if parse_errors:
+                error_msg += f"（{len(parse_errors)}个原子解析错误）"
+            logger.warning(f"[CDXML_XML] {error_msg}")
+            return None
         
-        return None
+        # 分子验证和规范化
+        try:
+            Chem.SanitizeMol(mol)
+            
+            # 检查分子是否化学上合理
+            # 1. 检查是否有孤立的原子（没有键）
+            num_bonds = mol.GetNumBonds()
+            num_atoms = mol.GetNumAtoms()
+            if num_bonds == 0 and num_atoms > 1:
+                logger.warning(f"[CDXML_XML] 分子 {frag_id} 包含 {num_atoms} 个孤立原子，可能不完整")
+            
+            # 2. 生成SMILES（保留立体化学信息）
+            # AssignStereochemistry会根据BondDir自动推断手性中心
+            Chem.AssignStereochemistry(mol, cleanIt=True, force=True)
+            
+            # ⭐ P1: 手性中心检测
+            try:
+                chiral_centers = Chem.FindMolChiralCenters(mol, includeUnassigned=True)
+                unassigned = [c for c in chiral_centers if c[1] == '?']
+                if unassigned:
+                    logger.warning(f"[CDXML_XML] 分子 {frag_id} 存在 {len(unassigned)} 个未指定立体化学的手性中心")
+                    logger.debug(f"  └─ 未指定手性原子: {[c[0] for c in unassigned]}")
+            except Exception as e:
+                logger.debug(f"[CDXML_XML] 手性中心检测失败: {e}")
+            
+            smiles = Chem.MolToSmiles(mol, isomericSmiles=True)  # 启用同分异构体SMILES
+            
+            # 3. 验证SMILES可以被解析回分子（双向验证）
+            test_mol = Chem.MolFromSmiles(smiles)
+            if not test_mol:
+                logger.warning(f"[CDXML_XML] 生成的SMILES无法被解析: {smiles}")
+                return None
+            
+            logger.info(f"[CDXML_XML] 从原子/键构建分子 {frag_id}: {smiles} ({num_atoms}原子, {num_bonds}键)")
+            
+            # 额外的诊断信息
+            if parse_errors or bond_errors:
+                logger.info(f"  └─ 成功构建，但有警告: {len(parse_errors)}个原子问题, {len(bond_errors)}个键问题")
+            
+            return smiles
+            
+        except Exception as e:
+            logger.warning(f"[CDXML_XML] 分子规范化失败 {frag_id}: {str(e)}")
+            logger.debug(f"  └─ 原子数: {mol.GetNumAtoms()}, 键数: {mol.GetNumBonds()}")
+            logger.debug(f"  └─ 原子错误: {len(parse_errors)}, 键错误: {len(bond_errors)}")
+            return None
         
     except Exception as e:
-        logger.warning(f"[CDXML_XML] 从原子/键构建失败: {str(e)}")
+        logger.warning(f"[CDXML_XML] 从原子/键构建失败 {frag_id}: {str(e)}")
         return None
 
 

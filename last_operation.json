@@ -1,9 +1,7 @@
 {
-  "timestamp": "2026-01-22T16:23:25.136230",
-  "type": "EXCEL_IMPORT",
+  "timestamp": "2026-01-26T18:12:14.793761",
+  "type": "INSERT",
   "table": "quotation_records",
-  "file_path": "C:\\Users\\qiang.fan02\\Desktop\\报价表 - 副本.xlsx",
-  "success_count": 1,
-  "fail_count": 2,
+  "record_id": "202601260009",
   "backup_file": "last_operation_backup.db"
 }

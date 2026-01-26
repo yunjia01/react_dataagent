@@ -790,6 +790,27 @@ def _format_smiles_query_results(
     """
     output = []
     
+    # ⭐ SMILES脱敏：初始化保护器并预加载所有需要脱敏的SMILES
+    from smiles_protector import SMILESProtector
+    protector = SMILESProtector(debug=False)
+    
+    # 预加载所有SMILES以生成Token
+    for canonical, result in results_by_canonical.items():
+        # 为每个canonical SMILES生成Token
+        if canonical:
+            protector._generate_token(canonical, canonical)
+        # 为original SMILES生成Token
+        for orig_smiles in result.get('original_smiles', []):
+            if orig_smiles:
+                protector._generate_token(orig_smiles, canonical)
+    
+    # 定义脱敏函数
+    def mask_smiles(text: str) -> str:
+        """对文本中的SMILES进行脱敏"""
+        if not text or not isinstance(text, str):
+            return text
+        return protector.mask_output(text)
+    
     # 统计信息
     total_molecules = len(results_by_canonical)
     total_records = sum(len(r["matches"]) for r in results_by_canonical.values())
@@ -813,8 +834,10 @@ def _format_smiles_query_results(
         if is_multi:
             output.append("=" * 50)
             output.append(f"[分子 {idx}]")
-            output.append(f"查询SMILES: {', '.join(result['original_smiles'])}")
-            output.append(f"标准化SMILES: {canonical}")
+            # ⭐ SMILES脱敏：对显示的SMILES进行脱敏
+            original_smiles_str = ', '.join(result['original_smiles'])
+            output.append(f"查询SMILES: {mask_smiles(original_smiles_str)}")
+            output.append(f"标准化SMILES: {mask_smiles(canonical)}")
             
             # 匹配方式
             if result["match_type"] == "exact":
@@ -853,6 +876,9 @@ def _format_smiles_query_results(
             # 输出所有字段
             for field_idx, field_name in enumerate(fields):
                 value = record[field_idx]
+                # ⭐ SMILES脱敏：对smiles相关字段进行脱敏
+                if field_name in ['smiles', 'canonical_smiles'] and value:
+                    value = mask_smiles(str(value))
                 output.append(f"    {field_name}: {value}")
             output.append("")
     
@@ -904,7 +930,9 @@ def _format_smiles_query_results(
     if invalid_smiles:
         output.append("\n[WARN] 以下SMILES无法标准化，已跳过：")
         for item in invalid_smiles:
-            output.append(f"  - {item['smiles']}: {item['error']}")
+            # ⭐ SMILES脱敏：对无效SMILES也进行脱敏（尽可能）
+            masked_smiles = mask_smiles(item['smiles']) if item['smiles'] else item['smiles']
+            output.append(f"  - {masked_smiles}: {item['error']}")
     
     return _success_response("\n".join(output))
 
@@ -1339,190 +1367,128 @@ def query_records(
 def query_from_cdxml(
     cdxml_path: str,
     table: str = "quotation_records",
-    mode: str = "similarity",
-    limit: int = 5
+    conditions: Optional[Dict[str, Any]] = None,
+    limit: int = 5,
+    offset: int = 0,
+    mode: Optional[str] = None  # 保留参数以兼容旧调用，但已不使用
 ) -> ToolResponse:
     """
-    从化学结构文件中提取分子并查询报价记录
+    从CDXML文件提取SMILES并查询数据库（简化版）
     
-    ⭐ 核心特性：完全复用现有的 query_records 函数，统一使用相似度匹配
+    核心设计理念：
+        CDXML只负责转换为SMILES，然后直接使用现有的query_records查询
+        不做额外的复杂处理，保持简单高效
     
     支持的文件格式:
         - .mol: MDL Molfile格式（推荐）
         - .sdf: Structure Data File格式（推荐）
         - .cdx: ChemDraw二进制格式
-        - .cdxml: ChemDraw XML格式（需完整版Open Babel，当前版本不支持）
+        - .cdxml: ChemDraw XML格式（支持ChemDraw 23.x）
     
     工作流程:
-        1. 从化学结构文件提取所有分子的SMILES
-        2. 标准化为Canonical SMILES（与系统一致）
-        3. 自动去重（同一分子只查询一次）
-        4. 调用现有 query_records 进行批量相似度查询
-        5. 返回所有匹配分子的报价记录（按相似度降序排列）
+        1. 从CDXML提取SMILES（自动标准化和去重）
+        2. 直接转发给query_records查询
+        3. 返回查询结果
     
     参数:
-        cdxml_path: 化学结构文件路径（必需，支持.mol/.sdf/.cdx/.cdxml）
+        cdxml_path: 化学结构文件路径（必需）
         table: 数据表名（默认: quotation_records）
-        mode: 查询模式（默认: similarity，统一使用相似度，参数保留兼容性）
-        limit: 每个分子返回的最大记录数（默认: 5）
+        conditions: 额外的查询条件（可选），会与SMILES条件合并
+        limit: 返回记录数限制（默认: 5）
+        offset: 偏移量（默认: 0）
+        mode: 保留参数（兼容性），已不使用，查询模式在query_records中统一配置
     
     返回:
-        ToolResponse: 包含所有匹配分子的报价记录（含相似度值）
+        ToolResponse: 查询结果（与query_records返回格式相同）
     
     示例:
-        # MOL文件查询（推荐）
-        query_from_cdxml("aspirin.mol")
-        
-        # SDF文件查询
-        query_from_cdxml("reaction.sdf", limit=10)
-        
-        # CDXML文件（如果Open Babel支持）
+        # 基本查询
         query_from_cdxml("molecule.cdxml")
-    
-    特性:
-        - 支持单分子和多分子文件
-        - 自动检测反应式中的所有分子
-        - 统一使用相似度匹配（默认阈值0.8）
-        - 结果按相似度降序排列
-        - 相似度=1.0时自动识别为精确匹配
-        - 自动SMILES脱敏保护
+        
+        # 带额外条件
+        query_from_cdxml("molecule.cdxml", 
+                        conditions={"requester": "客户A"},
+                        limit=10)
+        
+        # MOL/SDF文件
+        query_from_cdxml("aspirin.mol")
     
     注意:
-        - 如果.cdxml不支持，请在ChemDraw中另存为.mol或.sdf格式
-        - 或者使用 Edit → Copy As → SMILES 直接复制SMILES查询
+        - 最多支持20个分子（防止查询过载）
+        - 查询使用相似度匹配（阈值0.8，在query_records中配置）
+        - Open Babel可能不支持.cdxml，会自动尝试XML解析
     """
-    logger.info(f"[CDXML_QUERY] 开始处理CDXML文件: {cdxml_path}")
+    logger.info(f"[CDXML_QUERY] 开始处理文件: {cdxml_path}")
+    
+    # 兼容性提示
+    if mode is not None:
+        logger.info(f"[CDXML_QUERY] 忽略mode参数（{mode}），查询模式在query_records中统一配置")
     
     try:
-        # 步骤1: 导入CDXML处理工具
-        try:
-            from cdxml_utils import extract_and_canonicalize, validate_cdxml_file
-        except ImportError as e:
-            error_msg = (
-                "无法导入 cdxml_utils 模块\n"
-                "请确保 cdxml_utils.py 文件存在于项目目录"
-            )
-            logger.error(f"[CDXML_QUERY] {error_msg}: {e}")
-            return _error_response(error_msg)
+        # 步骤1: 提取并标准化SMILES
+        from cdxml_utils import extract_and_canonicalize, validate_cdxml_file
         
-        # 步骤2: 验证CDXML文件
+        # 验证文件
         valid, msg, count = validate_cdxml_file(cdxml_path)
         if not valid:
             logger.error(f"[CDXML_QUERY] 文件验证失败: {msg}")
-            return _error_response(f"❌ CDXML文件验证失败: {msg}")
+            return _error_response(f"❌ 文件验证失败: {msg}")
         
-        logger.info(f"[CDXML_QUERY] 文件验证通过: {msg}")
-        
-        # 步骤3: 提取并标准化SMILES
+        # 提取SMILES
         molecules, error = extract_and_canonicalize(cdxml_path)
         if error:
             logger.error(f"[CDXML_QUERY] SMILES提取失败: {error}")
             return _error_response(f"❌ SMILES提取失败: {error}")
         
         if not molecules:
-            logger.warning(f"[CDXML_QUERY] 未找到有效分子")
-            return _error_response("❌ CDXML中未找到有效分子结构")
+            return _error_response("❌ 文件中未找到有效分子结构")
         
-        # 步骤4: 提取canonical_smiles列表
-        canonical_smiles_list = [canonical for canonical, name in molecules]
-        molecule_names = {canonical: name for canonical, name in molecules}
+        # 提取canonical SMILES列表
+        canonical_smiles_list = [canonical for canonical, _ in molecules]
         
         logger.info(
             f"[CDXML_QUERY] 成功提取 {len(canonical_smiles_list)} 个唯一分子"
         )
         
-        # 步骤5: 限制分子数量（防止过载）
+        # 步骤2: 限制分子数量
         MAX_MOLECULES = 20
         if len(canonical_smiles_list) > MAX_MOLECULES:
-            logger.warning(
-                f"[CDXML_QUERY] 分子数量超限: "
-                f"{len(canonical_smiles_list)} > {MAX_MOLECULES}"
-            )
             return _error_response(
-                f"❌ CDXML包含 {len(canonical_smiles_list)} 个分子，"
+                f"❌ 文件包含 {len(canonical_smiles_list)} 个分子，"
                 f"超过限制 ({MAX_MOLECULES})\n"
                 f"请上传包含较少分子的文件"
             )
         
-        # 步骤6: 构造查询条件（关键：复用现有机制）
-        if mode == "similarity":
-            conditions = {"smiles__similarity": canonical_smiles_list}
-            mode_desc = "相似度搜索"
-        else:  # exact
-            conditions = {"smiles": canonical_smiles_list}
-            mode_desc = "精确匹配"
+        # 步骤3: 构造查询条件（合并SMILES和用户提供的条件）
+        # 确保conditions是字典类型
+        if conditions is not None and not isinstance(conditions, dict):
+            logger.warning(
+                f"[CDXML_QUERY] conditions参数类型错误: {type(conditions)}, "
+                f"期望dict，忽略该参数"
+            )
+            merged_conditions = {}
+        else:
+            merged_conditions = conditions.copy() if conditions else {}
+        
+        merged_conditions["smiles"] = canonical_smiles_list
         
         logger.info(
-            f"[CDXML_QUERY] 调用 query_records: "
-            f"{len(canonical_smiles_list)}个分子, mode={mode}"
+            f"[CDXML_QUERY] 转发查询: {len(canonical_smiles_list)}个SMILES, "
+            f"limit={limit}, 额外条件={len(merged_conditions)-1}个"
         )
         
-        # 步骤7: 直接调用现有的 query_records（完全复用）
-        result = query_records(
+        # 步骤4: 直接转发给query_records（完全复用）
+        return query_records(
             table=table,
-            conditions=conditions,
-            limit=limit
+            conditions=merged_conditions,
+            limit=limit,
+            offset=offset
         )
         
-        # 步骤8: 增强返回信息（添加CDXML上下文）
-        if result.success:
-            # 构建CDXML信息头部
-            cdxml_header = [
-                "=" * 60,
-                "📊 CDXML查询结果",
-                "=" * 60,
-                f"文件: {os.path.basename(cdxml_path)}",
-                f"检测到: {len(molecules)} 个唯一分子",
-                f"查询模式: {mode_desc}",
-                "",
-                "分子列表:"
-            ]
-            
-            # 显示每个分子的信息
-            for idx, (canonical, name) in enumerate(molecules, 1):
-                mol_info = f"  [{idx}] {canonical[:50]}"
-                if len(canonical) > 50:
-                    mol_info += "..."
-                if name:
-                    mol_info += f" ({name})"
-                cdxml_header.append(mol_info)
-            
-            cdxml_header.extend([
-                "",
-                "=" * 60,
-                ""
-            ])
-            
-            # 合并CDXML信息和查询结果
-            cdxml_info = "\n".join(cdxml_header)
-            enhanced_message = cdxml_info + result.message
-            
-            logger.info(
-                f"[CDXML_QUERY] 查询成功: "
-                f"找到 {len(result.data) if result.data else 0} 条记录"
-            )
-            
-            return ToolResponse(
-                success=True,
-                message=enhanced_message,
-                data=result.data
-            )
-        else:
-            # 查询失败，但也要添加CDXML上下文
-            error_header = (
-                f"📊 CDXML查询失败\n"
-                f"文件: {os.path.basename(cdxml_path)}\n"
-                f"检测到: {len(molecules)} 个分子\n\n"
-            )
-            
-            logger.warning(f"[CDXML_QUERY] 查询失败: {result.message}")
-            
-            return ToolResponse(
-                success=False,
-                message=error_header + result.message,
-                data=None
-            )
-        
+    except ImportError as e:
+        error_msg = f"无法导入cdxml_utils模块: {e}"
+        logger.error(f"[CDXML_QUERY] {error_msg}")
+        return _error_response(f"❌ {error_msg}")
     except Exception as e:
         error_msg = f"CDXML查询异常: {str(e)}"
         logger.error(f"[CDXML_QUERY] {error_msg}", exc_info=True)

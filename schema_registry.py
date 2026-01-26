@@ -608,27 +608,25 @@ SMILES（Simplified Molecular Input Line Entry System）是化学分子结构的
    - ✅ 支持撤销：可使用undo_last_operation恢复
    - ⚠️ 必须先预览(confirm=False)，用户确认后再删除(confirm=True)
 
-6. query_from_cdxml(cdxml_path, table="quotation_records", mode="similarity", limit=5)
-   从化学结构文件中提取分子并查询报价记录
+6. query_from_cdxml(cdxml_path, table="quotation_records", conditions=None, limit=5, offset=0, mode=None)
+   从CDXML文件提取SMILES并查询数据库（简化版）
    - cdxml_path: 化学结构文件路径（字符串，必需）
-     * 支持格式：.mol（推荐）、.sdf（推荐）、.cdx、.cdxml（部分环境不支持）
+     * 支持格式：.mol（推荐）、.sdf（推荐）、.cdx、.cdxml（支持ChemDraw 23.x）
    - table: 表名（字符串，默认"quotation_records"）
-   - mode: 查询模式（字符串，默认"similarity"）
-     * "similarity": 相似度搜索（默认，阈值0.8）
-   - limit: 每个分子返回的最大记录数（整数，默认5）
-   - 🎯 核心特性：
-     * 自动从化学结构文件提取所有分子的SMILES
-     * 支持单分子和多分子文件（如反应式）
-     * 自动标准化SMILES并去重
-     * 完全复用现有的query_records逻辑
-     * 统一使用相似度匹配，结果按相似度排序
-     * 结果自动脱敏保护
+   - conditions: 额外的查询条件（字典，可选），会与SMILES条件合并
+   - limit: 返回记录数限制（整数，默认5）
+   - offset: 偏移量（整数，默认0）
+   - mode: 保留参数（兼容性），已不使用，查询模式在query_records中统一配置
+   - 🎯 核心设计：
+     * CDXML只负责转换为SMILES
+     * 直接转发给query_records查询
+     * 不做额外处理，保持简单高效
    - 📋 使用场景：
-     * 用户上传ChemDraw/MOL文件查询报价
-     * 查询反应式中所有物质的报价
-     * 批量查询多个分子结构
+     * 用户上传ChemDraw/MOL文件查询
+     * 自动提取SMILES并查询
    - ⚠️ 限制：文件最多包含20个分子
-   - 💡 提示：如果.cdxml格式不支持，请在ChemDraw中另存为.mol或.sdf格式
+   - 💡 查询参数（如threshold、相似度匹配）在query_records中统一配置
+   - 💡 旧版调用方式（带mode参数）仍然兼容，但mode参数会被忽略
 
 7. insert_from_excel(table, file_path, handle_duplicates=None)
    从Excel文件批量导入报价记录（支持重复检测预扫描）
