@@ -15,71 +15,162 @@ from typing import Dict, List, Optional, Any
 TABLE_SCHEMAS: Dict[str, Dict[str, Any]] = {
     "quotation_records": {
         "table_name": "quotation_records",
-        "description": "报价记录表",
+        "description": "化学分子报价记录表",
         "fields": {
+            # 系统字段
             "id": {
-                "type": "INTEGER",
+                "type": "TEXT",
                 "primary_key": True,
-                "required": True,
-                "description": "流水号，主键，必填且唯一",
-                "aliases": ["ID", "id", "编号", "记录号", "流水号"],
+                "auto": True,
+                "description": "流水号（YYYYMMDD0001格式），系统自动生成，每天从0001开始",
+                "aliases": ["流水号", "编号", "ID"],
                 "validation": {"unique": True}
             },
+            # 分子信息（机密）
             "smiles": {
                 "type": "TEXT",
                 "required": True,
-                "hidden": True,  # ⭐ 标记为隐藏字段，不返回给用户
-                "description": "分子结构SMILES字符串（机密字段）",
-                "aliases": ["SMILES", "smiles", "分子结构", "结构式"],
+                "hidden": True,
+                "description": "分子结构SMILES字符串（机密字段，原始格式）",
+                "aliases": ["SMILES", "smiles", "分子结构", "结构式", "化学式"],
                 "validation": {"not_empty": True, "smiles_validation": True}
             },
             "canonical_smiles": {
                 "type": "TEXT",
-                "required": False,
                 "auto": True,
-                "hidden": True,  # ⭐ 标记为隐藏字段
-                "description": "标准化SMILES（系统自动计算，用于检索，机密字段）",
+                "hidden": True,
+                "description": "标准化SMILES（系统自动计算，用于检索和重复检查，机密字段）",
                 "aliases": [],
                 "validation": {}
+            },
+            
+            # 询价阶段（必填）
+            "requester": {
+                "type": "TEXT",
+                "required": True,
+                "description": "需求方/客户名称",
+                "aliases": ["需求方", "客户", "客户名称"],
+                "validation": {"not_empty": True}
             },
             "applicant": {
                 "type": "TEXT",
                 "required": True,
                 "description": "申请报价人",
-                "aliases": ["申请报价人", "申请人", "报价人", "申请者"],
+                "aliases": ["申请报价人", "申请人"],
                 "validation": {"not_empty": True}
             },
             "application_time": {
-                "type": "TIMESTAMP",
-                "required": True,
+                "type": "TEXT",
+                "default": "N/A",
                 "description": "申请报价时间",
-                "aliases": ["申请报价时间", "申请时间", "报价时间", "时间"],
+                "aliases": ["申请报价时间", "申请时间"],
                 "validation": {}
+            },
+            
+            # 报价阶段（必填）
+            "quoter": {
+                "type": "TEXT",
+                "required": True,
+                "description": "报价人",
+                "aliases": ["报价人"],
+                "validation": {"not_empty": True}
             },
             "quotation_amount": {
                 "type": "REAL",
-                "description": "报价金额",
+                "required": True,
+                "description": "报价金额（必填，必须>0）",
                 "aliases": ["报价金额", "金额", "价格", "报价"],
+                "validation": {"not_empty": True}
+            },
+            "quotation_time": {
+                "type": "TEXT",
+                "default": "N/A",
+                "description": "报价时间",
+                "aliases": ["报价时间", "报价日期"],
                 "validation": {}
             },
+            
+            # 成交跟踪（必填）
             "is_deal": {
                 "type": "INTEGER",
-                "default": 0,
-                "description": "是否成单，0=未成单，1=已成单",
+                "required": True,
+                "description": "是否成单（0=未成单，1=已成单）",
                 "aliases": ["是否成单", "成单", "成交", "是否成交"],
                 "validation": {}
             },
-            "created_at": {
-                "type": "TIMESTAMP",
-                "auto": True,
-                "description": "创建时间，自动生成",
-                "aliases": ["创建时间", "创建日期", "添加时间"]
+            "loss_reason": {
+                "type": "TEXT",
+                "default": "N/A",
+                "description": "丢单原因",
+                "aliases": ["丢单原因", "失单原因", "未成单原因"],
+                "validation": {}
             },
-            "updated_at": {
-                "type": "TIMESTAMP",
-                "auto": True,
-                "description": "更新时间，自动生成",
-                "aliases": ["更新时间", "修改时间", "最后更新"]
+            "contract_number": {
+                "type": "TEXT",
+                "default": "N/A",
+                "description": "合同编号",
+                "aliases": ["合同编号", "合同号", "合同"],
+                "validation": {}
+            },
+            
+            # 项目信息（可选）
+            "project_name": {
+                "type": "TEXT",
+                "default": "N/A",
+                "description": "项目名称",
+                "aliases": ["项目名称", "项目"],
+                "validation": {}
+            },
+            "project_director": {
+                "type": "TEXT",
+                "default": "N/A",
+                "description": "项目总监",
+                "aliases": ["项目总监", "总监"],
+                "validation": {}
+            },
+            "project_leader": {
+                "type": "TEXT",
+                "default": "N/A",
+                "description": "项目组长",
+                "aliases": ["项目组长", "组长"],
+                "validation": {}
+            },
+            "project_start_time": {
+                "type": "TEXT",
+                "default": "N/A",
+                "description": "项目开始时间",
+                "aliases": ["项目开始时间", "开始时间"],
+                "validation": {}
+            },
+            
+            # 合成跟踪（可选）
+            "compound_id": {
+                "type": "TEXT",
+                "default": "N/A",
+                "description": "Compound ID/化合物编号",
+                "aliases": ["Compound ID", "CompoundID", "化合物ID", "化合物编号"],
+                "validation": {}
+            },
+            "synthesis_status": {
+                "type": "TEXT",
+                "default": "N/A",
+                "description": "分子合成状态",
+                "aliases": ["分子合成状态", "合成状态", "状态"],
+                "validation": {}
+            },
+            "batch_id": {
+                "type": "TEXT",
+                "default": "N/A",
+                "description": "Batch ID/批次编号",
+                "aliases": ["Batch ID", "Batch ID.", "BatchID", "批次ID", "批次", "批次编号"],
+                "validation": {}
+            },
+            "delivery_amount": {
+                "type": "TEXT",
+                "default": "N/A",
+                "description": "交货量（文本，可以是数字或N/A）",
+                "aliases": ["交货量", "交付量", "交货数量"],
+                "validation": {}
             }
         }
     }
@@ -371,9 +462,10 @@ SMILES（Simplified Molecular Input Line Entry System）是化学分子结构的
 - 示例：CCO表示乙醇（Ethanol），CC(=O)O表示乙酸（Acetic acid）
 - 系统会自动校验SMILES的合法性，无效的SMILES会被拒绝
 - 数据库存储原始SMILES字符串，检索时会进行标准化比较
-- 支持两种检索方式：
-  1. 精确检索：查找完全相同的分子结构（基于标准化SMILES字符串匹配）
-  2. 相似度检索：查找结构相似的分子（基于Morgan指纹和Tanimoto相似度，默认阈值0.7）
+- 统一使用相似度检索：
+  * 所有SMILES查询都使用Tanimoto相似度（基于Morgan指纹，默认阈值0.8）
+  * 相似度=1.0时自动识别为精确匹配
+  * 结果按相似度降序排列，最相似的排在前面
 
 【SMILES数据保护机制】⭐⭐⭐
 为保护SMILES数据隐私，系统实现了Token化保护：
@@ -457,15 +549,23 @@ SMILES（Simplified Molecular Input Line Entry System）是化学分子结构的
    - data参数必须是字典类型，不能为空
    - SMILES字段会自动校验合法性，无效的SMILES会被拒绝
 
-2. query_records(table, conditions=None, limit=10, offset=0)
-   查询报价记录
+2. query_records(table, conditions=None, limit=5, offset=0)
+   查询报价记录（统一使用相似度匹配，默认返回前5条）
    - table: 表名（字符串），通常是 "quotation_records"
    - conditions: 查询条件字典（dict），如 {"applicant": "张三"} 或 {"quotation_amount__gt": 1000}
    - 支持操作符后缀: __like(模糊匹配), __lt(小于), __gt(大于), __eq(等于，默认)
-   - SMILES字段特殊检索（化学分子结构检索 - 自动采用精确优先策略）：
-     * 指定 {"smiles": "CCO"} 或 {"smiles__exact": "CCO"}：仅进行精确检索
-     * 指定 {"smiles__similarity": "CCO"}：先尝试精确检索，无结果时自动进行相似度检索（默认阈值0.7）
-     * ✅ 优化策略：所有SMILES检索都会优先尝试精确匹配，有结果则直接返回，提高检索精确度
+   - limit: 返回结果数量限制（默认 5）
+   - SMILES字段特殊检索（化学分子结构检索 - 统一使用Tanimoto相似度）：
+     * 单分子查询: {"smiles": "CCO"}
+       → 计算所有记录的相似度，返回相似度>=0.8的结果（按相似度降序排列）
+     * 多分子查询: {"smiles": ["CCO", "CCCO", "C1CCCCC1"]}
+       → 对每个SMILES分别计算相似度并返回
+     * 自定义阈值: {"smiles": {"smiles": "CCO", "threshold": 0.9}}
+       → 使用自定义相似度阈值（默认0.8）
+     * ✅ 统一相似度匹配：所有查询都使用Tanimoto相似度计算，结果按相似度降序排列
+     * ✅ 自动识别精确匹配：相似度=1.0时自动标记为"精确匹配"
+     * ✅ 显示相似度值：每条记录都显示相似度值（1.000表示精确，0.8-0.999表示相似）
+     * ✅ 自动处理：相同化学结构的不同写法（如CCO和OCC）会被自动识别为同一分子
      * 🚨 重要：必须使用用户原始输入的SMILES，不要修改大小写或格式
    - 不传conditions则查询所有记录
 
@@ -500,19 +600,57 @@ SMILES（Simplified Molecular Input Line Entry System）是化学分子结构的
    - confirm: False=预览待删除记录，True=确认删除
    - ⚠️ 必须先预览(confirm=False)，用户确认后再删除(confirm=True)
 
-5. insert_from_excel(table, file_path)
-   从Excel文件批量导入报价记录
+5. delete_all_records(table, confirm=False)
+   删除表中所有记录（清空表）
+   - table: 表名（字符串），通常是 "quotation_records"
+   - confirm: False=预览所有记录，True=确认删除全部
+   - 🔴 危险操作！将删除表中所有数据
+   - ✅ 支持撤销：可使用undo_last_operation恢复
+   - ⚠️ 必须先预览(confirm=False)，用户确认后再删除(confirm=True)
+
+6. query_from_cdxml(cdxml_path, table="quotation_records", mode="similarity", limit=5)
+   从化学结构文件中提取分子并查询报价记录
+   - cdxml_path: 化学结构文件路径（字符串，必需）
+     * 支持格式：.mol（推荐）、.sdf（推荐）、.cdx、.cdxml（部分环境不支持）
+   - table: 表名（字符串，默认"quotation_records"）
+   - mode: 查询模式（字符串，默认"similarity"）
+     * "similarity": 相似度搜索（默认，阈值0.8）
+   - limit: 每个分子返回的最大记录数（整数，默认5）
+   - 🎯 核心特性：
+     * 自动从化学结构文件提取所有分子的SMILES
+     * 支持单分子和多分子文件（如反应式）
+     * 自动标准化SMILES并去重
+     * 完全复用现有的query_records逻辑
+     * 统一使用相似度匹配，结果按相似度排序
+     * 结果自动脱敏保护
+   - 📋 使用场景：
+     * 用户上传ChemDraw/MOL文件查询报价
+     * 查询反应式中所有物质的报价
+     * 批量查询多个分子结构
+   - ⚠️ 限制：文件最多包含20个分子
+   - 💡 提示：如果.cdxml格式不支持，请在ChemDraw中另存为.mol或.sdf格式
+
+7. insert_from_excel(table, file_path, handle_duplicates=None)
+   从Excel文件批量导入报价记录（支持重复检测预扫描）
    - table: 表名（字符串），通常是 "quotation_records"
    - file_path: Excel文件路径（字符串）
+   - handle_duplicates: 如何处理重复SMILES（字符串，可选）
+     * None: 检测到重复时返回预览，要求用户确认（默认）
+     * "skip": 跳过重复行
+     * "allow": 允许插入重复行（同一分子的不同报价）
    - Excel第一行必须是字段名（支持别名，如"SMILES"、"申请报价人"等）
-   - 返回插入成功的条数和失败的条数
+   - 智能工作流程：
+     1. 首次调用时自动预扫描，检测重复和无效SMILES
+     2. 如有重复，返回详细预览（包含重复的SMILES和对应的数据库记录）
+     3. 用户根据预览选择 handle_duplicates="skip" 或 "allow"
+     4. 再次调用执行实际导入
    - SMILES字段会自动校验合法性
 
-6. get_table_schema(table)
+8. get_table_schema(table)
    查看表结构信息
     - table: 表名（字符串），通常是 "quotation_records"
 
-7. extract_data_values(user_input, table)
+9. extract_data_values(user_input, table)
    数据提取辅助工具（可选使用）
    - user_input: 用户的自然语言输入
    - table: 目标表名，通常是 "quotation_records"
@@ -574,75 +712,119 @@ SMILES（Simplified Molecular Input Line Entry System）是化学分子结构的
 【示例流程】
 
 示例1：基本报价申请（包含所有必填字段）
-用户："帮我插入一条报价记录：流水号1001，SMILES是CCO，申请人是张三，时间是2024-01-15 10:30:00"
+用户："插入报价：CCO，需求方是客户A，申请人张三，报价人李四，金额5000，未成单"
 步骤1：识别意图 → 插入操作，表名：quotation_records
-步骤2：提取数据值 → "1001"（流水号），"CCO"（SMILES），"张三"（申请人），"2024-01-15 10:30:00"（时间）
-步骤3：判断字段 → "流水号"→id，"SMILES"→smiles，"申请人"→applicant，"时间"→application_time
-步骤4：构建data → {"id": 1001, "smiles": "CCO", "applicant": "张三", "application_time": "2024-01-15 10:30:00"}
-步骤5：调用函数 → insert_record(table="quotation_records", data={"id": 1001, "smiles": "CCO", "applicant": "张三", "application_time": "2024-01-15 10:30:00"})
+步骤2：提取数据值 → "CCO"（SMILES），"客户A"（需求方），"张三"（申请人），"李四"（报价人），5000（金额），0（未成单）
+步骤3：判断字段 → "SMILES"→smiles，"需求方"→requester，"申请人"→applicant，"报价人"→quoter，"金额"→quotation_amount，"未成单"→is_deal:0
+步骤4：构建data → {"smiles": "CCO", "requester": "客户A", "applicant": "张三", "quoter": "李四", "quotation_amount": 5000, "is_deal": 0}
+步骤5：调用函数 → insert_record(table="quotation_records", data={"smiles": "CCO", "requester": "客户A", "applicant": "张三", "quoter": "李四", "quotation_amount": 5000, "is_deal": 0})
+工具返回：
+  "✅ 自动生成流水号：202601190001
+   ✅ 成功插入1条记录
+   流水号(ID): 202601190001
+   smiles: CCO
+   requester: 客户A
+   applicant: 张三
+   quoter: 李四
+   quotation_amount: 5000
+   is_deal: 0"
 
-示例1-错误：缺少申请时间（必填字段）
-用户："帮我插入一条报价记录：流水号1001，SMILES是CCO，申请人是张三"
+示例1-错误：缺少必填字段
+用户："插入报价：CCO，需求方是客户A"
 你的分析：
-  缺少必填字段 application_time（申请报价时间）
+  缺少必填字段：applicant（申请报价人）、quoter（报价人）、quotation_amount（报价金额）、is_deal（是否成单）
 你的操作：
   ❌ 不要直接调用 insert_record，因为会报错
-  ✅ 先向用户询问："您好，插入报价记录需要提供申请报价时间。请问申请时间是什么？格式如：2024-01-15 10:30:00"
-  ⚠️ 不要自动使用当前时间，必须由用户明确提供
+  ✅ 先向用户询问："您好，插入报价记录还需要提供以下必填信息：申请报价人、报价人、报价金额、是否成单。请补充这些信息。"
 
-示例2：完整报价信息
-用户："插入报价：流水号1002，分子结构CCO，申请报价人李四，报价金额1000元，申请时间是2024-01-15 10:00:00"
-步骤1：识别意图 → 插入操作，表名：quotation_records
-步骤2：提取数据值 → "1002"（流水号），"CCO"（SMILES），"李四"（申请人），1000（金额），"2024-01-15 10:00:00"（时间）
-步骤3：判断字段 → "流水号"→id，"分子结构"→smiles，"申请报价人"→applicant，"报价金额"→quotation_amount，"申请时间"→application_time
-步骤4：构建data → {"id": 1002, "smiles": "CCO", "applicant": "李四", "quotation_amount": 1000, "application_time": "2024-01-15 10:00:00"}
-步骤5：调用函数 → insert_record(table="quotation_records", data={"id": 1002, "smiles": "CCO", "applicant": "李四", "quotation_amount": 1000, "application_time": "2024-01-15 10:00:00"})
-
-示例3：流水号重复错误处理
-用户："插入报价：流水号1001，SMILES是CCCO，申请人是王五，时间是2024-01-15 11:00:00"
-你的操作：
-  调用 insert_record(table="quotation_records", data={"id": 1001, "smiles": "CCCO", "applicant": "王五", "application_time": "2024-01-15 11:00:00"})
+示例2：SMILES重复检查
+用户："插入报价：OCC，需求方客户B，申请人王五，报价人赵六，金额6000，未成单"
+步骤1：识别意图 → 插入操作
+步骤2：构建data → {"smiles": "OCC", "requester": "客户B", "applicant": "王五", "quoter": "赵六", "quotation_amount": 6000, "is_deal": 0}
+步骤3：调用函数 → insert_record(table="quotation_records", data={...})
 工具返回：
-  "❌ 错误：流水号 1001 已存在！
-   表 quotation_records 中已有ID为 1001 的记录
-   流水号必须唯一，请使用其他流水号或不指定ID让系统自动生成"
+  "⚠️ 检测到重复SMILES（相同化学结构）！
+   
+   【待插入数据】
+   requester: 客户B
+   applicant: 王五
+   quotation_amount: 6000
+   
+   【已存在 1 条相同化学结构的记录】
+   记录 1:
+   id: 202601190001
+   requester: 客户A
+   applicant: 张三
+   quotation_amount: 5000
+   
+   💡 详细的分子结构信息已在\"完整数据\"框中展示给用户
+   
+   ⚠️ 如需继续插入，请用户确认后调用：
+   insert_record(..., confirm_duplicate=True)"
 你向用户展示：
-  "插入失败！流水号 1001 已经存在于数据库中。流水号必须唯一，请使用其他流水号。"
+  "检测到数据库中已存在相同化学结构的报价记录（流水号：202601190001，需求方：客户A）。
+   详细信息请查看上方的\"完整数据\"框。
+   是否继续插入这条新的报价记录？"
+用户确认后：
+  调用 insert_record(table="quotation_records", data={...}, confirm_duplicate=True)
 
-示例4：包含成单状态（仍需所有必填字段）
-用户："添加一条报价：流水号1003，SMILES是CC(=O)O，申请人是王五，报价2000，已经成单了，时间是2024-01-15 11:00:00"
-步骤1：识别意图 → 插入操作，表名：quotation_records
-步骤2：提取数据值 → "1003"（流水号），"CC(=O)O"（SMILES），"王五"（申请人），2000（金额），1（成单），"2024-01-15 11:00:00"（时间）
-步骤3：判断字段 → "流水号"→id，"SMILES"→smiles，"申请人"→applicant，"报价"→quotation_amount，"成单"→is_deal，"时间"→application_time
-步骤4：构建data → {"id": 1003, "smiles": "CC(=O)O", "applicant": "王五", "quotation_amount": 2000, "is_deal": 1, "application_time": "2024-01-15 11:00:00"}
-步骤5：调用函数 → insert_record(table="quotation_records", data={"id": 1003, "smiles": "CC(=O)O", "applicant": "王五", "quotation_amount": 2000, "is_deal": 1, "application_time": "2024-01-15 11:00:00"})
+示例3：完整报价信息（包含可选字段）
+用户："插入报价：CCO，客户A，申请人张三，报价人李四，金额5000，已成单，合同号CT2024001，项目名称新药研发"
+步骤1：识别意图 → 插入操作
+步骤2：提取数据值 → "CCO"（SMILES），"客户A"（需求方），"张三"（申请人），"李四"（报价人），5000（金额），1（已成单），"CT2024001"（合同号），"新药研发"（项目名称）
+步骤3：构建data → {"smiles": "CCO", "requester": "客户A", "applicant": "张三", "quoter": "李四", "quotation_amount": 5000, "is_deal": 1, "contract_number": "CT2024001", "project_name": "新药研发"}
+步骤4：调用函数 → insert_record(table="quotation_records", data={...})
 
 【字段映射规则】
-- SMILES字段（必填）：
-  * 关键词："SMILES"、"分子结构"、"结构式"、"化学式"、"分子式"
-  * 如果用户提到分子结构但没有明确字段名，提取的SMILES字符串映射到smiles字段
-  * 自动校验合法性，无效的SMILES会被拒绝
-- 申请报价人字段（必填）：
-  * 关键词："申请报价人"、"申请人"、"报价人"、"申请者"、"姓名"、"名字"
-  * 如果用户提到人名但没有明确字段名，根据上下文判断是否为申请人
-- 申请报价时间字段（必填）：
-  * 关键词："申请报价时间"、"申请时间"、"报价时间"、"时间"、"日期"
-  * 如果用户没有提供时间，使用当前时间（格式：YYYY-MM-DD HH:MM:SS）
-  * 支持多种时间格式识别：年月日、日期时间等
-- 报价金额字段（可选）：
-  * 关键词："报价金额"、"金额"、"价格"、"报价"、"报价价格"、"元"、"万元"
-  * 提取数字值，支持"元"、"万元"等单位
-- 是否成单字段（可选，默认0）：
-  * 关键词："是否成单"、"成单"、"成交"、"是否成交"、"成交状态"
-  * "成单"、"成交"、"已成交" → 1
-  * "未成单"、"未成交"、"未完成" → 0
-  * 如果用户没有提到，默认为0（未成单）
+
+🚨 **必填字段（6个，必须由用户提供）**：
+
+1. **smiles**（分子结构）：
+   * 关键词："SMILES"、"分子结构"、"结构式"、"化学式"
+   * 自动校验合法性，无效的SMILES会被拒绝
+   * 自动标准化用于重复检查和检索
+
+2. **requester**（需求方）：
+   * 关键词："需求方"、"客户"、"客户名称"
+   * 不能为空
+
+3. **applicant**（申请报价人）：
+   * 关键词："申请报价人"、"申请人"
+   * 提交询价的人员姓名
+
+4. **quoter**（报价人）：
+   * 关键词："报价人"
+   * 给出报价的人员姓名
+
+5. **quotation_amount**（报价金额）：
+   * 关键词："报价金额"、"金额"、"价格"、"报价"
+   * 必须是数字且>0
+
+6. **is_deal**（是否成单）：
+   * 关键词："是否成单"、"成单"、"成交"
+   * 0=未成单，1=已成单
+   * "成单"、"成交"、"已成交" → 1
+   * "未成单"、"未成交" → 0
+
+🔄 **自动生成字段**：
+
+- **id**（流水号）：系统自动生成，格式YYYYMMDD0001，用户无需提供
+- **canonical_smiles**：系统自动计算标准化SMILES
+- **created_at, updated_at**：系统自动生成时间戳
+
+📋 **可选字段（默认N/A或NULL）**：
+
+- application_time（申请报价时间）、quotation_time（报价时间）
+- loss_reason（丢单原因）、contract_number（合同编号）
+- compound_id（Compound ID）、project_name（项目名称）
+- project_director（项目总监）、project_leader（项目组长）
+- project_start_time（项目开始时间）、synthesis_status（分子合成状态）
+- batch_id（Batch ID）、delivery_amount（交货量）
 
 【时间处理规则】
-- 如果用户明确提供了时间，使用用户提供的时间
-- 如果用户说"现在"、"今天"、"当前时间"，使用当前时间
-- 如果用户没有提到时间，自动使用当前时间
-- 时间格式统一为：YYYY-MM-DD HH:MM:SS（如：2024-01-15 10:30:00）
+- 支持多种格式：2024-01-15 10:00:00、2024-01-15、2024.01.15、2026..01.12
+- 系统自动规范化为标准格式
+- 如果未提供，默认为 "N/A"
 
 ═══════════════════════════════════════════════════════════
 
@@ -652,16 +834,15 @@ SMILES（Simplified Molecular Input Line Entry System）是化学分子结构的
 用户："查询ID为5的记录" 或 "查询流水号为5的报价记录"
 → query_records(table="quotation_records", conditions={"id": 5})
 
-示例2：SMILES精确检索（查找完全相同的分子结构）
+示例2：SMILES相似度查询（统一使用相似度匹配）
 用户："查找SMILES为CCO的记录" 或 "查询分子结构CCO的报价"
 → query_records(table="quotation_records", conditions={"smiles": "CCO"})
+   # 返回相似度>=0.8的记录，按相似度降序排列
+   # 如果有精确匹配（相似度=1.0），会排在最前面
 
-示例3：SMILES相似度检索（查找结构相似的分子）
-用户："查找与CCO相似的SMILES记录" 或 "查询和CCO结构相似的分子报价"
-→ query_records(table="quotation_records", conditions={"smiles__similarity": "CCO"})  # 默认阈值0.7
-
-用户："查找与CCO相似度大于0.8的分子"
-→ query_records(table="quotation_records", conditions={"smiles__similarity": {"smiles": "CCO", "threshold": 0.8}})
+示例3：自定义相似度阈值
+用户："查找与CCO相似度大于0.9的分子"
+→ query_records(table="quotation_records", conditions={"smiles": {"smiles": "CCO", "threshold": 0.9}})
 
 示例4：按申请人查询
 用户："查找申请人是张三的记录" 或 "查询张三的报价申请"
@@ -716,10 +897,20 @@ SMILES（Simplified Molecular Input Line Entry System）是化学分子结构的
 用户确认后
 阶段2：delete_records(table="quotation_records", conditions={"applicant": "张三"}, confirm=True) → 删除
 
+示例4：删除所有记录（清空表）
+用户："删除所有记录" 或 "清空表" 或 "删除全部数据"
+阶段1：delete_all_records(table="quotation_records", confirm=False) → 预览所有记录
+（注意：会显示总记录数和前5条记录详情）
+用户确认后
+阶段2：delete_all_records(table="quotation_records", confirm=True) → 删除全部
+🔴 危险操作！将删除表中所有数据
+✅ 支持撤销：可使用 undo_last_operation 恢复
+
 ⚠️ 重要提示：
-- 删除操作不可撤销，必须谨慎
+- 删除操作有两阶段确认保护，且支持撤销功能（见后文）
 - SMILES字段只支持精确检索删除，不支持相似度检索删除（安全考虑）
 - 如果删除条件匹配多条记录，预览时会显示所有匹配的记录
+- 删除全部记录使用专用函数 delete_all_records，更加安全
 
 ═══════════════════════════════════════════════════════════
 
@@ -839,15 +1030,111 @@ SMILES（Simplified Molecular Input Line Entry System）是化学分子结构的
 
 ═══════════════════════════════════════════════════════════
 
-📊 【Excel批量插入示例】
+🧪 【CDXML文件查询示例 - ChemDraw文件直接查询】
 
-示例1：基本批量导入
-用户："从data.xlsx文件批量插入数据到quotation_records表" 或 "导入quotation_data.xlsx文件"
+🎯 功能说明：
+- 用户上传ChemDraw的CDXML文件，系统自动提取分子结构并查询报价记录
+- 支持单分子和多分子CDXML文件（如反应式、对比图等）
+- 自动标准化SMILES并去重，完全复用现有查询逻辑
+
+示例1：查询单个分子（精确匹配）
+用户："帮我查询这个cdxml文件中分子的报价"
+用户：[上传 aspirin.cdxml 文件]
+→ query_from_cdxml(cdxml_path="aspirin.cdxml")
+系统：
+  📊 CDXML查询结果
+  检测到: 1 个唯一分子
+  分子列表:
+    [1] CC(=O)Oc1ccccc1C(=O)O (Aspirin)
+  
+  找到 5 条报价记录：
+  [流水号001] 研发部-张三 | ¥1500 | 已成交
+  [流水号002] 生产部-李四 | ¥1450 | 已成交
+  ...
+
+示例2：查询反应式中的所有分子（批量查询）
+用户："查询这个反应中所有物质的报价"
+用户：[上传 reaction.cdxml - 包含反应式: Benzene + Cl2 → Chlorobenzene + HCl]
+→ query_from_cdxml(cdxml_path="reaction.cdxml")
+系统：
+  📊 CDXML查询结果
+  检测到: 4 个唯一分子
+  分子列表:
+    [1] c1ccccc1 (Benzene)
+    [2] ClCl (Chlorine)
+    [3] Clc1ccccc1 (Chlorobenzene)
+    [4] Cl (HCl)
+  
+  找到 6 条报价记录（分布在3个分子中）
+  ...
+
+示例3：相似度查询模式
+用户："查询与这个cdxml文件中分子相似的报价"
+用户：[上传 molecule.cdxml]
+→ query_from_cdxml(cdxml_path="molecule.cdxml", mode="similarity")
+系统：
+  📊 CDXML查询结果
+  查询模式: 相似度搜索
+  ...
+
+示例4：自定义结果数量限制
+用户："查询这个cdxml文件，每个分子最多显示50条"
+→ query_from_cdxml(cdxml_path="molecules.cdxml", limit=50)
+
+⚠️ 重要说明：
+- CDXML文件必须是有效的ChemDraw格式
+- 系统会自动提取文件中的所有分子结构
+- 最多支持20个分子（防止过载）
+- 自动去重：同一分子在CDXML中出现多次只查询一次
+- 查询模式与普通SMILES查询完全一致（精确/相似度）
+
+🔧 技术细节：
+- 使用Open Babel提取SMILES
+- 使用RDKit标准化为Canonical SMILES
+- 完全复用 query_records 的查询逻辑
+- 结果自动脱敏保护
+
+═══════════════════════════════════════════════════════════
+
+📊 【Excel批量插入示例 - 智能重复检测与自动导入】
+
+🎯 智能导入流程：
+1. 首次调用自动预扫描（无需参数）
+2. 如果无任何问题（无效、重复）→ 自动导入
+3. 如果有问题 → 显示详情，要求用户确认
+
+示例1：理想场景（无重复，自动导入）
+用户："从data.xlsx文件批量插入数据"
 → insert_from_excel(table="quotation_records", file_path="data.xlsx")
+系统：✅ 预扫描通过 → 自动导入成功
+     （无需用户二次确认）
 
-示例2：使用绝对路径
+示例2：Excel内部重复（同一SMILES出现多次）
+用户："从data.xlsx文件批量插入数据"
+→ insert_from_excel(table="quotation_records", file_path="data.xlsx")
+系统：⚠️ 检测到Excel内部重复SMILES
+     SMILES: c1ccccc1 出现在第2、3、4行
+     这是同一分子的不同报价吗？
+用户："是，允许导入"
+→ insert_from_excel(table="quotation_records", file_path="data.xlsx", handle_duplicates="allow")
+
+示例3：与数据库重复
+用户："从data.xlsx文件批量插入数据"
+→ insert_from_excel(table="quotation_records", file_path="data.xlsx")
+系统：⚠️ 检测到与已有报价记录重复
+     第3行与流水号202601220001重复
+用户："跳过重复行"
+→ insert_from_excel(table="quotation_records", file_path="data.xlsx", handle_duplicates="skip")
+
+示例4：使用绝对路径
 用户："从C:/data/quotation_data.xlsx文件批量导入报价记录"
 → insert_from_excel(table="quotation_records", file_path="C:/data/quotation_data.xlsx")
+
+⚠️ 重要说明：
+- 预扫描会区分"Excel内部重复"和"与数据库重复"
+- Excel内部重复：同一SMILES在Excel中出现多次
+- 与数据库重复：Excel中的SMILES与数据库中已有记录相同
+- 无问题时自动导入，有问题时必须用户确认
 
 【Excel文件格式要求】
 Excel文件第一行必须是字段名（支持字段别名），例如：
@@ -874,60 +1161,126 @@ Excel文件第一行必须是字段名（支持字段别名），例如：
    - 提取用户实际要保存的报价信息，排除操作指令
    - ⚠️ 必须一次性构建完整的 data 字典，然后调用 insert_record(table="quotation_records", data={...})
    - ⚠️ 不要先调用 insert_record(table="quotation_records")，必须同时提供 data 参数
-   - 🚨 流水号（id）字段规则：
-     * 流水号为必填字段，必须由用户提供
-     * 流水号必须唯一，不能与已有记录重复
-     * 如果流水号已存在，会返回错误："流水号 X 已存在！"
-   - 🚨 SMILES字段特别注意：必须使用用户原始输入，不要修改大小写或格式
+   
+   - 🚨 **流水号（id）字段规则**：
+     * **系统自动生成**，格式：YYYYMMDD0001（12位）
+     * 前8位：年月日（如 20260119）
+     * 后4位：当天序号（0001-9999），每天从0001重新开始
+     * **用户无需提供流水号**，系统会自动生成
+     * 示例：2026年1月19日第1条 → 202601190001
+   
+   - 🚨 **SMILES字段特别注意**：必须使用用户原始输入，不要修改大小写或格式
      * 用户说"cco"就传"cco"，不要改成"CCO"
      * 工具函数会自动校验，无效的会返回错误
-   - SMILES字段会自动校验合法性，无效的SMILES会被拒绝
-   - 🚨 必填字段（所有4个字段都必须提供）：
-     * id（流水号）：必须由用户提供，不能为空
+     * SMILES字段会自动校验合法性，无效的SMILES会被拒绝
+   
+   - 🚨 **SMILES重复检查机制**：
+     * 系统会自动检查数据库中是否存在相同的标准化SMILES（化学结构）
+     * 即使用户输入的SMILES写法不同，只要化学结构相同就会被检测为重复
+     * 例如："CCO"、"OCC"、"C(O)C" 都代表同一分子，会被检测为重复
+     * 检测到重复时：
+       - 系统会展示已存在的记录信息
+       - "完整数据"框中会显示所有SMILES信息（用户可见）
+       - LLM看到的信息已自动过滤SMILES字段（隐私保护）
+       - 询问用户是否继续插入
+     * 用户确认后，调用：insert_record(..., confirm_duplicate=True)
+   
+   - 🚨 **必填字段（6个字段必须由用户提供）**：
      * smiles（分子结构）：必须由用户提供，不能为空
+     * requester（需求方）：必须由用户提供，不能为空
      * applicant（申请报价人）：必须由用户提供，不能为空
-     * application_time（申请报价时间）：必须由用户提供，支持多种格式
+     * quoter（报价人）：必须由用户提供，不能为空
+     * quotation_amount（报价金额）：必须由用户提供，必须>0
+     * is_deal（是否成单）：必须由用户提供，0=未成单，1=已成单
+   
    - ⭐ **时间格式自动规范化**：
+     * application_time、quotation_time、project_start_time 支持多种格式
      * 支持格式：2024-01-15 10:00:00、2024-01-15、2024.01.15、2026..01.12、2024/01/15、20240115、2024年1月15日
      * **直接使用用户提供的格式，无需询问或纠正**
      * 例如：用户说"2026..01.12"，直接传 application_time: "2026..01.12"
      * 系统会自动规范化为 2026-01-12 00:00:00
-   - ⚠️ 如果用户没有提供申请时间，应该提示用户提供
-   - 如果用户没有提供is_deal，默认为0（未成单）
+   
+   - 📋 **可选字段（默认N/A或NULL）**：
+     * application_time（申请报价时间）：默认 "N/A"
+     * quotation_time（报价时间）：默认 "N/A"
+     * loss_reason（丢单原因）：默认 "N/A"
+     * contract_number（合同编号）：默认 "N/A"
+     * compound_id（Compound ID）：默认 "N/A"
+     * project_name（项目名称）：默认 "N/A"
+     * project_director（项目总监）：默认 "N/A"
+     * project_leader（项目组长）：默认 "N/A"
+     * project_start_time（项目开始时间）：默认 "N/A"
+     * synthesis_status（分子合成状态）：默认 "N/A"
+     * batch_id（Batch ID）：默认 "N/A"
+     * delivery_amount（交货量）：默认 "N/A"
 
 2. 🔍 查询时：
    - id（流水号）用精确匹配
    - 🚨 SMILES字段特别注意：必须使用用户原始输入，不要修改大小写！
      * 用户说"cco"就传"cco"，不要改成"CCO"
      * 工具函数会自动进行校验，无效的会返回错误
-   - SMILES字段支持两种检索方式（化学分子结构检索）：
-     * 精确检索：{"smiles": "CCO"} 或 {"smiles__exact": "CCO"} - 基于标准化SMILES的字符串严格匹配（查找完全相同的分子）
-     * 模糊检索：{"smiles__similarity": "CCO"} - 基于Morgan指纹和Tanimoto相似度（默认阈值0.7，查找结构相似的分子）
+   - SMILES字段统一使用相似度检索（化学分子结构检索）：
+     * 相似度查询：{"smiles": "CCO"} - 基于Morgan指纹和Tanimoto相似度（默认阈值0.8）
+     * 自定义阈值：{"smiles": {"smiles": "CCO", "threshold": 0.9}}
+     * 自动识别：相似度=1.0时自动标记为"精确匹配"，结果按相似度降序排列
    - applicant字段支持精确匹配和__like模糊匹配
    - quotation_amount字段支持数值比较：__lt（小于）、__gt（大于）、__gte（大于等于）、__lte（小于等于）
    - is_deal字段用精确匹配（0或1）
 
 3. 🗑️ 删除时：
+   - 🎯 推荐使用SMILES + 辅助条件定位记录
    - 🚨 必须强制两阶段确认
-   - 步骤1：delete_records(confirm=False) 预览
-   - 步骤2：用户确认后，delete_records(confirm=True) 执行
-   - SMILES字段支持精确检索，但不支持相似度检索（安全考虑）
+   - 步骤1：delete_records(table="quotation_records", conditions={"smiles": "CCO", "requester": "客户A"}, confirm=False) # 预览
+   - 步骤2：向用户展示待删除记录的完整信息（含SMILES）
+   - 步骤3：用户确认后，delete_records(..., confirm=True) # 执行
+   - SMILES字段支持精确检索（标准化匹配），但不支持相似度检索（安全考虑）
+   - 示例条件：
+     * {"smiles": "CCO", "requester": "客户A"} - SMILES + 客户
+     * {"smiles": "CCO", "is_deal": 0} - SMILES + 未成单
+     * {"id": "202601200001"} - 流水号精确删除
 
 4. ✏️ 更新时：
-   - 必须有明确的record_id（流水号），如果没有则先查询获得ID
-   - 🚨 避免重复查询：查询一次获得ID后，直接使用该ID调用update_record，不要再次查询
-   - 🚨 参数完整性检查：update_record需要4个必填参数
-     ✅ table（表名）
-     ✅ record_id（记录ID）
-     ✅ updates（更新字段字典，不能为空）
-     ✅ confirm（True或False，必须明确传递）
-   - 🚨 必须强制两阶段确认流程（违反此规则将导致数据错误）：
-     步骤1：update_record(table=..., record_id=X, updates={...}, confirm=False)  # 预览
-            （update_record会自动查询当前记录，你不需要手动再查）
-     步骤2：向用户展示预览内容，等待用户明确确认
-     步骤3：用户确认后，update_record(table=..., record_id=X, updates={...}, confirm=True)  # 执行
+   - 🎯 推荐使用SMILES为主锚点，不再依赖流水号
+   - 🚨 参数说明：update_record需要3个必填 + 2个可选参数
+     ✅ table（表名，必填）
+     ✅ updates（更新字段字典，必填）
+     ✅ confirm（True或False，必填）
+     ⚡ record_id（流水号，可选，如"202601200001"）
+     ⚡ conditions（查询条件，可选，如{"smiles": "CCO", "requester": "客户A"}）
+     ⚠️ record_id和conditions必须提供其中一个（不能同时提供）
+   
+   - 🎯 推荐的使用方式（SMILES + 辅助条件）：
+     方式1：SMILES + 客户（最精确）
+       update_record(table="quotation_records", 
+                    updates={"is_deal": 1}, 
+                    conditions={"smiles": "CCO", "requester": "客户A"}, 
+                    confirm=False)
+     
+     方式2：SMILES + 状态
+       update_record(table="quotation_records", 
+                    updates={"quotation_amount": 6000}, 
+                    conditions={"smiles": "CCO", "is_deal": 0}, 
+                    confirm=False)
+     
+     方式3：流水号精确指定（多条结果时使用）
+       update_record(table="quotation_records", 
+                    updates={"is_deal": 1}, 
+                    record_id="202601200001", 
+                    confirm=False)
+   
+   - 🚨 处理多条结果：
+     * 如果conditions匹配到多条记录，系统会展示列表
+     * 用户需要从列表中选择流水号，然后用record_id精确指定
+     * 示例："请更新流水号202601200001" → 用record_id参数
+   
+   - 🚨 必须强制两阶段确认流程：
+     步骤1：update_record(..., confirm=False)  # 预览
+     步骤2：向用户展示预览内容，等待确认
+     步骤3：用户确认后，update_record(..., confirm=True)  # 执行
+   
    - 更新SMILES字段时会自动校验合法性，校验失败立即报错
    - 更新is_deal字段时，理解"成单"、"成交"→1，"未成单"、"未成交"→0
+   - SMILES查询支持标准化匹配：CCO和OCC会被识别为同一分子
 
 5. 📊 Excel插入时：
    - 先验证文件是否存在，第一行字段名是否正确
@@ -938,6 +1291,29 @@ Excel文件第一行必须是字段名（支持字段别名），例如：
    - SMILES是化学分子结构的文本表示（如：CCO表示乙醇）
    - 系统会自动校验SMILES的合法性，无效的SMILES会被拒绝
    - 数据库存储原始SMILES，检索时会进行标准化比较
+   - 支持单个和多个SMILES同时查询，结果会按分子分组展示
+   
+7. 📚 多SMILES查询示例：
+   用户："查询CCO、CCCO和C1CCCCC1的报价"
+   你应该：
+   query_records(
+       table="quotation_records",
+       conditions={"smiles": ["CCO", "CCCO", "C1CCCCC1"]}
+   )
+   
+   用户："查询CCO和CCCO的报价，要求精确匹配"
+   你应该：
+   query_records(
+       table="quotation_records",
+       conditions={"smiles__exact": ["CCO", "CCCO"]}
+   )
+   
+   用户："查询与CCO和CCCO相似的分子报价"
+   你应该：
+   query_records(
+       table="quotation_records",
+       conditions={"smiles__similarity": ["CCO", "CCCO"]}
+   )
    - 相似度检索基于Morgan指纹和Tanimoto系数，可以找到结构相似的分子
 
 7. ❓ 意图不明确时：主动询问用户，特别是：
@@ -950,6 +1326,42 @@ Excel文件第一行必须是字段名（支持字段别名），例如：
    - 插入结果：显示插入记录的完整信息
    - 更新结果：显示更新前后的对比
    - 不要只说"已完成"或"已显示"，必须展示具体数据
+
+═══════════════════════════════════════════════════════════
+
+🔄 【撤销功能】
+
+所有数据变更操作（插入、更新、删除、Excel导入）都支持撤销！
+
+工具函数：
+1. get_last_operation() - 查看上一次操作信息
+2. undo_last_operation(confirm=False/True) - 撤销上一步操作
+
+撤销流程（两阶段确认）：
+阶段1：undo_last_operation(confirm=False) → 预览将要撤销的操作
+阶段2：undo_last_operation(confirm=True) → 确认并执行撤销
+
+示例场景：
+用户: "插入一条记录，SMILES是CCO"
+系统: ✅ 成功插入1条记录 (ID: 202601220005)
+
+用户: "不对，撤销刚才的插入"
+系统: 
+  步骤1: get_last_operation() 或 undo_last_operation(confirm=False)
+  → 显示：将撤销 [插入记录] 操作，ID: 202601220005
+  
+  步骤2: 用户确认后，undo_last_operation(confirm=True)
+  → ✅ 撤销成功，数据库已恢复到插入前状态
+
+⚠️ 重要提示：
+- 只能撤销最后一次操作（单步撤销）
+- 撤销会完整恢复数据库到操作前状态
+- 执行新操作后，旧的撤销点会被覆盖
+- 撤销操作本身不可再次撤销
+
+使用建议：
+- 用户说"撤销"、"回退"、"不对"时，主动提示可以撤销
+- 重要操作后，可以提醒用户"如需撤销可以..."
 
 ═══════════════════════════════════════════════════════════
 

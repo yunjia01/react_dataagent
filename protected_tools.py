@@ -64,12 +64,13 @@ def _process_result(result: ToolResponse, tool_name: str) -> ToolResponse:
     return result
 
 
-def insert_record(table: str, data: Dict[str, Any]) -> ToolResponse:
+def insert_record(table: str, data: Dict[str, Any], confirm_duplicate: bool = False) -> ToolResponse:
     """插入记录（保护版本）
     
     Args:
         table: 表名
         data: 字段-值字典（可能包含Token）
+        confirm_duplicate: 是否确认插入重复SMILES
         
     Returns:
         ToolResponse: 操作结果（用户看完整，LLM看脱敏）
@@ -79,7 +80,7 @@ def insert_record(table: str, data: Dict[str, Any]) -> ToolResponse:
         data = _protector.unmask_for_tools(data)
     
     # 调用原始工具（返回完整数据）
-    result = Tool.insert_record(table, data)
+    result = Tool.insert_record(table, data, confirm_duplicate)
     
     # 双通道处理
     return _process_result(result, "插入记录")
@@ -113,19 +114,61 @@ def query_records(
     return _process_result(result, "查询记录")
 
 
+def query_from_cdxml(
+    cdxml_path: str,
+    table: str = "quotation_records",
+    mode: str = "exact",
+    limit: int = 100
+) -> ToolResponse:
+    """从CDXML文件查询报价记录（保护版本）
+    
+    从CDXML文件中提取分子结构并查询数据库
+    
+    Args:
+        cdxml_path: CDXML文件路径
+        table: 数据表名（默认: quotation_records）
+        mode: 查询模式 - "exact"(精确匹配) 或 "similarity"(相似度搜索)
+        limit: 每个分子返回的最大记录数（默认: 100）
+        
+    Returns:
+        ToolResponse: 查询结果（用户看完整数据，LLM看脱敏数据）
+    
+    特性:
+        - 自动从CDXML提取所有分子的SMILES
+        - 支持单分子和多分子CDXML文件
+        - 完全复用现有查询逻辑
+        - 自动SMILES脱敏保护
+    
+    示例:
+        # 精确查询
+        query_from_cdxml("aspirin.cdxml")
+        
+        # 相似度查询
+        query_from_cdxml("reaction.cdxml", mode="similarity")
+    """
+    # 直接调用Tool.query_from_cdxml
+    # CDXML文件路径不需要Token还原
+    result = Tool.query_from_cdxml(cdxml_path, table, mode, limit)
+    
+    # 双通道处理（用户看完整数据，LLM看脱敏数据）
+    return _process_result(result, "CDXML查询")
+
+
 def update_record(
     table: str,
-    record_id: int,
     updates: Dict[str, Any],
-    confirm: bool
+    confirm: bool,
+    record_id: Optional[str] = None,
+    conditions: Optional[Dict[str, Any]] = None
 ) -> ToolResponse:
-    """更新记录（保护版本）
+    """更新记录（保护版本）- 支持流水号或条件查询
     
     Args:
         table: 表名
-        record_id: 记录ID
         updates: 更新内容（可能包含Token）
         confirm: 是否确认
+        record_id: 流水号（可选）
+        conditions: 查询条件（可能包含Token，可选）
         
     Returns:
         ToolResponse: 操作结果（用户看完整，LLM看脱敏）
@@ -133,9 +176,11 @@ def update_record(
     # Token还原
     if _protector:
         updates = _protector.unmask_for_tools(updates)
+        if conditions:
+            conditions = _protector.unmask_for_tools(conditions)
     
     # 调用原始工具（返回完整数据）
-    result = Tool.update_record(table, record_id, updates, confirm)
+    result = Tool.update_record(table, updates, confirm, record_id, conditions)
     
     # 双通道处理
     return _process_result(result, "更新记录")
@@ -167,22 +212,28 @@ def delete_records(
     return _process_result(result, "删除记录")
 
 
-def insert_from_excel(table: str, file_path: str) -> ToolResponse:
+def insert_from_excel(table: str, file_path: str, handle_duplicates: str = None) -> ToolResponse:
     """从Excel批量插入（保护版本）
     
     注意：Excel中的SMILES是原始数据，不需要Token还原
+    但返回结果需要经过双通道处理，防止SMILES泄露给LLM
     
     Args:
         table: 表名
         file_path: Excel文件路径
+        handle_duplicates: 如何处理重复SMILES
+                          - None: 检测到重复时返回预览（默认）
+                          - "skip": 跳过重复行
+                          - "allow": 允许插入重复行
         
     Returns:
-        ToolResponse: 操作结果
+        ToolResponse: 操作结果（用户看完整，LLM看脱敏）
     """
-    # Excel导入不涉及Token，直接调用
-    result = Tool.insert_from_excel(table, file_path)
+    # 调用原始工具（返回完整数据，可能包含SMILES信息）
+    result = Tool.insert_from_excel(table, file_path, handle_duplicates)
     
-    return result
+    # 双通道处理：保护SMILES数据隐私
+    return _process_result(result, "Excel批量插入")
 
 
 def get_table_schema(table: str) -> ToolResponse:
@@ -198,3 +249,48 @@ def get_table_schema(table: str) -> ToolResponse:
     result = Tool.get_table_schema(table)
     
     return result
+
+
+def undo_last_operation(confirm: bool = False) -> ToolResponse:
+    """撤销上一步操作（保护版本）
+    
+    Args:
+        confirm: 是否确认撤销（默认False）
+        
+    Returns:
+        ToolResponse: 撤销结果
+    """
+    # 撤销操作不涉及Token，直接调用
+    result = Tool.undo_last_operation(confirm)
+    
+    # 双通道处理
+    return _process_result(result, "撤销操作")
+
+
+def get_last_operation() -> ToolResponse:
+    """查看上一次操作信息（保护版本）
+    
+    Returns:
+        ToolResponse: 操作信息
+    """
+    # 查询操作不涉及Token，直接调用
+    result = Tool.get_last_operation()
+    
+    return result
+
+
+def delete_all_records(table: str, confirm: bool = False) -> ToolResponse:
+    """删除表中所有记录（保护版本）
+    
+    Args:
+        table: 表名
+        confirm: 是否确认删除
+        
+    Returns:
+        ToolResponse: 操作结果（用户看完整，LLM看脱敏）
+    """
+    # 调用原始工具
+    result = Tool.delete_all_records(table, confirm)
+    
+    # 双通道处理：保护SMILES数据隐私
+    return _process_result(result, "删除所有记录")

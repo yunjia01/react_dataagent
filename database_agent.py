@@ -15,6 +15,7 @@
 """
 import asyncio
 import os
+import logging
 from dotenv import load_dotenv
 
 import agentscope
@@ -38,8 +39,11 @@ from data_extractor import extract_data_values
 # 导入Msg类（用于构造消息）
 from agentscope.message import Msg
 
+os.environ["OTEL_SDK_DISABLED"] = "true"
 load_dotenv()
 
+# 配置日志
+logger = logging.getLogger(__name__)
 
 # 动态生成系统提示词
 SYSTEM_PROMPT = generate_system_prompt()
@@ -47,6 +51,39 @@ SYSTEM_PROMPT = generate_system_prompt()
 
 async def main() -> None:
     """主函数：创建化学分子报价管理对话系统"""
+    
+    # ==================== 配置验证 ====================
+    print("=" * 80)
+    print("🔧 系统配置验证中...")
+    print("=" * 80)
+    
+    # 1. 验证API密钥
+    api_key = os.environ.get("OpenAI_API_KEY")
+    if not api_key:
+        raise RuntimeError(
+            "\n❌ 错误：未设置 OpenAI_API_KEY 环境变量！\n"
+            "请在 .env 文件中设置：OpenAI_API_KEY=your_api_key_here"
+        )
+    print(f"  ✅ API密钥: 已加载 ({'*' * 20})")
+    
+    # 2. 获取并验证API配置
+    base_url = os.environ.get(
+        "OPENAI_BASE_URL",
+        "https://openai-oneapi.atompai.com/v1"
+    )
+    print(f"  ✅ API服务器: {base_url}")
+    
+    # 3. 获取模型配置
+    model_name = os.environ.get("OPENAI_MODEL_NAME", "gpt-5")
+    print(f"  ✅ 模型: {model_name}")
+    
+    # 4. 记录到日志（不记录敏感信息）
+    logger.info(f"[CONFIG] API Base URL: {base_url}")
+    logger.info(f"[CONFIG] Model Name: {model_name}")
+    logger.info(f"[CONFIG] API Key: [HIDDEN]")
+    
+    print("=" * 80)
+    print()
     
     # 连接到 AgentScope Studio
     studio_url = os.environ.get("STUDIO_URL", "http://localhost:3000")
@@ -76,24 +113,30 @@ async def main() -> None:
     # ⭐ 注册保护层工具（而不是直接注册Tool中的函数）
     toolkit.register_tool_function(protected_tools.insert_record)
     toolkit.register_tool_function(protected_tools.query_records)
+    toolkit.register_tool_function(protected_tools.query_from_cdxml)  # CDXML查询功能
     toolkit.register_tool_function(protected_tools.update_record)
     toolkit.register_tool_function(protected_tools.delete_records)
+    toolkit.register_tool_function(protected_tools.delete_all_records)
     toolkit.register_tool_function(protected_tools.get_table_schema)
     toolkit.register_tool_function(protected_tools.insert_from_excel)
+    
+    # 注册撤销功能
+    toolkit.register_tool_function(protected_tools.undo_last_operation)
+    toolkit.register_tool_function(protected_tools.get_last_operation)
     
     # 注册数据提取辅助工具
     toolkit.register_tool_function(extract_data_values)
     
     # 创建智能体
     agent = ReActAgent(
-        name="化学分子报价助手",
+        name="智能数仓",
         sys_prompt=SYSTEM_PROMPT,
         model=OpenAIChatModel(
-            api_key=os.environ.get("OpenAI_API_KEY"),
-            model_name="gpt-5",
+            api_key=api_key,  # 使用已验证的API密钥
+            model_name=model_name,  # 使用配置的模型名称
             stream=True,
             client_kwargs={
-                "base_url": "https://openai-oneapi.atompai.com/v1"
+                "base_url": base_url  # 使用配置的API服务器
             }
         ),
         formatter=OpenAIChatFormatter(),

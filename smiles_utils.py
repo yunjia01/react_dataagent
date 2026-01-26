@@ -84,10 +84,12 @@ def validate_smiles(smiles: str) -> Tuple[bool, Optional[str]]:
     try:
         mol = Chem.MolFromSmiles(smiles)
         if mol is None:
-            return False, f"无效的SMILES字符串: {smiles}"
+            # 不在错误信息中暴露SMILES值，保护数据隐私
+            return False, "无效的SMILES格式（请检查字符串是否正确）"
         return True, None
     except Exception as e:
-        return False, f"SMILES校验失败: {str(e)}"
+        # 不在错误信息中暴露SMILES值，保护数据隐私
+        return False, f"SMILES校验异常: {str(e)}"
 
 
 def analyze_smiles_format_error(smiles: str) -> Optional[str]:

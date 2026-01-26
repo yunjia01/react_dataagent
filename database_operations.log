@@ -1,0 +1,440 @@
+2026-01-21 17:14:09,846 - Tool - INFO - [BACKUP] 数据库备份成功: backups\test_temp_20260121_171409.db (0.01MB)
+2026-01-21 17:14:26,076 - Tool - INFO - [BACKUP] 数据库备份成功: backups\test_temp_20260121_171426.db (0.01MB)
+2026-01-21 17:14:26,078 - Tool - INFO - [TEST] 测试日志消息
+2026-01-21 17:14:26,078 - Tool - WARNING - [TEST] 测试警告消息
+2026-01-21 17:14:26,078 - Tool - ERROR - [TEST] 测试错误消息
+2026-01-22 09:46:45,647 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 09:47:40,649 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-01-22 09:56:12,628 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 09:56:27,890 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 09:56:30,744 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 09:57:23,295 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 09:57:29,719 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 09:57:42,238 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 09:57:50,267 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 09:59:01,672 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 09:59:03,868 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 09:59:37,746 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 09:59:42,032 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 10:00:14,062 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 10:00:14,424 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, 允许重复=False
+2026-01-22 10:00:14,424 - Tool - INFO - [EXCEL_IMPORT] 开始备份数据库...
+2026-01-22 10:00:14,426 - Tool - INFO - [BACKUP] 数据库备份成功: backups\text_data_20260122_100014.db (0.01MB)
+2026-01-22 10:00:14,426 - Tool - INFO - [EXCEL_IMPORT] 备份完成: backups\text_data_20260122_100014.db
+2026-01-22 10:00:14,647 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 10:00:14,647 - Tool - INFO - [EXCEL_IMPORT] 开始事务...
+2026-01-22 10:00:14,661 - Tool - INFO - [EXCEL_IMPORT] 事务提交成功: 成功=1, 失败=2
+2026-01-22 10:00:14,661 - Tool - WARNING - [EXCEL_IMPORT] 部分记录失败: 2条
+2026-01-22 10:00:14,662 - Tool - INFO - [EXCEL_IMPORT] 导入完成: 成功=1, 失败=2
+2026-01-22 10:00:32,122 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 10:01:26,902 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 10:01:27,434 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, 允许重复=True
+2026-01-22 10:01:27,434 - Tool - INFO - [EXCEL_IMPORT] 开始备份数据库...
+2026-01-22 10:01:27,436 - Tool - INFO - [BACKUP] 数据库备份成功: backups\text_data_20260122_100127.db (0.01MB)
+2026-01-22 10:01:27,437 - Tool - INFO - [EXCEL_IMPORT] 备份完成: backups\text_data_20260122_100127.db
+2026-01-22 10:01:27,449 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 10:01:27,450 - Tool - INFO - [EXCEL_IMPORT] 开始事务...
+2026-01-22 10:01:27,456 - Tool - INFO - [EXCEL_IMPORT] 事务提交成功: 成功=3, 失败=0
+2026-01-22 10:01:27,457 - Tool - INFO - [EXCEL_IMPORT] 导入完成: 成功=3, 失败=0
+2026-01-22 10:01:32,325 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 10:01:44,930 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 10:01:49,550 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:10:42,516 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:11:36,612 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:11:39,332 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:11:56,256 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:12:01,568 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:12:16,635 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:12:23,892 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:16:42,656 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:16:42,871 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.01MB)
+2026-01-22 11:16:45,304 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:17:03,749 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:17:03,884 - Tool - INFO - [UNDO] 撤销请求: confirm=False
+2026-01-22 11:17:08,766 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:17:27,610 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:17:27,682 - Tool - INFO - [UNDO] 撤销请求: confirm=True
+2026-01-22 11:17:27,684 - Tool - INFO - [UNDO] 已从备份恢复: last_operation_backup.db (0.01MB)
+2026-01-22 11:17:32,086 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:17:54,001 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:17:58,944 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:18:49,232 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:18:57,722 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:25:00,172 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:25:00,386 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.01MB)
+2026-01-22 11:25:04,384 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:25:19,898 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:25:23,774 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:25:31,971 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:25:32,050 - Tool - INFO - [UNDO] 撤销请求: confirm=False
+2026-01-22 11:25:35,479 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:25:53,473 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:25:53,537 - Tool - INFO - [UNDO] 撤销请求: confirm=True
+2026-01-22 11:25:53,540 - Tool - INFO - [UNDO] 已从备份恢复: last_operation_backup.db (0.01MB)
+2026-01-22 11:25:56,946 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:26:08,340 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:26:11,941 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:29:06,918 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:29:12,246 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:29:24,139 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:29:24,303 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.01MB)
+2026-01-22 11:29:29,983 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:29:42,357 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:29:45,919 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:30:59,758 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:31:06,095 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:31:30,368 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:31:30,647 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.01MB)
+2026-01-22 11:31:33,853 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:32:02,930 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:32:03,245 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, 允许重复=False
+2026-01-22 11:32:03,245 - Tool - INFO - [EXCEL_IMPORT] 开始备份数据库...
+2026-01-22 11:32:03,247 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.01MB)
+2026-01-22 11:32:03,247 - Tool - INFO - [EXCEL_IMPORT] 备份完成: last_operation_backup.db
+2026-01-22 11:32:03,463 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 11:32:03,464 - Tool - INFO - [EXCEL_IMPORT] 开始事务...
+2026-01-22 11:32:03,477 - Tool - INFO - [EXCEL_IMPORT] 事务提交成功: 成功=1, 失败=2
+2026-01-22 11:32:03,479 - Tool - WARNING - [EXCEL_IMPORT] 部分记录失败: 2条
+2026-01-22 11:32:03,479 - Tool - INFO - [EXCEL_IMPORT] 导入完成: 成功=1, 失败=2
+2026-01-22 11:32:17,737 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:32:54,146 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:33:12,970 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:33:13,320 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, 允许重复=True
+2026-01-22 11:33:13,321 - Tool - INFO - [EXCEL_IMPORT] 开始备份数据库...
+2026-01-22 11:33:13,322 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.01MB)
+2026-01-22 11:33:13,322 - Tool - INFO - [EXCEL_IMPORT] 备份完成: last_operation_backup.db
+2026-01-22 11:33:13,336 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 11:33:13,337 - Tool - INFO - [EXCEL_IMPORT] 开始事务...
+2026-01-22 11:33:13,344 - Tool - INFO - [EXCEL_IMPORT] 事务提交成功: 成功=3, 失败=0
+2026-01-22 11:33:13,346 - Tool - INFO - [EXCEL_IMPORT] 导入完成: 成功=3, 失败=0
+2026-01-22 11:33:21,273 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:33:37,450 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 11:33:40,867 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:40:46,912 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:41:33,911 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:41:38,915 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:42:04,629 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:42:11,380 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:42:16,714 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:42:21,026 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:42:28,167 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:43:05,026 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:43:05,374 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.01MB)
+2026-01-22 13:43:08,787 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:43:28,558 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:43:32,289 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:44:01,927 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:44:02,295 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, handle_duplicates=None
+2026-01-22 13:44:02,535 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 13:44:02,535 - Tool - INFO - [EXCEL_IMPORT] 执行预扫描，检测重复SMILES
+2026-01-22 13:44:02,536 - Tool - INFO - [PRESCAN] 总行数=3, 有效=0, 无效=3, 重复=0
+2026-01-22 13:44:22,770 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:50:31,918 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:53:31,014 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:53:56,820 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:53:59,034 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:54:36,351 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:54:36,719 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, handle_duplicates=None
+2026-01-22 13:54:36,911 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 13:54:36,912 - Tool - INFO - [EXCEL_IMPORT] 执行预扫描，检测重复SMILES
+2026-01-22 13:54:36,920 - Tool - ERROR - [EXCEL_IMPORT] 导入失败，回滚事务: Error binding parameter 0 - probably unsupported type.
+Traceback (most recent call last):
+  File "D:\Project\react_database\Tool.py", line 1968, in insert_from_excel
+    validation_result = _prescan_excel_for_duplicates(df, table)
+  File "D:\Project\react_database\Tool.py", line 1814, in _prescan_excel_for_duplicates
+    cursor.execute(
+sqlite3.InterfaceError: Error binding parameter 0 - probably unsupported type.
+2026-01-22 13:54:47,331 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:55:43,527 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:55:43,879 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, handle_duplicates=None
+2026-01-22 13:55:43,891 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 13:55:43,891 - Tool - INFO - [EXCEL_IMPORT] 执行预扫描，检测重复SMILES
+2026-01-22 13:55:43,892 - Tool - ERROR - [EXCEL_IMPORT] 导入失败，回滚事务: Error binding parameter 0 - probably unsupported type.
+Traceback (most recent call last):
+  File "D:\Project\react_database\Tool.py", line 1968, in insert_from_excel
+    validation_result = _prescan_excel_for_duplicates(df, table)
+  File "D:\Project\react_database\Tool.py", line 1814, in _prescan_excel_for_duplicates
+    cursor.execute(
+sqlite3.InterfaceError: Error binding parameter 0 - probably unsupported type.
+2026-01-22 13:55:57,561 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:58:45,910 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:58:55,538 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:58:58,952 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:59:08,333 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 13:59:09,661 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, handle_duplicates=None
+2026-01-22 13:59:09,851 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 13:59:09,851 - Tool - INFO - [EXCEL_IMPORT] 执行预扫描，检测重复SMILES
+2026-01-22 13:59:09,860 - Tool - INFO - [PRESCAN] 总行数=3, 有效=3, 无效=0, 重复=0
+2026-01-22 13:59:20,520 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:06:59,389 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:06:59,822 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, handle_duplicates=skip
+2026-01-22 14:06:59,834 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 14:06:59,834 - Tool - INFO - [EXCEL_IMPORT] 开始备份数据库...
+2026-01-22 14:06:59,837 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.01MB)
+2026-01-22 14:06:59,837 - Tool - INFO - [EXCEL_IMPORT] 备份完成: last_operation_backup.db
+2026-01-22 14:06:59,838 - Tool - INFO - [EXCEL_IMPORT] 开始事务...
+2026-01-22 14:06:59,847 - Tool - INFO - [EXCEL_IMPORT] 事务提交成功: 成功=1, 失败=2
+2026-01-22 14:06:59,849 - Tool - WARNING - [EXCEL_IMPORT] 部分记录失败: 2条
+2026-01-22 14:06:59,849 - Tool - INFO - [EXCEL_IMPORT] 导入完成: 成功=1, 失败=2
+2026-01-22 14:07:09,071 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:08:30,422 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:08:30,846 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, handle_duplicates=allow
+2026-01-22 14:08:30,858 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 14:08:30,859 - Tool - INFO - [EXCEL_IMPORT] 开始备份数据库...
+2026-01-22 14:08:30,861 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.01MB)
+2026-01-22 14:08:30,861 - Tool - INFO - [EXCEL_IMPORT] 备份完成: last_operation_backup.db
+2026-01-22 14:08:30,861 - Tool - INFO - [EXCEL_IMPORT] 开始事务...
+2026-01-22 14:08:30,866 - Tool - INFO - [EXCEL_IMPORT] 事务提交成功: 成功=3, 失败=0
+2026-01-22 14:08:30,866 - Tool - INFO - [EXCEL_IMPORT] 导入完成: 成功=3, 失败=0
+2026-01-22 14:08:35,985 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:08:56,109 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:09:02,133 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:28:43,456 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:29:00,516 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:29:03,258 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:29:38,326 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:29:53,104 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:30:01,061 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:30:08,921 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:30:26,763 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:30:27,111 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.01MB)
+2026-01-22 14:30:35,467 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:30:56,459 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:31:02,621 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:31:02,971 - Tool - INFO - [UPDATE] 更新: 表=quotation_records, ID=None, 条件={'applicant': '李二'}, confirm=False
+2026-01-22 14:31:09,383 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:31:28,420 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:31:28,738 - Tool - INFO - [UPDATE] 更新: 表=quotation_records, ID=None, 条件={'applicant': '李二'}, confirm=True
+2026-01-22 14:31:28,741 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.01MB)
+2026-01-22 14:31:33,328 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:37:22,202 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:37:26,140 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:37:55,066 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:37:55,472 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, handle_duplicates=None
+2026-01-22 14:37:55,654 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 14:37:55,654 - Tool - INFO - [EXCEL_IMPORT] 执行预扫描，检测重复SMILES
+2026-01-22 14:37:55,664 - Tool - INFO - [PRESCAN] 总行数=3, 有效=0, 无效=0, 与DB重复=3, Excel内部重复=1
+2026-01-22 14:38:03,514 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:42:58,615 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:43:39,459 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:43:41,384 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:44:10,056 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:44:10,515 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, handle_duplicates=None
+2026-01-22 14:44:10,700 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 14:44:10,701 - Tool - INFO - [EXCEL_IMPORT] 执行预扫描，检测重复SMILES
+2026-01-22 14:44:10,710 - Tool - INFO - [PRESCAN] 总行数=3, 有效=0, 无效=0, 与DB重复=3, Excel内部重复=1
+2026-01-22 14:44:29,191 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:47:01,272 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:47:01,646 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, handle_duplicates=allow
+2026-01-22 14:47:01,665 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 14:47:01,666 - Tool - INFO - [EXCEL_IMPORT] 开始备份数据库...
+2026-01-22 14:47:01,668 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.01MB)
+2026-01-22 14:47:01,668 - Tool - INFO - [EXCEL_IMPORT] 备份完成: last_operation_backup.db
+2026-01-22 14:47:01,668 - Tool - INFO - [EXCEL_IMPORT] 开始事务...
+2026-01-22 14:47:01,674 - Tool - INFO - [EXCEL_IMPORT] 事务提交成功: 成功=3, 失败=0
+2026-01-22 14:47:01,675 - Tool - INFO - [EXCEL_IMPORT] 导入完成: 成功=3, 失败=0
+2026-01-22 14:47:08,340 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:47:39,059 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:47:43,573 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:48:04,865 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:48:11,224 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:48:18,283 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:48:30,978 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:48:40,021 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:48:50,783 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:58:41,284 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:58:57,857 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 14:59:00,135 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:00:01,277 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:00:05,469 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:00:21,084 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:00:21,242 - Tool - INFO - [DELETE_ALL] 开始删除表 quotation_records 的所有记录，共 5 条
+2026-01-22 15:00:21,243 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.01MB)
+2026-01-22 15:00:21,247 - Tool - INFO - [DELETE_ALL] 删除完成: 表=quotation_records, 删除=5条
+2026-01-22 15:00:24,588 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:00:56,613 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:01:00,324 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:01:16,118 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:01:16,445 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, handle_duplicates=None
+2026-01-22 15:01:16,656 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 15:01:16,656 - Tool - INFO - [EXCEL_IMPORT] 执行预扫描，检测重复SMILES
+2026-01-22 15:01:16,664 - Tool - INFO - [PRESCAN] 总行数=3, 有效=3, 无效=0, 与DB重复=0, Excel内部重复=1
+2026-01-22 15:01:25,651 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:03:16,639 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:03:17,035 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, handle_duplicates=allow
+2026-01-22 15:03:17,052 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 15:03:17,052 - Tool - INFO - [EXCEL_IMPORT] 开始备份数据库...
+2026-01-22 15:03:17,054 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.01MB)
+2026-01-22 15:03:17,055 - Tool - INFO - [EXCEL_IMPORT] 备份完成: last_operation_backup.db
+2026-01-22 15:03:17,055 - Tool - INFO - [EXCEL_IMPORT] 开始事务...
+2026-01-22 15:03:17,063 - Tool - INFO - [EXCEL_IMPORT] 事务提交成功: 成功=3, 失败=0
+2026-01-22 15:03:17,064 - Tool - INFO - [EXCEL_IMPORT] 导入完成: 成功=3, 失败=0
+2026-01-22 15:03:21,178 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:03:42,167 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:03:46,153 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:09:58,668 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:10:18,018 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:15:39,810 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:15:51,903 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:16:01,978 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:16:03,542 - Tool - INFO - [INSERT] 开始插入: 表=quotation_records, confirm_duplicate=False
+2026-01-22 15:16:03,543 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.01MB)
+2026-01-22 15:16:09,045 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:30:24,770 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:30:31,809 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:31:00,161 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:31:07,883 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:33:16,463 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:33:22,261 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:33:39,153 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:33:39,384 - Tool - INFO - [DELETE_ALL] 开始删除表 quotation_records 的所有记录，共 4 条
+2026-01-22 15:33:39,387 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.01MB)
+2026-01-22 15:33:39,390 - Tool - INFO - [DELETE_ALL] 删除完成: 表=quotation_records, 删除=4条
+2026-01-22 15:33:46,426 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:33:58,274 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:34:04,425 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:34:36,606 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:34:36,959 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, handle_duplicates=None
+2026-01-22 15:34:36,971 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 15:34:36,972 - Tool - INFO - [EXCEL_IMPORT] 执行预扫描，检测重复SMILES
+2026-01-22 15:34:36,974 - Tool - INFO - [PRESCAN] 总行数=3, 有效=1, 无效=2, 与DB重复=0, Excel内部重复=0
+2026-01-22 15:34:51,834 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:02:35,158 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:02:40,749 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:07:31,734 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:07:32,207 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, handle_duplicates=None
+2026-01-22 16:07:32,230 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 16:07:32,231 - Tool - INFO - [EXCEL_IMPORT] 执行预扫描，检测重复SMILES
+2026-01-22 16:07:32,234 - Tool - INFO - [PRESCAN] 总行数=3, 有效=2, 无效=1, 与DB重复=0, Excel内部重复=1
+2026-01-22 16:07:43,685 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:09:52,185 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:09:52,536 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, handle_duplicates=allow
+2026-01-22 16:09:52,549 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 16:09:52,549 - Tool - INFO - [EXCEL_IMPORT] 开始备份数据库...
+2026-01-22 16:09:52,551 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.01MB)
+2026-01-22 16:09:52,551 - Tool - INFO - [EXCEL_IMPORT] 备份完成: last_operation_backup.db
+2026-01-22 16:09:52,551 - Tool - INFO - [EXCEL_IMPORT] 开始事务...
+2026-01-22 16:09:52,556 - Tool - INFO - [EXCEL_IMPORT] 事务提交成功: 成功=2, 失败=1
+2026-01-22 16:09:52,557 - Tool - WARNING - [EXCEL_IMPORT] 部分记录失败: 1条
+2026-01-22 16:09:52,557 - Tool - INFO - [EXCEL_IMPORT] 导入完成: 成功=2, 失败=1
+2026-01-22 16:09:58,131 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:10:27,599 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:10:32,650 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:10:49,246 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:10:55,200 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:11:07,364 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:11:07,600 - Tool - INFO - [DELETE_ALL] 开始删除表 quotation_records 的所有记录，共 2 条
+2026-01-22 16:11:07,602 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.01MB)
+2026-01-22 16:11:07,606 - Tool - INFO - [DELETE_ALL] 删除完成: 表=quotation_records, 删除=2条
+2026-01-22 16:11:14,021 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:11:39,294 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-22 16:11:39,296 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-22 16:11:39,301 - __main__ - INFO - [CONFIG] API Base URL: https://openai-oneapi.atompai.com/v1
+2026-01-22 16:11:39,301 - __main__ - INFO - [CONFIG] Model Name: gpt-5
+2026-01-22 16:11:39,301 - __main__ - INFO - [CONFIG] API Key: [HIDDEN]
+2026-01-22 16:11:59,944 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:12:39,197 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:12:41,802 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:13:13,721 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:13:14,012 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, handle_duplicates=None
+2026-01-22 16:13:14,235 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 16:13:14,235 - Tool - INFO - [EXCEL_IMPORT] 执行预扫描，检测重复SMILES
+2026-01-22 16:13:14,244 - Tool - INFO - [PRESCAN] 总行数=3, 有效=2, 无效=1, 与DB重复=0, Excel内部重复=1
+2026-01-22 16:13:25,529 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:14:17,048 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:14:17,496 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, handle_duplicates=allow
+2026-01-22 16:14:17,506 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 16:14:17,506 - Tool - INFO - [EXCEL_IMPORT] 开始备份数据库...
+2026-01-22 16:14:17,516 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.02MB)
+2026-01-22 16:14:17,516 - Tool - INFO - [EXCEL_IMPORT] 备份完成: last_operation_backup.db
+2026-01-22 16:14:17,516 - Tool - INFO - [EXCEL_IMPORT] 开始事务...
+2026-01-22 16:14:17,516 - Tool - INFO - [EXCEL_IMPORT] 事务提交成功: 成功=2, 失败=1
+2026-01-22 16:14:17,516 - Tool - WARNING - [EXCEL_IMPORT] 部分记录失败: 1条
+2026-01-22 16:14:17,516 - Tool - INFO - [EXCEL_IMPORT] 导入完成: 成功=2, 失败=1
+2026-01-22 16:14:25,060 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:14:44,660 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:14:49,146 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:15:17,932 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:15:18,238 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, handle_duplicates=None
+2026-01-22 16:15:18,250 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 16:15:18,251 - Tool - INFO - [EXCEL_IMPORT] 执行预扫描，检测重复SMILES
+2026-01-22 16:15:18,254 - Tool - INFO - [PRESCAN] 总行数=3, 有效=0, 无效=2, 与DB重复=1, Excel内部重复=0
+2026-01-22 16:15:24,286 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:15:55,718 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:15:56,176 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, handle_duplicates=allow
+2026-01-22 16:15:56,187 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 16:15:56,188 - Tool - INFO - [EXCEL_IMPORT] 开始备份数据库...
+2026-01-22 16:15:56,189 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.02MB)
+2026-01-22 16:15:56,190 - Tool - INFO - [EXCEL_IMPORT] 备份完成: last_operation_backup.db
+2026-01-22 16:16:01,199 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-22 16:16:01,204 - Tool - INFO - [EXCEL_IMPORT] 开始事务...
+2026-01-22 16:16:01,206 - Tool - INFO - [EXCEL_IMPORT] 事务提交成功: 成功=1, 失败=2
+2026-01-22 16:16:01,206 - Tool - WARNING - [EXCEL_IMPORT] 部分记录失败: 2条
+2026-01-22 16:16:01,206 - Tool - INFO - [EXCEL_IMPORT] 导入完成: 成功=1, 失败=2
+2026-01-22 16:16:06,367 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:16:32,230 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:16:37,354 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-22 16:16:48,053 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:17:02,897 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:17:08,131 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-22 16:17:12,924 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:17:23,898 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:17:29,054 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-22 16:17:29,059 - Tool - INFO - [DELETE_ALL] 开始删除表 quotation_records 的所有记录，共 3 条
+2026-01-22 16:17:29,059 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.02MB)
+2026-01-22 16:17:29,059 - Tool - INFO - [DELETE_ALL] 删除完成: 表=quotation_records, 删除=3条
+2026-01-22 16:17:33,913 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:17:47,127 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:17:47,407 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, handle_duplicates=None
+2026-01-22 16:17:47,420 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 16:17:47,421 - Tool - INFO - [EXCEL_IMPORT] 执行预扫描，检测重复SMILES
+2026-01-22 16:17:52,434 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-22 16:17:52,434 - Tool - INFO - [PRESCAN] 总行数=3, 有效=1, 无效=2, 与DB重复=0, Excel内部重复=0
+2026-01-22 16:18:01,223 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:23:19,758 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 16:23:20,085 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, handle_duplicates=skip
+2026-01-22 16:23:20,107 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-22 16:23:20,107 - Tool - INFO - [EXCEL_IMPORT] 开始备份数据库...
+2026-01-22 16:23:20,109 - Tool - INFO - [BACKUP] 操作前备份: last_operation_backup.db (0.02MB)
+2026-01-22 16:23:20,109 - Tool - INFO - [EXCEL_IMPORT] 备份完成: last_operation_backup.db
+2026-01-22 16:23:25,125 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-22 16:23:25,128 - Tool - INFO - [EXCEL_IMPORT] 开始事务...
+2026-01-22 16:23:25,134 - Tool - INFO - [EXCEL_IMPORT] 事务提交成功: 成功=1, 失败=2
+2026-01-22 16:23:25,137 - Tool - WARNING - [EXCEL_IMPORT] 部分记录失败: 2条
+2026-01-22 16:23:25,137 - Tool - INFO - [EXCEL_IMPORT] 导入完成: 成功=1, 失败=2
+2026-01-22 16:23:31,199 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 17:06:17,190 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 17:06:34,286 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 17:06:39,698 - Tool - WARNING - [POOL] 连接池已满，创建临时连接
+2026-01-22 17:06:44,337 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 15:29:38,243 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-23 15:29:38,246 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-23 15:29:38,251 - __main__ - INFO - [CONFIG] API Base URL: https://openai-oneapi.atompai.com/v1
+2026-01-23 15:29:38,251 - __main__ - INFO - [CONFIG] Model Name: gpt-5
+2026-01-23 15:29:38,251 - __main__ - INFO - [CONFIG] API Key: [HIDDEN]
+2026-01-23 15:35:01,837 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 15:35:41,566 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 15:35:43,667 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 15:56:09,448 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 15:56:09,813 - Tool - INFO - [EXCEL_IMPORT] 开始导入: 表=quotation_records, 文件=C:\Users\qiang.fan02\Desktop\报价表 - 副本.xlsx, handle_duplicates=None
+2026-01-23 15:56:10,099 - Tool - INFO - [EXCEL_IMPORT] Excel读取成功: 3行
+2026-01-23 15:56:10,099 - Tool - INFO - [EXCEL_IMPORT] 执行预扫描，检测重复SMILES
+2026-01-23 15:56:10,109 - Tool - INFO - [PRESCAN] 总行数=3, 有效=0, 无效=2, 与DB重复=1, Excel内部重复=0
+2026-01-23 15:56:21,633 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 16:01:03,014 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 16:01:03,424 - Tool - INFO - [CDXML_QUERY] 开始处理CDXML文件: C:\Users\qiang.fan02\Desktop\te1.cdxml
+2026-01-23 16:01:03,472 - Tool - ERROR - [CDXML_QUERY] 文件验证失败: Open Babel不支持CDXML格式（版本太旧？）
+2026-01-23 16:01:17,364 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 16:15:34,083 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 16:15:34,622 - Tool - INFO - [CDXML_QUERY] 开始处理CDXML文件: C:\Users\qiang.fan02\Desktop\Structure2D_COMPOUND_CID_180.cdxml
+2026-01-23 16:15:34,622 - Tool - ERROR - [CDXML_QUERY] 文件验证失败: Open Babel不支持CDXML格式（版本太旧？）
+2026-01-23 16:15:45,280 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 16:48:18,592 - Tool - INFO - [DB_INIT] 数据库初始化完成（WAL模式已启用，索引已创建）
+2026-01-23 16:48:18,595 - Tool - INFO - [POOL] 连接池初始化完成（大小: 5）
+2026-01-23 16:48:18,600 - __main__ - INFO - [CONFIG] API Base URL: https://openai-oneapi.atompai.com/v1
+2026-01-23 16:48:18,601 - __main__ - INFO - [CONFIG] Model Name: gpt-5
+2026-01-23 16:48:18,601 - __main__ - INFO - [CONFIG] API Key: [HIDDEN]
+2026-01-23 16:48:41,033 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 16:48:41,429 - Tool - INFO - [CDXML_QUERY] 开始处理CDXML文件: C:\Users\qiang.fan02\Desktop\Structure2D_COMPOUND_CID_180.cdxml
+2026-01-23 16:48:41,474 - Tool - ERROR - [CDXML_QUERY] 文件验证失败: Open Babel不支持CDXML格式（版本太旧？）
+2026-01-23 16:48:54,225 - httpx - INFO - HTTP Request: POST https://openai-oneapi.atompai.com/v1/chat/completions "HTTP/1.1 200 OK"
